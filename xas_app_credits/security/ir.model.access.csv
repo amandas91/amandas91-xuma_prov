@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+credit_tariff_admin,Costos por acción,model_xas_app_credit_tariff,base.group_system,1,1,1,0
+credit_package_admin,Paquetes de créditos,model_xas_app_credit_package,base.group_system,1,1,1,0
+credit_wallet_admin,Bolsas de créditos,model_xas_app_credit_wallet,base.group_system,1,0,0,0
+credit_ledger_admin,Movimientos de créditos,model_xas_app_credit_ledger,base.group_system,1,0,0,0
+credit_use_admin,Operaciones de créditos,model_xas_app_credit_use,base.group_system,1,0,0,0
+credit_order_admin,Compras de créditos,model_xas_app_credit_order,base.group_system,1,0,0,0
+credit_policy_admin,Autorizaciones de créditos,model_xas_app_credit_policy,base.group_system,1,0,0,0
+credit_adjustment_admin,Ajuste de créditos,model_xas_app_credit_adjustment,base.group_system,1,1,1,1
+credit_client_admin,Mis créditos,model_xas_app_credit_client,base.group_system,1,1,1,1
+credit_confirm_invoice,Confirmar créditos de una operación,model_xas_app_credit_confirm,account.group_account_invoice,1,1,1,1
+credit_confirm_system,Confirmar créditos de una operación admin,model_xas_app_credit_confirm,base.group_system,1,1,1,1
+credit_quote_admin,Historial de confirmaciones,model_xas_app_credit_quote,base.group_system,1,0,0,0

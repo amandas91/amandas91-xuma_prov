@@ -1,0 +1,16 @@
+<odoo>
+    <record id="preferences_certificate_setup" model="ir.ui.view">
+        <field name="name">res.users.preferences.sw.certificate</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='signature']" position="after">
+                <div colspan="2" groups="base.group_system" class="d-flex flex-column align-items-start gap-3 p-3 mt-3 border rounded w-100">
+                    <span class="o_form_label">Configuración de timbrado</span>
+                    <span class="text-muted">Actualiza el RFC, los datos fiscales y el CSD de tu empresa. Si vuelves a un RFC ya registrado en esta base y ambiente, recuperarás su cuenta y saldo. Los timbres del RFC anterior se conservan separados.</span>
+                    <button name="action_open_sw_certificate_setup" type="object" string="Abrir asistente de timbrado" icon="fa-certificate" class="btn btn-secondary"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,14 @@
+<odoo><data noupdate="1">
+    <record id="source_quotations" model="xas.ai.source">
+        <field name="name">Crear cotizaciones — TU ERP</field>
+        <field name="xas_url">https://www.odoo.com/documentation/19.0/applications/sales/sales/sales_quotations/create_quotations.html</field>
+        <field name="xas_keywords">venta ventas cotización cotizaciones presupuesto presupuestos cliente clientes</field>
+        <field name="xas_content">Para crear una cotización, abre Ventas y pulsa Nuevo en el tablero de cotizaciones. TU ERP permite preparar cotizaciones y enviarlas a los clientes. La acción Vista previa muestra cómo verá la cotización el cliente en su portal.</field>
+    </record>
+    <record id="source_pos_payments" model="xas.ai.source">
+        <field name="name">Métodos de pago del punto de venta — TU ERP</field>
+        <field name="xas_url">https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/payment_methods.html</field>
+        <field name="xas_keywords">pos punto venta pago pagos efectivo tarjeta métodos metodo</field>
+        <field name="xas_content">Los métodos de pago del Punto de venta permiten configurar efectivo, tarjetas con terminal configurada, pagos en línea y cuentas de clientes. La disponibilidad depende de los métodos y terminales configurados en el punto de venta.</field>
+    </record>
+</data></odoo>

@@ -1,0 +1,1630 @@
+/* ==========================================================================
+   TEMA GLOBAL - Estilo Dashboard Moderno
+   ========================================================================== */
+
+/* Paleta TU ERP
+   Primario #1E0F53 · Secundario #401BA6 · Contraste #C6E54B
+   Fondo primario #FBF9FE · Fondo secundario #F2F6FE
+   Botones y barras usan el contraste. */
+:root {
+    --color-primary: #1E0F53;
+    --color-secondary: #401BA6;
+    --color-contrast: #C6E54B;
+    --color-contrast-hover: #B3D23A;
+    --color-background: #FBF9FE;
+    --color-background-secondary: #F2F6FE;
+    --color-indigo: #1E0F53;
+    --color-violet: #401BA6;
+    --color-lime: #C6E54B;
+    --color-lavender: #F2F6FE;
+    --color-gray: #FBF9FE;
+    --color-primary-hover: #321488;
+    --color-card-bg: #FFFFFF;
+    --color-sidebar: #1E0F53;
+    --color-text-dark: #1E0F53;
+    --color-text-light: #667085;
+    --color-border: #e5e7eb;
+    --color-success: #C6E54B;
+    --color-warning: #F59E0B;
+    --color-danger: #EF4444;
+    --xas-ink: #1E0F53;
+    --xas-muted: #667085;
+    --xas-border: #e5e7eb;
+    --xas-surface: #ffffff;
+    --xas-bg: #FBF9FE;
+    --xas-accent: #401BA6;
+}
+
+/* Reset y base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ========================================================================== 
+   SOBRESCRIBIR ESTILOS NATIVOS DE ODOO
+   ========================================================================== */
+
+/* REEMPLAZAR COLOR MORADO DE ODOO POR VERDE */
+
+/* Botones primarios de Odoo */
+html body .btn-primary,
+html body .o_form_button_save,
+html body .btn.btn-primary,
+html body .o_button_primary {
+    background-color: #C6E54B !important;
+    border-color: #C6E54B !important;
+    color: #1E0F53 !important;
+}
+
+html body .btn-primary:hover,
+html body .o_form_button_save:hover,
+html body .btn.btn-primary:hover,
+html body .o_button_primary:hover {
+    background-color: #B3D23A !important;
+    border-color: #B3D23A !important;
+    color: #1E0F53 !important;
+}
+
+html body .btn-primary:focus,
+html body .o_form_button_save:focus {
+    box-shadow: 0 0 0 0.2rem rgba(198, 229, 75, 0.45) !important;
+}
+
+/* Enlaces y textos con color primario */
+html body .text-primary,
+html body a.text-primary,
+html body .o_primary_color {
+    color: #401BA6 !important;
+}
+
+html body a:not(.btn):hover {
+    color: #321488 !important;
+}
+
+/* Badges y etiquetas */
+html body .badge-primary,
+html body .o_badge_primary {
+    background-color: #401BA6 !important;
+}
+
+/* Checkboxes y radios */
+html body .form-check-input:checked,
+html body .custom-checkbox .custom-control-input:checked ~ .custom-control-label::before {
+    background-color: #401BA6 !important;
+    border-color: #401BA6 !important;
+}
+
+/* Progress bars */
+html body .progress-bar,
+html body .o_progressbar .o_progress {
+    background-color: #C6E54B !important;
+}
+
+/* Pestañas activas */
+html body .nav-tabs .nav-link.active,
+html body .o_notebook .nav-link.active {
+    border-bottom-color: #401BA6 !important;
+}
+
+/* Elementos seleccionados en listas */
+html body .o_list_table tbody tr.o_selected_row,
+html body .o_kanban_record.o_kanban_selected {
+    background-color: rgba(64, 27, 166, 0.1) !important;
+}
+
+/* Iconos Font Awesome */
+html body .fa {
+    color: #C6E54B;
+}
+
+html body .fa-primary,
+html body .text-info {
+    color: #C6E54B !important;
+}
+
+/* ========================================================================== 
+   INPUTS REDONDEADOS GLOBALMENTE
+   ========================================================================== */
+
+/* TODOS los inputs de texto, textareas, selects */
+html body input[type="text"],
+html body input[type="email"],
+html body input[type="password"],
+html body input[type="number"],
+html body input[type="tel"],
+html body input[type="url"],
+html body input[type="search"],
+html body input[type="date"],
+html body input[type="datetime-local"],
+html body input[type="time"],
+html body input.o_input,
+html body .o_input,
+html body textarea,
+html body select,
+html body .o_field_widget input,
+html body .o_field_widget select,
+html body .form-control,
+html body .o_searchview_input,
+html body .o_searchview .o_searchview_input_container input {
+    border-radius: 12px !important;
+    border: 1px solid var(--color-border) !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Focus state para inputs */
+html body input:focus,
+html body textarea:focus,
+html body select:focus,
+html body .form-control:focus {
+    border-color: #401BA6 !important;
+    box-shadow: 0 0 0 3px rgba(64, 27, 166, 0.1) !important;
+    outline: none !important;
+}
+
+/* Selects y dropdowns */
+html body .o_field_many2one input,
+html body .o_field_selection select,
+html body .dropdown-toggle {
+    border-radius: 12px !important;
+}
+
+/* Búsqueda en control panel */
+html body .o_control_panel .o_searchview {
+    border-radius: 12px !important;
+}
+
+html body .o_searchview_input_container {
+    border-radius: 12px !important;
+}
+
+/* ========================================================================== 
+   BOTONES REDONDEADOS
+   ========================================================================== */
+
+/* TODOS los botones */
+html body .btn,
+html body button,
+html body .o_button,
+html body .o_form_button_save,
+html body .o_form_button_edit,
+html body .o_form_button_create {
+    border-radius: 12px !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Botones pequeños más redondeados */
+html body .btn-sm,
+html body .btn-group-sm > .btn {
+    border-radius: 10px !important;
+}
+
+/* Botones de acción en formularios */
+html body .o_form_statusbar button,
+html body .o_cp_buttons .btn {
+    border-radius: 12px !important;
+}
+
+/* ========================================================================== 
+   CARDS Y TARJETAS REDONDEADAS
+   ========================================================================== */
+
+/* Tarjetas kanban */
+html body .o_kanban_record,
+html body .o_kanban_card {
+    border-radius: 16px !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+    transition: all 0.3s ease !important;
+}
+
+html body .o_kanban_record:hover,
+html body .o_kanban_card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08) !important;
+    transform: translateY(-2px);
+}
+
+/* Formularios y vistas */
+html body .o_form_sheet,
+html body .o_form_view .o_form_sheet {
+    border-radius: 16px !important;
+}
+
+/* Modales y diálogos */
+html body .modal-content {
+    border-radius: 20px !important;
+}
+
+html body .modal-header {
+    border-top-left-radius: 20px !important;
+    border-top-right-radius: 20px !important;
+}
+
+/* Dropdowns */
+html body .dropdown-menu {
+    border-radius: 12px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+}
+
+/* ========================================================================== 
+   TABLAS Y LISTAS
+   ========================================================================== */
+
+/* Celdas de tabla en vista lista */
+html body .o_list_table tbody tr {
+    transition: all 0.3s ease;
+}
+
+html body .o_list_table tbody tr:hover {
+    background-color: rgba(64, 27, 166, 0.05) !important;
+}
+
+/* ========================================================================== 
+   BREADCRUMB Y NAVEGACIÓN
+   ========================================================================== */
+
+/* Breadcrumb: estilos en xas_tu_erp_base/static/src/css/breadcrumbs.css */
+
+/* Paginación */
+html body .page-link {
+    border-radius: 8px !important;
+    margin: 0 2px !important;
+}
+
+html body .page-item.active .page-link {
+    background-color: #401BA6 !important;
+    border-color: #401BA6 !important;
+}
+
+/* ========================================================================== 
+   CAMPOS ESPECÍFICOS DE ODOO
+   ========================================================================== */
+
+/* Many2one badges */
+html body .o_field_many2one .o_m2o_dropdown_option {
+    border-radius: 8px !important;
+}
+
+/* Tags */
+html body .o_field_many2many_tags .badge,
+html body .o_tag {
+    border-radius: 12px !important;
+    padding: 4px 12px !important;
+}
+
+/* Color picker */
+html body .o_field_color .o_colorpicker_section {
+    border-radius: 12px !important;
+}
+
+/* ========================================================================== 
+   STATUSBAR Y ESTADOS
+   ========================================================================== */
+
+/* Statusbar buttons */
+html body .o_statusbar_status button {
+    border-radius: 12px !important;
+}
+
+html body .o_statusbar_status button.btn-primary,
+html body .o_statusbar_status button.disabled {
+    background-color: #C6E54B !important;
+    color: #1E0F53 !important;
+}
+
+/* ========================================================================== 
+   AJUSTES FINALES
+   ========================================================================== */
+
+/* Quitar bordes cuadrados de widgets especiales */
+html body .o_field_widget {
+    border-radius: inherit !important;
+}
+
+/* Scrollbars personalizados (opcional) */
+html body ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+html body ::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+html body ::-webkit-scrollbar-thumb {
+    background: #C6E54B;
+    border-radius: 10px;
+}
+
+html body ::-webkit-scrollbar-thumb:hover {
+    background: #B3D23A;
+}
+
+html,
+body {
+    font-family: "Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--color-text-dark);
+    background: var(--color-background) !important;
+    height: 100%;
+    overflow-x: hidden;
+}
+
+/* Fondo general — body.es el .o_web_client en Odoo 19 */
+html body.o_web_client,
+html body .o_web_client,
+html body .o_action_manager {
+    background: var(--color-background) !important;
+}
+
+/* Navbar Odoo: barra de menú de la app (debajo del banner, visible) */
+html body.o_web_client,
+html body .o_web_client {
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+html body .modern_header_global {
+    order: 1;
+    flex: 0 0 auto;
+}
+
+html body .tuerp_license_banner {
+    order: 2;
+    flex: 0 0 auto;
+}
+
+/* Navbar nativo colapsado: las secciones viven en el sidebar */
+html body .o_main_navbar {
+    order: 3;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    width: 100% !important;
+    height: 0 !important;
+    min-height: 0 !important;
+    max-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    z-index: 1065 !important;
+    display: block !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+}
+
+html body .o_action_manager {
+    order: 4;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+}
+
+html body .o_main_navbar > .o_navbar_apps_menu,
+html body .o_main_navbar > .o_menu_toggle {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    opacity: 0 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+}
+
+/* Ancla temporal del menú Apps junto al logo del sidebar */
+html body .o_main_navbar > .o_navbar_apps_menu.xas-apps-menu-anchor {
+    position: fixed !important;
+    opacity: 0 !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+}
+
+/* Popovers/dropdowns por encima del sidebar (z-index 1100) */
+html body .o-overlay-item {
+    z-index: 1200 !important;
+}
+
+html body .o_navbar_apps_menu .dropdown-menu,
+html body .o_navbar_apps_menu .o-dropdown--menu,
+html body .o-dropdown--menu:has(.o_app),
+html body .o-overlay-item:has(.o_app) {
+    z-index: 1210 !important;
+}
+
+/* Menú de apps: a la derecha del sidebar (sigue su ancho) */
+html body .o-dropdown--menu:has(.o_app),
+html body .o-overlay-item:has(.o_app) > .o-dropdown--menu,
+html body .o-overlay-item:has(.o_app) {
+    left: calc(var(--xas-sidebar-width, 64px) + 1px) !important;
+}
+
+html body .o_main_navbar > .o_menu_systray {
+    display: flex !important;
+    pointer-events: auto !important;
+}
+
+html body .o_main_navbar > *:not(.o_navbar_apps_menu):not(.o_menu_toggle):not(.o_menu_systray) {
+    display: none !important;
+}
+
+/* Las secciones del módulo viven en el sidebar, no en la barra superior. */
+.modern_header_sections,
+html body .o_main_navbar > .o_menu_sections {
+    display: none !important;
+}
+
+/* Systray: ancla invisible del menú de usuario (clic también desde el perfil visual) */
+html body .o_main_navbar > .o_menu_systray {
+    display: flex !important;
+    position: fixed !important;
+    top: 10px !important;
+    right: 16px !important;
+    left: auto !important;
+    z-index: 1070 !important;
+    height: 56px !important;
+    width: auto !important;
+    min-width: 200px;
+    max-width: 280px;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    background: transparent !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    pointer-events: none !important;
+}
+
+html body .o_menu_systray > *:not(.o_user_menu):not(.xas_systray_messaging):not(.o-mail-DiscussSystray-class):not(:has(i[aria-label="Messages"])):not(:has(i.fa-comments)) {
+    display: none !important;
+}
+
+/* El header ya ofrece soporte y un acceso visible a Mensajes.
+   El trigger nativo oculto no debe recibir clics ni foco por teclado. */
+html body:not(.xas_native_support) .o_menu_systray > .xas_systray_messaging,
+html body:not(.xas_native_support) .o_menu_systray > .o-mail-DiscussSystray-class,
+html body:not(.xas_native_support) .o_menu_systray > *:has(i[aria-label="Messages"]),
+html body:not(.xas_native_support) .o_menu_systray > *:has(i.fa-comments) {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+html body .o_menu_systray .xas_systray_messaging button,
+html body .o_menu_systray .o-mail-DiscussSystray-class button {
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 42px !important;
+    min-height: 42px !important;
+    cursor: pointer !important;
+}
+
+/* Popover del MessagingMenu (Odoo 19 lo monta fuera del systray) */
+html body .o-mail-DiscussSystray,
+html body .o-mail-MessagingMenu,
+html body .o-dropdown--menu:has(.o-mail-MessagingMenu),
+html body .popover:has(.o-mail-MessagingMenu),
+html body .o-overlay-item:has(.o-mail-MessagingMenu) {
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    z-index: 2000 !important;
+}
+
+/* Botón nativo invisible pero clickeable sobre el perfil visual */
+html body .o_user_menu {
+    display: block !important;
+    opacity: 0 !important;
+    pointer-events: auto !important;
+    position: relative !important;
+    width: 100% !important;
+    height: 52px !important;
+    margin: 0 !important;
+}
+
+html body .o_user_menu .o-dropdown,
+html body .o_user_menu .dropdown {
+    width: 100%;
+    height: 100%;
+}
+
+html body .o_user_menu button {
+    width: 100% !important;
+    height: 52px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    cursor: pointer !important;
+}
+
+/* Dropdown anclado a la derecha del toggle */
+html body .o_user_menu .o-dropdown--menu,
+html body .o-dropdown--menu.o_popover {
+    z-index: 1080 !important;
+}
+
+
+html body .o_navbar_apps_menu,
+html body .o_menu_toggle {
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Logo Analytica = botón del menú de apps */
+html body .o_navbar_apps_menu button,
+html body .o_menu_toggle {
+    width: 40px !important;
+    height: 40px !important;
+    border-radius: 10px !important;
+    border: none !important;
+    color: transparent !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+    background-color: transparent !important;
+    background-image: url('/xas_tu_erp_base/static/img/xuma-logo-oscuro-fondo.png') !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+    overflow: hidden !important;
+}
+
+html body .o_navbar_apps_menu button i,
+html body .o_navbar_apps_menu button .oi,
+html body .o_menu_toggle i,
+html body .o_menu_toggle .oi,
+html body .o_menu_toggle .fa {
+    display: none !important;
+}
+
+html body .o_navbar_apps_menu button:hover,
+html body .o_menu_toggle:hover {
+    background-color: transparent !important;
+    background-image: url('/xas_tu_erp_base/static/img/xuma-logo-oscuro-fondo.png') !important;
+    transform: scale(1.05);
+    box-shadow: 0 6px 16px rgba(64, 27, 166, 0.25) !important;
+    color: transparent !important;
+}
+
+html body .o_navbar_apps_menu .dropdown-menu,
+html body .o_navbar_apps_menu .o-dropdown--menu {
+    z-index: 1210 !important;
+}
+
+/* Container principal: riel de iconos + panel de secciones. */
+html body {
+    --xas-sidebar-rail: 76px;
+    --xas-sidebar-panel: 248px;
+    --xas-sidebar-width: var(--xas-sidebar-rail);
+}
+
+html body.xas-sidebar-panel-open {
+    --xas-sidebar-width: calc(var(--xas-sidebar-rail) + var(--xas-sidebar-panel));
+}
+
+html body.xas-sidebar-collapsed:not(.xas-sidebar-panel-open) {
+    --xas-sidebar-width: var(--xas-sidebar-rail);
+}
+
+html body.xas-sidebar-collapsed.xas-sidebar-panel-open {
+    --xas-sidebar-width: calc(var(--xas-sidebar-rail) + var(--xas-sidebar-panel));
+}
+
+html body.o_web_client,
+html body .o_web_client {
+    padding-left: var(--xas-sidebar-width) !important;
+    transition: padding-left 0.22s ease;
+    box-sizing: border-box;
+    background: var(--color-gray, #FBF9FE);
+}
+
+html body.xas-sidebar-collapsed.o_web_client,
+html body.xas-sidebar-collapsed .o_web_client {
+    padding-left: var(--xas-sidebar-width) !important;
+}
+
+/* ========== HEADER GLOBAL (TODAS LAS VISTAS) ========== */
+
+.modern_header_global {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+    width: 100%;
+    height: 70px;
+    min-height: 70px;
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    padding: 0 24px 0 20px;
+    margin: 0;
+    background: #ffffff;
+    border-bottom: 1px solid #eef0f3;
+    box-sizing: border-box;
+}
+
+/* El logo vive en el sidebar full-height */
+.modern_header_global > .modern_header_logo {
+    display: none !important;
+}
+
+.modern_header_logo {
+    flex: 0 0 auto;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 12px;
+    cursor: pointer;
+    background-color: transparent;
+    background-image: url('/xas_tu_erp_base/static/img/xuma-logo-oscuro-fondo.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.modern_header_logo:hover {
+    transform: scale(1.04);
+    box-shadow: 0 6px 16px rgba(64, 27, 166, 0.25);
+}
+
+.modern_header_actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    margin-left: auto;
+    min-width: 0;
+}
+
+.modern_search {
+    position: relative;
+    width: 320px;
+    max-width: 100%;
+    flex: 0 1 320px;
+}
+
+.modern_search_icon {
+    position: absolute;
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    color: #98a2b3;
+    font-size: 14px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.modern_search input,
+.modern_search_input {
+    width: 100%;
+    height: 42px;
+    border: 1px solid #e5e7eb;
+    border-radius: 24px !important;
+    padding: 0 16px 0 42px;
+    font-size: 14px;
+    color: #111827;
+    background: #f8fafc;
+    transition: all 0.2s ease;
+}
+
+.modern_search input:focus,
+.modern_search_input:focus {
+    outline: none;
+    border-color: #401BA6;
+    background: #ffffff;
+    box-shadow: 0 0 0 3px rgba(64, 27, 166, 0.12);
+}
+
+.modern_icon_button {
+    width: 42px;
+    height: 42px;
+    border-radius: 21px !important;
+    background: transparent;
+    border: none;
+    color: #111827;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+    flex: 0 0 auto;
+}
+
+.modern_icon_button:hover {
+    background: #f3f4f6;
+    transform: none;
+}
+
+.modern_icon_button .badge {
+    position: absolute;
+    top: -2px;
+    right: -2px;
+    background: #ef4444;
+    color: white;
+    border-radius: 999px;
+    padding: 2px 6px;
+    font-size: 10px;
+    font-weight: 700;
+    min-width: 18px;
+    line-height: 1.2;
+    text-align: center;
+}
+
+// Match the notification control while retaining the certificate warning color.
+.modern_header_actions > .xas_certificate_alert_button {
+    flex: 0 0 42px;
+    width: 42px;
+    height: 42px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50% !important;
+    background: var(--color-background, #f8fafc);
+    color: #a96800;
+    font-size: 18px;
+    &:hover, &:focus-visible {
+        background: #fff4cc;
+        transform: none;
+    }
+}
+
+/* El trigger oculto sólo sirve de ancla; nunca cubre botones visibles. */
+html body:not(.xas_native_support) .o_user_menu,
+html body:not(.xas_native_support) .o_user_menu > button {
+    pointer-events: none !important;
+}
+
+/* Perfil de usuario en el header global */
+.modern_user_profile_trigger {
+    border: 0;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 10px 4px 4px;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    background: transparent;
+    flex: 0 0 auto;
+}
+
+.modern_user_profile_trigger:focus-visible {
+    outline: 3px solid var(--color-primary, #45249b);
+    outline-offset: 3px;
+}
+
+.modern_user_profile_trigger:hover {
+    background: #f3f4f6;
+    transform: none;
+}
+
+.modern_user_profile_trigger .modern_user_avatar_wrapper {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+}
+
+.modern_user_profile_trigger .modern_user_avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.modern_user_profile_trigger .modern_user_info {
+    display: flex;
+    flex-direction: column;
+}
+
+.modern_user_profile_trigger .modern_user_name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    line-height: 1.2;
+}
+
+.modern_user_profile_trigger .modern_user_role {
+    font-size: 12px;
+    color: var(--color-text-light);
+    line-height: 1.2;
+}
+
+.modern_user_profile_trigger .modern_user_plan_badge {
+    width: fit-content;
+    max-width: 150px;
+    margin-top: 3px;
+    padding: 2px 8px;
+    overflow: hidden;
+    border-radius: 999px;
+    background-color: var(--xas-plan-badge-color, #6c757d);
+    color: #172033;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    box-shadow: inset 0 0 0 1px rgba(23, 32, 51, 0.12);
+}
+
+
+
+/* Ocultar estilos viejos del menú de usuario (reemplazado por overlay en systray) */
+
+
+/* ========== SIDEBAR — riel de iconos + panel de secciones ========== */
+
+.modern_sidebar {
+    --xas-sidebar-accent: #C6E54B;
+    --xas-sidebar-rail-bg: #1E0F53;
+    --xas-sidebar-active-bg: rgba(255, 255, 255, 0.14);
+    --xas-sidebar-text: #ffffff;
+    --xas-sidebar-muted: rgba(255, 255, 255, 0.78);
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: var(--xas-sidebar-width, 76px);
+    height: 100vh;
+    min-height: 100%;
+    transform: none;
+    background: #1E0F53;
+    border-right: 0;
+    z-index: 1100;
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: 0;
+    margin: 0 !important;
+    box-shadow: none;
+    pointer-events: auto;
+    transition: width 0.22s ease;
+    flex: 0 0 0 !important;
+    min-width: 0 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+    align-self: flex-start;
+}
+
+html body.xas-sidebar-collapsed .modern_sidebar {
+    width: var(--xas-sidebar-width, 64px);
+    box-shadow: none;
+}
+
+.modern_sidebar_rail {
+    pointer-events: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    width: var(--xas-sidebar-rail, 76px);
+    flex: 0 0 var(--xas-sidebar-rail, 76px);
+    height: 100%;
+    padding: 12px 6px 10px;
+    background: var(--xas-sidebar-rail-bg, #1E0F53);
+    color: #ffffff;
+    box-sizing: border-box;
+}
+
+.modern_sidebar_panel {
+    display: flex;
+    flex-direction: column;
+    width: var(--xas-sidebar-panel, 248px);
+    flex: 0 0 var(--xas-sidebar-panel, 248px);
+    height: 100%;
+    min-width: 0;
+    background: #F2F6FE;
+    border-right: 1px solid #D5E0F8;
+    box-sizing: border-box;
+}
+
+.modern_sidebar_panel[hidden] {
+    display: none !important;
+}
+
+html body.xas-sidebar-collapsed:not(.xas-sidebar-panel-open) .modern_sidebar_panel {
+    display: none !important;
+}
+
+.modern_sidebar_panel_head {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    min-height: 58px;
+    padding: 18px 16px 8px;
+}
+
+.modern_sidebar_panel_title {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.2;
+    color: #1E0F53;
+}
+
+.modern_sidebar_panel_body {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 4px 10px 16px;
+}
+
+.modern_sidebar_toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    min-height: 36px;
+    margin-top: 8px;
+    padding: 6px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.8);
+    cursor: pointer;
+}
+
+.modern_sidebar_toggle:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+}
+
+.modern_sidebar_toggle i {
+    width: 18px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.modern_sidebar_toggle_label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+html body.xas-sidebar-collapsed .modern_sidebar_toggle i {
+    transform: scaleX(-1);
+}
+
+.modern_sidebar_divider {
+    height: 1px;
+    margin: 10px 4px 14px;
+    background: #e5e7eb;
+    flex: 0 0 auto;
+}
+
+.modern_sidebar_logo,
+.modern_sidebar_logo_btn,
+.modern_sidebar .modern_header_logo {
+    display: block !important;
+    flex: 0 0 auto;
+    width: 28px !important;
+    height: 28px !important;
+    margin: 10px auto 14px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 6px !important;
+    background-color: transparent !important;
+    background-image: url('/xas_home_dashboard/static/src/img/sidebar/marca.png') !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    box-shadow: none !important;
+    align-self: center;
+}
+
+.modern_sidebar .modern_header_logo::before,
+.modern_sidebar .modern_header_logo::after {
+    content: none !important;
+    display: none !important;
+}
+
+.modern_sidebar_brand {
+    display: none;
+}
+
+.modern_sidebar_menu {
+    flex: 1 1 auto;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 2px;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.modern_sidebar_menu::-webkit-scrollbar {
+    display: none;
+}
+
+.modern_sidebar_item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 100%;
+    height: auto;
+    min-height: 58px;
+    max-height: none;
+    margin: 0;
+    padding: 7px 2px;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: rgba(255, 255, 255, 0.82);
+    cursor: pointer;
+    text-align: center;
+    box-shadow: none;
+    box-sizing: border-box;
+    transition: background 0.15s ease, color 0.15s ease;
+    flex: 0 0 auto;
+}
+
+/* Ajustes fijo al final del menú (desplegado y colapsado) */
+.modern_sidebar_item--settings {
+    margin-top: auto !important;
+}
+
+.modern_sidebar_item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    transform: none;
+    box-shadow: none;
+}
+
+.modern_sidebar_item.active {
+    background: rgba(255, 255, 255, 0.18);
+    color: #ffffff;
+    box-shadow: none;
+    font-weight: 600;
+}
+
+.modern_sidebar_item i,
+.modern_sidebar_icon {
+    flex: 0 0 1.5rem;
+    width: 1.5rem;
+    height: 1.5rem;
+    font-size: 1.5rem;
+    line-height: 1.5rem;
+    text-align: center;
+    color: #C6E54B;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.modern_sidebar_label {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 68px;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.15;
+    text-align: center;
+    white-space: normal;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    opacity: 1;
+}
+
+.modern_sidebar_group {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    min-width: 0;
+    width: 100%;
+}
+
+.modern_sidebar_subitem .modern_sidebar_chevron {
+    flex: 0 0 14px;
+    width: 14px;
+    height: 14px;
+    margin-left: auto;
+    font-size: 12px;
+    line-height: 14px;
+    text-align: center;
+    color: #1E0F53;
+    transition: transform 0.15s ease;
+}
+
+.modern_sidebar_group.is-open > .modern_sidebar_item .modern_sidebar_chevron,
+.modern_sidebar_branch.is-open > .modern_sidebar_subitem .modern_sidebar_chevron {
+    transform: rotate(180deg);
+}
+
+.modern_sidebar_submenu {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    width: 100%;
+    padding: 2px 0 4px;
+}
+
+.modern_sidebar_submenu[hidden] {
+    display: none !important;
+}
+
+.modern_sidebar_subitem {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 36px;
+    margin: 0;
+    padding: 8px 10px 8px calc(12px + var(--xas-menu-depth, 0) * 16px);
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #1E0F53;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-align: left;
+    cursor: pointer;
+}
+
+.modern_sidebar_subitem_label {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.modern_sidebar_subitem:hover {
+    background: rgba(30, 15, 83, 0.08);
+    color: #1E0F53;
+}
+
+.modern_sidebar_subitem.active {
+    background: #ffffff;
+    color: #401BA6;
+    font-weight: 600;
+}
+
+.modern_sidebar_item::after,
+.modern_sidebar_item::before {
+    display: none;
+}
+
+.modern_sidebar_theme_toggle {
+    display: none !important;
+}
+
+/* ========== HEADER TOP ========== */
+
+/* ========== HEADER TOP ========== */
+
+.modern_header {
+    display: none;
+}
+
+.modern_search {
+    position: relative;
+    width: 320px;
+    max-width: 100%;
+    flex: 0 1 320px;
+}
+
+.modern_search input {
+    width: 100%;
+    height: 42px;
+    border: 1px solid var(--color-border);
+    border-radius: 24px !important; /* Más redondeado */
+    padding: 0 16px 0 45px; /* Más espacio a la izquierda para el icono */
+    font-size: 14px;
+    background: var(--color-background);
+    transition: all 0.3s ease;
+}
+
+.modern_search input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(193, 184, 255, 0.1);
+}
+
+.modern_header_actions {
+    display: flex;
+    align-items: center;
+    gap: 16px; /* Gap más pequeño */
+}
+
+.modern_icon_button {
+    width: 42px;
+    height: 42px;
+    border-radius: 21px !important; /* Completamente redondo */
+    background: var(--color-background);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.modern_icon_button:hover {
+    background: var(--color-border);
+    transform: scale(1.05);
+}
+
+.modern_icon_button .badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background: var(--color-danger);
+    color: white;
+    border-radius: 12px; /* Más redondeado */
+    padding: 3px 7px;
+    font-size: 10px;
+    font-weight: 600;
+    min-width: 18px;
+    text-align: center;
+}
+
+.modern_user_profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 6px 12px 6px 6px;
+    border-radius: 24px; /* Más redondeado */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    background: var(--color-background);
+}
+
+.modern_user_profile:hover {
+    background: var(--color-border);
+    transform: translateY(-1px);
+}
+
+.modern_user_avatar_wrapper {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%; /* Círculo perfecto */
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+}
+
+.modern_user_avatar {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.modern_user_info {
+    display: flex;
+    flex-direction: column;
+}
+
+.modern_user_name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    line-height: 1.2;
+}
+
+.modern_user_role {
+    font-size: 12px;
+    color: var(--color-text-light);
+    line-height: 1.2;
+}
+/* Si no hay imagen, mostrar gradiente */
+.modern_user_avatar[src=""], 
+.modern_user_avatar:not([src]) {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+}
+
+.modern_user_info {
+    display: flex;
+    flex-direction: column;
+}
+
+.modern_user_name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--color-text-dark);
+}
+
+.modern_user_role {
+    font-size: 12px;
+    color: var(--color-text-light);
+}
+
+/* ========== CARDS Y COMPONENTES ========== */
+
+.modern_card {
+    background: var(--color-card-bg);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+}
+
+.modern_card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.modern_card_title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-text-dark);
+    margin-bottom: 16px;
+}
+
+/* Stats cards — mismo lenguaje que xas_metric_card */
+.modern_stat_card {
+    background: var(--xas-surface, #fff);
+    border: 1px solid var(--xas-border, #e5e7eb);
+    border-radius: 16px;
+    padding: 22px;
+    display: grid;
+    gap: 6px;
+    box-shadow: 0 10px 30px rgba(16, 24, 40, 0.045);
+}
+
+.modern_stat_label {
+    font-size: 0.82rem;
+    color: var(--xas-muted, #667085);
+    font-weight: 700;
+}
+
+.modern_stat_value {
+    font-size: #{"clamp(1.45rem, 2.4vw, 2.15rem)"};
+    font-weight: 750;
+    line-height: 1.1;
+    color: var(--xas-ink, #111827);
+}
+
+.modern_stat_change {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 20px;
+}
+
+.modern_stat_change.positive {
+    background: #C6E54B;
+    color: #1E0F53;
+}
+
+.modern_stat_change.negative {
+    background: rgba(239, 68, 68, 0.1);
+    color: var(--color-danger);
+}
+
+/* Buttons */
+.modern_btn {
+    padding: 10px 20px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.modern_btn_primary {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+    color: white;
+}
+
+.modern_btn_primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(193, 184, 255, 0.4);
+}
+
+.modern_btn_secondary {
+    background: var(--color-background);
+    color: var(--color-text-dark);
+}
+
+.modern_btn_secondary:hover {
+    background: var(--color-border);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    html body .o_web_client {
+        padding-left: 0 !important;
+    }
+
+    .modern_header_global {
+        height: 60px;
+        min-height: 60px;
+        padding: 8px 12px;
+        gap: 10px;
+    }
+
+    .modern_header_logo {
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+    }
+
+    .modern_header_actions {
+        width: auto;
+        flex: 1 1 auto;
+        gap: 8px;
+    }
+
+    .modern_search {
+        width: auto;
+        min-width: 0;
+        flex: 1 1 auto;
+    }
+
+    .modern_icon_button,
+    .modern_header_actions > .xas_certificate_alert_button {
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+    }
+
+    .modern_user_profile_trigger {
+        flex: 0 0 auto;
+        padding: 4px;
+    }
+
+    .modern_user_profile_trigger .modern_user_info {
+        display: none;
+    }
+
+    html body .o_web_client .o_action_manager {
+        padding-top: 0 !important;
+    }
+
+    html body .o_main_navbar {
+        height: 0 !important;
+        min-height: 0 !important;
+        padding: 0 !important;
+    }
+
+    .modern_sidebar,
+    html body.xas-sidebar-collapsed .modern_sidebar {
+        display: flex;
+        width: var(--xas-sidebar-rail);
+        max-width: 92vw;
+        z-index: 1100;
+        transform: translateX(-100%);
+        visibility: hidden;
+        background: transparent;
+    }
+    html body.xas-sidebar-panel-open .modern_sidebar,
+    html body.xas-sidebar-collapsed.xas-sidebar-panel-open .modern_sidebar {
+        width: #{"min(92vw, calc(var(--xas-sidebar-rail) + var(--xas-sidebar-panel)))"};
+    }
+    .modern_sidebar.xas_mobile_menu_open,
+    html body.xas-sidebar-collapsed .modern_sidebar.xas_mobile_menu_open {
+        transform: translateX(0);
+        visibility: visible;
+    }
+    html body.xas-sidebar-collapsed .modern_sidebar_panel:not([hidden]) {
+        display: flex !important;
+    }
+    html body.xas-sidebar-collapsed .modern_sidebar_label {
+        display: -webkit-box;
+        max-width: 68px;
+        opacity: 1;
+    }
+    .xas_mobile_menu_button { display: inline-flex !important; flex-shrink: 0; }
+    .xas_mobile_menu_backdrop {
+        display: block !important;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, .35);
+        border: 0;
+        z-index: 1099;
+    }
+    html body.xas-mobile-nav-open { overflow: hidden; }
+    .modern_search { display: none; }
+    .modern_header_actions { flex: 0 0 auto; margin-left: auto; }
+
+    html body,
+    html body.xas-sidebar-collapsed {
+        --xas-sidebar-width: 0px;
+    }
+
+    html body.o_web_client,
+    html body .o_web_client,
+    html body.xas-sidebar-collapsed.o_web_client,
+    html body.xas-sidebar-collapsed .o_web_client {
+        padding-left: 0 !important;
+    }
+
+    .modern_header {
+        left: 0;
+    }
+}
+
+.xas_mobile_menu_button,
+.xas_mobile_menu_backdrop { display: none; }
+
+.modern_user_profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.modern_user_profile:hover {
+    background: var(--color-background);
+    transform: translateY(-1px);
+}
+
+/* ========== RELOJ DIGITAL ========== */
+
+.modern_clock {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-left: 20px;
+    gap: 2px;
+}
+
+.modern_clock_time {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--color-text-dark);
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+}
+
+.modern_clock_date {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--color-text-light);
+    text-transform: capitalize;
+}
+
+/* Responsive: Ocultar fecha en pantallas pequeñas */
+@media (max-width: 768px) {
+    .modern_clock_date {
+        display: none;
+    }
+    
+    .modern_clock_time {
+        font-size: 16px;
+    }
+}

@@ -1,0 +1,11 @@
+.xas_cfdi_processing {position:fixed;inset:0;z-index:11000;display:grid;place-items:center;background:rgba(15,24,39,.5);padding:1rem;}
+.xas_cfdi_processing_card {inline-size:100%;max-inline-size:30rem;padding:2rem;text-align:center;background:#fff;border-radius:1.2rem;box-shadow:0 20px 60px rgba(0,0,0,.2);color:#183f33;}
+.xas_cfdi_processing_card h2 {font-size:1.4rem;margin-block:1rem .7rem;}
+.xas_cfdi_processing_card p {line-height:1.6;margin-block-end:.8rem;}
+.xas_cfdi_processing_card small {color:#52695f;}
+progress.xas_cfdi_spinner:indeterminate {appearance:none;display:inline-block;inline-size:3rem;block-size:3rem;border:4px solid #dbece3;border-block-start-color:#087b61;border-radius:50%;background:transparent;animation:xas-cfdi-spin 1s linear infinite;}
+progress.xas_cfdi_spinner::-webkit-progress-bar {display:none;}
+progress.xas_cfdi_spinner::-moz-progress-bar {display:none;}
+@keyframes xas-cfdi-spin {to {transform:rotate(1turn);}}
+@media (prefers-reduced-motion:reduce) {progress.xas_cfdi_spinner:indeterminate {animation-duration:6s;}}
+@media (forced-colors:active) {progress.xas_cfdi_spinner:indeterminate {forced-color-adjust:none;border-color:Canvas;border-block-start-color:CanvasText;}}

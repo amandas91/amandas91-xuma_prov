@@ -1,0 +1,31 @@
+<templates xml:space="preserve">
+    <t t-name="xas_as_ai_agent.HelpVisualRecorder">
+        <section class="o_tour_recorder xas_visual_recorder" aria-label="Crear recorrido visualmente">
+            <header><strong><i class="fa fa-video-camera me-2"/>Crear recorrido visualmente</strong><div>
+                <button class="btn btn-sm text-white" t-on-click="() => state.collapsed = !state.collapsed" aria-label="Minimizar o ampliar grabador"><i class="fa fa-window-minimize"/></button>
+                <button class="btn btn-sm text-white" t-on-click="() => props.onClose()" aria-label="Cerrar grabador"><i class="fa fa-times"/></button>
+            </div></header>
+            <div class="xas_visual_body" t-if="!state.collapsed">
+                <p t-if="props.recording.single_step" class="alert alert-info">Corrección de un solo paso. Navega con la grabación pausada hasta la pantalla correcta. Inicia la grabación y pulsa el control que debe usar el cliente; se pausará después de capturarlo. Edita la instrucción y guarda.</p>
+                <p class="text-muted">Base de prueba. Tus clics operan aquí: utiliza datos ficticios. Sólo se guardan instrucciones y controles, no lo que escribas en los formularios.</p>
+                <label class="form-label" for="xas_record_title">¿Qué permite hacer esta guía?</label>
+                <input id="xas_record_title" class="form-control mb-3" maxlength="120" t-model="state.tourName" t-on-change="persist"/>
+                <div class="d-flex gap-2 align-items-center mb-3 flex-wrap">
+                    <button class="btn btn-primary" t-on-click="toggleRecording" t-att-disabled="state.busy"><i t-att-class="state.recording ? 'fa fa-pause me-2' : 'fa fa-circle me-2'"/><t t-esc="state.recording ? 'Pausar grabación' : 'Iniciar grabación'"/></button>
+                    <span class="badge rounded-pill text-bg-light"><t t-esc="state.steps.length"/> / <t t-esc="props.recording.single_step ? 1 : 15"/> pasos</span>
+                </div>
+                <p class="small text-muted">Graba menús, Nuevo y campos. Guardar, confirmar y otros botones no se incluyen. Edita cada instrucción antes de guardar.</p>
+                <ol class="xas_visual_steps">
+                    <li t-foreach="state.steps" t-as="step" t-key="step_index">
+                        <div class="d-flex gap-2 align-items-start"><textarea class="form-control" rows="2" t-model="step.content" t-on-change="persist" aria-label="Instrucción del paso"/>
+                            <button class="btn btn-outline-danger" t-on-click="() => this.removeStep(step_index)" title="Quitar paso"><i class="fa fa-trash"/></button></div>
+                    </li>
+                </ol>
+                <p t-if="!state.steps.length" class="text-muted">Pulsa Iniciar grabación y navega desde el menú lateral.</p>
+                <div t-if="state.error" class="alert alert-warning text-break" role="alert" t-esc="state.error"/>
+                <div t-if="state.saved" class="alert alert-success" role="status"><t t-if="props.recording.single_step">Control guardado. Regresa a la fila en administración y pulsa Aplicar corrección. Todavía no está validado ni publicado.</t><t t-else="">Borrador guardado. Regresa a la pregunta en administración, recarga la página y pulsa Importar recorrido completo. Todavía no está publicado.</t></div>
+                <button class="btn btn-success w-100" t-on-click="saveTour" t-att-disabled="!state.steps.length || state.busy"><i class="fa fa-save me-2"/><t t-esc="state.busy ? 'Guardando…' : 'Guardar borrador'"/></button>
+            </div>
+        </section>
+    </t>
+</templates>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <clipPath id="tl"><polygon points="0,0 512,0 0,512"/></clipPath>
+    <clipPath id="br"><polygon points="512,0 512,512 0,512"/></clipPath>
+    <clipPath id="tr"><polygon points="0,0 512,0 512,512"/></clipPath>
+    <clipPath id="bl"><polygon points="0,0 512,512 0,512"/></clipPath>
+  </defs>
+  <rect x="4" y="4" width="504" height="504" rx="110" fill="#FFFFFF" stroke="#E7E3F3" stroke-width="8"/>
+  <g stroke-width="96" stroke-linecap="round">
+    <line x1="150" y1="150" x2="362" y2="362" stroke="#4A1FC8" clip-path="url(#tl)"/>
+    <line x1="150" y1="150" x2="362" y2="362" stroke="#8F67EE" clip-path="url(#br)"/>
+    <line x1="150" y1="362" x2="362" y2="150" stroke="#4A1FC8" clip-path="url(#bl)"/>
+    <line x1="150" y1="362" x2="362" y2="150" stroke="#C7E84E" clip-path="url(#tr)"/>
+  </g>
+  <circle cx="368" cy="144" r="58" fill="#C7E84E"/>
+  <polygon points="256,188 324,256 256,324 188,256" fill="#5A3CC4"/>
+</svg>

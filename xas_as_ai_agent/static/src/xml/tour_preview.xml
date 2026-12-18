@@ -1,0 +1,9 @@
+<templates xml:space="preserve">
+    <t t-name="xas_as_ai_agent.TourStartWidget" t-inherit="web_tour.TourStartWidget" t-inherit-mode="extension">
+        <xpath expr="//button[1]" position="attributes"><attribute name="t-if">!this.isHelpDraft</attribute></xpath>
+        <xpath expr="//button[2]" position="attributes"><attribute name="t-if">!this.isHelpDraft</attribute></xpath>
+        <xpath expr="//button[2]" position="after">
+            <button t-if="this.isHelpDraft" type="button" class="btn btn-primary" t-on-click.prevent.stop="openHelpPreview"><i class="fa fa-map-signs me-2"/>Probar manualmente en base aislada</button>
+        </xpath>
+    </t>
+</templates>

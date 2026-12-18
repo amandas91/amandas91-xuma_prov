@@ -1,0 +1,33 @@
+{
+    'name': 'Agente IA y soporte TU ERP',
+    'version': '19.0.1.18.7',
+    'author': 'Analytica Space',
+    'license': 'LGPL-3',
+    'depends': ['mail', 'web', 'web_tour'],
+    'data': ['security/security.xml', 'security/ir.model.access.csv',
+             'data/sources.xml', 'data/research_cron.xml', 'views/agent_views.xml', 'views/source_review_wizard_views.xml', 'views/guided_tour_views.xml', 'views/provider_limits_views.xml'],
+    'assets': {'web.assets_backend': [
+        'xas_as_ai_agent/static/src/js/research_status.js',
+        'xas_as_ai_agent/static/src/js/tour_preview.js',
+        'xas_as_ai_agent/static/src/js/tour_browser.js',
+        'xas_as_ai_agent/static/src/js/visual_tour_service.js',
+        'xas_as_ai_agent/static/src/js/help_tour_controls.js',
+        'xas_as_ai_agent/static/src/xml/tour_preview.xml',
+        'xas_as_ai_agent/static/src/xml/help_tour_controls.xml',
+        'xas_as_ai_agent/static/src/css/help_tour_controls.css',
+        'xas_as_ai_agent/static/src/css/research_status.css',
+        'xas_as_ai_agent/static/src/css/knowledge_form.css',
+        'xas_as_ai_agent/static/src/css/faq_settings.css',
+        'xas_as_ai_agent/static/src/css/provider_limits.css',
+    ], 'web_tour.interactive': [
+        'xas_as_ai_agent/static/src/js/help_tour_interactive.js',
+    ], 'xas_as_ai_agent.recorder': [
+        ('include', 'web_tour.recorder'),
+        'xas_as_ai_agent/static/src/js/visual_tour_capture.js',
+        'xas_as_ai_agent/static/src/js/visual_tour_recorder.js',
+        'xas_as_ai_agent/static/src/xml/visual_tour_recorder.xml',
+        'xas_as_ai_agent/static/src/css/visual_tour_recorder.css',
+    ]},
+    'installable': True,
+    'application': False,
+}

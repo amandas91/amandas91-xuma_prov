@@ -1,0 +1,152 @@
+/* Coder: Giovany Villarreal (giv@analytica.space) */
+.xas_knowledge_form .o_form_sheet_bg { max-width: none; margin-right: 0; }
+.xas_knowledge_form .o_form_sheet { width: 100%; max-width: 1440px; margin-left: auto; margin-right: auto; padding: 28px !important; }
+.xas_knowledge_form .o_statusbar_buttons { gap: 6px; }
+.xas_knowledge_form .o_statusbar_buttons .btn { border-radius: 9px; padding: 8px 14px; }
+.xas_knowledge_form .xas_knowledge_hero { display: flex; align-items: center; gap: 20px; padding: 26px 28px; margin-bottom: 20px; border: 1px solid #d9ece5; border-radius: 18px; background: linear-gradient(110deg, #edf9f4, #f8fbfa); }
+.xas_knowledge_form .xas_knowledge_hero_icon { display: grid; place-items: center; flex: 0 0 58px; height: 58px; border-radius: 16px; color: #087f66; background: #d9f0e6; font-size: 25px; }
+.xas_knowledge_form .xas_knowledge_heading { min-width: 0; flex: 1; }
+.xas_knowledge_form .xas_knowledge_eyebrow { color: #397764; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; margin-bottom: 10px; }
+.xas_knowledge_form .xas_knowledge_title_label { font-size: 12px; color: #65758a; margin-bottom: 3px; }
+.xas_knowledge_form .xas_knowledge_heading h1 { font-size: clamp(23px, 2vw, 32px); font-weight: 700; line-height: 1.3; color: #192b36; margin: 0 0 8px; }
+.xas_knowledge_form .xas_knowledge_heading h1 .o_field_widget { width: 100%; }
+.xas_knowledge_form .xas_knowledge_heading p { color: #63758a; margin: 0; font-size: 13px; }
+.xas_knowledge_form .xas_knowledge_notice { display: flex; align-items: flex-start; gap: 12px; padding: 14px 18px; border-radius: 12px; background: #f0f5ff; color: #3e5881; margin-bottom: 16px; }
+.xas_knowledge_form .xas_knowledge_notice > i { margin-top: 2px; font-size: 19px; }
+.xas_knowledge_form .xas_knowledge_notice strong, .xas_knowledge_form .xas_knowledge_notice span { display: block; }
+.xas_knowledge_form .xas_knowledge_notice span { margin-top: 3px; font-size: 12px; line-height: 1.6; }
+.xas_knowledge_form .xas_knowledge_notice--approved { color: #087f66; background: #edf9f3; }
+.xas_knowledge_form .xas_knowledge_notice--rejected { color: #a83137; background: #fff1f2; }
+.xas_knowledge_form .xas_knowledge_notice--similar { color: #866119; background: #fff8e8; }
+.xas_knowledge_form .xas_knowledge_approval { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin-top: 4px; }
+.xas_knowledge_form .xas_knowledge_layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; align-items: start; }
+.xas_knowledge_form .xas_knowledge_main, .xas_knowledge_form .xas_knowledge_sidebar { display: grid; gap: 20px; min-width: 0; }
+.xas_knowledge_form .xas_knowledge_sidebar { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); align-items: stretch; }
+.xas_knowledge_form .xas_knowledge_guided_tour { width: 100%; margin-top: 22px; }
+.xas_knowledge_form .xas_knowledge_card { min-width: 0; padding: 22px; border: 1px solid #e3e9ee; border-radius: 16px; background: #fff; box-shadow: 0 3px 14px #203d4b05; }
+.xas_knowledge_form .xas_knowledge_card_heading { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+.xas_knowledge_form .xas_knowledge_card_heading > i { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 38px; border-radius: 11px; background: #edf7f2; color: #087f66; font-size: 18px; }
+.xas_knowledge_form .xas_knowledge_card_heading h2 { color: #243447; font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+.xas_knowledge_form .xas_knowledge_card_heading p, .xas_knowledge_form .xas_knowledge_hint { color: #68778b; font-size: 12px; line-height: 1.6; margin: 0; }
+.xas_knowledge_form .xas_knowledge_card > .o_field_widget { display: block; width: 100%; }
+.xas_knowledge_form .xas_knowledge_question { background: #f8fbfa; }
+.xas_knowledge_form .xas_knowledge_question .o_field_text { color: #34475b; font-size: 15px; line-height: 1.7; }
+.xas_knowledge_form .xas_knowledge_solution .o_field_text { color: #344054; font-size: 14px; line-height: 1.85; }
+.xas_knowledge_form .xas_knowledge_card .o_field_text > div { white-space: pre-wrap; overflow-wrap: anywhere; }
+.xas_knowledge_form .xas_knowledge_card .o_input { padding: 10px 12px; border: 1px solid #dce5eb; border-radius: 9px; background-color: #fafcfd; }
+.xas_knowledge_form .xas_knowledge_card .o_input:focus { border-color: #0d9374; outline: 2px solid #0d93742b; outline-offset: 2px; }
+/* El autoajuste nativo asigna altura al contenedor y al textarea.
+   Ambos deben respetar el límite para evitar espacio vacío bajo el editor. */
+.xas_knowledge_form .xas_knowledge_solution .o_field_text { max-height: 580px; overflow-y: auto; }
+.xas_knowledge_form .xas_knowledge_solution .o_field_text > div { height: auto !important; }
+.xas_knowledge_form .xas_knowledge_solution textarea { min-height: 180px; max-height: 580px; overflow-y: auto !important; }
+.xas_knowledge_form .xas_knowledge_keywords_action { margin-top: 15px; border-radius: 9px; }
+.xas_knowledge_form .xas_knowledge_error { color: #b42318; margin-top: 12px; font-size: 12px; }
+.xas_knowledge_form .xas_knowledge_sidebar .o_group { margin-bottom: 0; }
+.xas_knowledge_form .xas_knowledge_sidebar .o_form_label { color: #68778b; font-weight: 500; }
+.xas_knowledge_form .xas_knowledge_evidence { margin-top: 0; }
+.xas_knowledge_form .xas_knowledge_solution .tab-pane > .o_field_widget { display: block; width: 100%; }
+.xas_knowledge_form .xas_knowledge_solution .xas_knowledge_card_heading { margin-top: 16px; }
+.xas_knowledge_form .xas_knowledge_evidence .xas_knowledge_hint { margin: 8px 0 18px; }
+.xas_knowledge_form .xas_knowledge_evidence .nav-link { padding: 12px 18px; font-weight: 600; }
+.xas_knowledge_form .xas_ai_research_status { padding: 14px; border-radius: 12px; }
+.xas_knowledge_form .xas_ai_research_status strong { font-size: 13px; }
+.xas_knowledge_form .xas_ai_research_status small { font-size: 12px; }
+@media (max-width: 991px) {
+    .xas_knowledge_form .xas_knowledge_layout { grid-template-columns: minmax(0, 1fr); }
+    .xas_knowledge_form .xas_knowledge_sidebar { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+}
+@media (max-width: 575px) {
+    .xas_knowledge_form .o_form_sheet { padding: 14px !important; }
+    .xas_knowledge_form .xas_knowledge_hero { padding: 20px 16px; gap: 12px; align-items: flex-start; }
+    .xas_knowledge_form .xas_knowledge_hero_icon { flex-basis: 42px; height: 42px; font-size: 20px; }
+    .xas_knowledge_form .xas_knowledge_card { padding: 18px; }
+    .xas_knowledge_form .xas_knowledge_sidebar { grid-template-columns: minmax(0, 1fr); }
+}
+
+.xas_knowledge_form .xas_knowledge_card_heading h2 .o_form_label { color: inherit; font-weight: inherit; margin: 0; }
+.xas_knowledge_form .xas_knowledge_guided_tour .btn { border-radius: 10px; padding: 10px 16px; white-space: normal; }
+.xas_knowledge_form .xas_knowledge_guided_tour .o_group { margin-bottom: 12px; }
+.xas_tour_summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 16px; align-items: stretch; }
+.xas_tour_summary_card { min-width: 0; padding: 18px; border: 1px solid #e0e9e6; border-radius: 14px; background: linear-gradient(145deg, #f6fbf9, #fff); }
+.xas_tour_summary_card h3 { color: #285347; font-size: 14px; font-weight: 700; margin: 0 0 18px; }
+.xas_tour_summary_card .o_group { margin-bottom: 0 !important; }
+.xas_tour_summary_card .o_form_label { color: #68778b; font-size: 12px; font-weight: 500; }
+.xas_tour_summary_card .o_field_widget { min-width: 0; max-width: 100%; }
+.xas_tour_summary_card .o_field_badge .badge { white-space: normal !important; overflow-wrap: anywhere; line-height: 1.5; padding: 5px 9px; }
+.xas_tour_summary_card p { font-size: 12px; line-height: 1.6; }
+.xas_tour_summary_activity { padding: 14px 18px; border-left: 3px solid #7f9c92; border-radius: 8px; background: #f4f7f6; }
+.xas_tour_summary_activity strong { display: block; color: #435b53; margin-bottom: 6px; }
+.xas_tour_action_groups { display: grid; gap: 14px; }
+.xas_tour_action_group { padding: 16px; border: 1px solid #e3e9ee; border-radius: 12px; background: #f8fbfa; }
+.xas_tour_action_group h3 { font-size: 14px; font-weight: 700; margin-bottom: 10px; }
+.xas_tour_action_group p { font-size: 12px; margin-bottom: 12px; }
+.xas_tour_more_actions { border: 1px solid #e3e9ee; border-radius: 10px; }
+.xas_tour_more_actions summary { cursor: pointer; padding: 12px 16px; font-weight: 600; color: #526375; }
+.xas_tour_more_actions summary:focus-visible { outline: 2px solid #087f66; outline-offset: 2px; }
+.xas_knowledge_guided_tour .xas_tour_json_report {
+    max-height: 420px;
+    overflow: auto;
+    padding: 16px;
+    border: 1px solid #e3e9ee;
+    border-radius: 10px;
+    background: #f8fafb;
+    font-family: monospace;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* Conservar la lista editable nativa sin comprimir estados ni revisión humana.
+   En espacios estrechos se desplaza la tabla, no el formulario completo. */
+.xas_knowledge_guided_tour .o_field_widget[name="xas_tour_proposal_step_ids"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+}
+.xas_knowledge_guided_tour .o_field_widget[name="xas_tour_proposal_step_ids"] .o_list_renderer {
+    overflow-x: auto;
+    border: 1px solid #e3e9ee;
+    border-radius: 12px;
+}
+.xas_knowledge_guided_tour .o_field_widget[name="xas_tour_proposal_step_ids"] .o_list_table {
+    min-width: 1120px;
+}
+.xas_knowledge_guided_tour .o_field_widget[name="xas_tour_proposal_step_ids"] th {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.5;
+    padding-top: 14px;
+    padding-bottom: 14px;
+    background: #f4f8f7;
+}
+.xas_knowledge_guided_tour .o_field_widget[name="xas_tour_proposal_step_ids"] th > div,
+.xas_knowledge_guided_tour .o_field_widget[name="xas_tour_proposal_step_ids"] th .text-truncate,
+.xas_knowledge_guided_tour .o_field_widget[name="xas_tour_proposal_step_ids"] td.o_data_cell,
+.xas_knowledge_guided_tour .o_field_widget[name="xas_tour_proposal_step_ids"] td .text-truncate {
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+}
+.xas_knowledge_guided_tour .o_field_widget[name="xas_tour_proposal_step_ids"] td {
+    vertical-align: top;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+.xas_knowledge_guided_tour [name="xas_tour_proposal_step_ids"] [data-name="xas_content"] { min-width: 290px; }
+.xas_knowledge_guided_tour [name="xas_tour_proposal_step_ids"] [data-name="xas_auto_state"] { min-width: 180px; }
+.xas_knowledge_guided_tour [name="xas_tour_proposal_step_ids"] [data-name="xas_auto_message"] { min-width: 270px; }
+.xas_knowledge_guided_tour [name="xas_tour_proposal_step_ids"] [data-name="xas_human_validated"] { min-width: 150px; text-align: center; }
+.xas_knowledge_guided_tour [name="xas_tour_proposal_step_ids"] [data-name="xas_checked_by"] { min-width: 140px; }
+.xas_knowledge_guided_tour .o_list_table th[data-name="xas_human_validated"] { width: 160px !important; min-width: 160px !important; }
+.xas_knowledge_guided_tour .o_list_table th[data-name="xas_auto_state"] { width: 190px !important; min-width: 190px !important; }
+.xas_knowledge_guided_tour .o_list_table th[data-name="xas_checked_by"] { width: 150px !important; min-width: 150px !important; }
+.xas_knowledge_guided_tour [name="xas_tour_proposal_step_ids"] .o_field_badge,
+.xas_knowledge_guided_tour [name="xas_tour_proposal_step_ids"] .badge {
+    max-width: none;
+    white-space: normal !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+    line-height: 1.5;
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- set_param updates an existing key instead of trying to create a
+         duplicate ir.config_parameter record in databases already configured. -->
+    <function model="ir.config_parameter" name="set_param">
+        <value eval="'xas_tu_erp_base.brand_name'"/>
+        <value eval="'TU ERP'"/>
+    </function>
+    <function model="ir.config_parameter" name="set_param">
+        <value eval="'web.web_app_name'"/>
+        <value eval="'TU ERP'"/>
+    </function>
+</odoo>

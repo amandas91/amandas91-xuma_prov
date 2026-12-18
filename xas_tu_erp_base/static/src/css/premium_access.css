@@ -1,0 +1,45 @@
+.xas_premium_card { margin:16px 0; padding:28px; border:1px solid #dcebe6; border-radius:20px; background:linear-gradient(135deg,#fff,#f0fbf7); color:#183f35; box-shadow:0 8px 24px #133f3508; }
+.xas_premium_card h1 {font-size:28px;font-weight:750;margin:12px 0;line-height:1.2;}
+.xas_premium_eyebrow {color:#07856b;font-size:11px;font-weight:750;letter-spacing:1.6px;}
+.xas_premium_note {padding:16px;border-radius:12px;background:#e6f6f0;line-height:1.6;margin:18px 0;}
+.xas_premium_card .btn-primary {border-radius:10px;background:#079879;border-color:#079879;padding:10px 18px;}
+
+/* Coupon-style redemption keeps the native Odoo input and validation. */
+.xas_premium_coupon {max-inline-size:38rem;margin-inline:auto;padding:1.5rem;text-align:center;color:#183f35;}
+.xas_premium_coupon_icon {display:grid;place-items:center;inline-size:4rem;block-size:4rem;border-radius:1.25rem;margin:0 auto 1rem;background:#e3f6ef;color:#07856b;font-size:2rem;}
+.xas_premium_coupon h1 {font-size:clamp(1.5rem,4vw,2rem);font-weight:750;line-height:1.2;margin:0.75rem 0;}
+.xas_premium_coupon_intro {color:#596b65;line-height:1.65;margin-block-end:1.5rem;}
+.xas_premium_coupon_entry {text-align:start;}
+.xas_premium_coupon_entry > label {display:block;font-weight:650;margin-block-end:0.5rem;}
+.xas_premium_coupon_code {display:block!important;width:100%;margin-block-end:1rem;}
+.xas_premium_coupon_code input {font-size:1.25rem!important;letter-spacing:0.06em;font-weight:650;min-block-size:3.5rem;border:1px solid #71877d!important;border-radius:0.75rem;padding:0.75rem 1rem!important;background:#fff!important;}
+.xas_premium_coupon_code input:focus-visible {outline:3px solid #07856b;outline-offset:2px;}
+.xas_premium_coupon .xas_premium_coupon_cta {inline-size:100%;min-block-size:3rem;padding:0.85rem 1rem;border-radius:0.75rem;font-size:1rem;font-weight:650;background:#079879;border-color:#079879;white-space:normal;}
+.xas_premium_coupon .xas_premium_coupon_cta:hover {background:#06765f;border-color:#06765f;}
+.xas_premium_coupon_conditions {margin-block:1.25rem;padding:1rem;border:1px solid #c5dfd3;background:#f0faf5;border-radius:0.75rem;text-align:start;overflow-wrap:anywhere;}
+.xas_premium_coupon_accept {display:flex;gap:0.65rem;align-items:center;text-align:start;margin-block:1rem;}
+.xas_premium_coupon_accept label {margin:0;white-space:normal;}
+.xas_premium_coupon_hint {color:#596b65;font-size:0.875rem;line-height:1.6;margin-block:1rem;}
+.xas_premium_coupon .xas_premium_note {font-size:0.875rem;text-align:start;margin-block-end:0;}
+@media(max-width:575px){.xas_premium_coupon {padding:0.5rem;}}
+
+.xas_premium_replacement_warning {margin-block:1.25rem;padding:1.25rem;text-align:start;border:2px solid #a43a12;border-inline-start-width:0.5rem;border-radius:0.75rem;background:#fff3df;color:#672609;box-shadow:0 4px 16px #a43a121a;}
+.xas_premium_replacement_warning > .fa {font-size:1.75rem;margin-block-end:0.5rem;}
+.xas_premium_replacement_warning h2 {font-size:1.35rem;font-weight:750;color:#672609;}
+.xas_premium_replacement_warning p {line-height:1.65;}
+
+/* Reviewed offer: a distinct hero keeps the plan and duration unmistakable. */
+.xas_premium_coupon_conditions {padding:0;border:0;background:transparent;}
+.xas_premium_offer {border:1px solid #b7d9ca;border-radius:1.25rem;background:#fff;box-shadow:0 12px 30px #123e3214;text-align:center;}
+.xas_premium_offer_hero {padding:1.75rem 1.25rem;border-radius:1.2rem 1.2rem 0 0;background:#124b3b;background:linear-gradient(135deg,#103c30,#08795e);color:#fff;}
+.xas_premium_offer_badge {display:inline-block;padding:0.4rem 0.8rem;border:1px solid #a4dfc7;border-radius:2rem;color:#d5ffec;font-size:0.7rem;font-weight:750;letter-spacing:0.12em;}
+.xas_premium_coupon .xas_premium_offer h2 {font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.2;font-weight:800;color:#fff;margin-block:1rem 0.5rem;}
+.xas_premium_offer_hero p {color:#ddf9ed;line-height:1.6;margin-block:0.5rem;}
+.xas_premium_offer_duration {display:flex;flex-direction:column;align-items:center;gap:0.25rem;margin-block:1rem;}
+.xas_premium_offer_duration strong {font-size:clamp(3rem,10vw,4.5rem);line-height:1.1;font-weight:800;color:#d2f272;}
+.xas_premium_offer_duration span {font-size:1.05rem;font-weight:650;color:#fff;}
+.xas_premium_offer_details {padding:1.25rem;text-align:start;display:grid;gap:1rem;}
+.xas_premium_offer_label {display:block;font-size:0.7rem;font-weight:750;letter-spacing:0.08em;color:#537364;margin-block-end:0.4rem;}
+.xas_premium_offer_details > div > strong {display:block;font-size:1.15rem;color:#194e3b;}
+.xas_premium_offer_details p {line-height:1.65;margin:0;color:#254d3e;}
+.xas_premium_offer_tip {padding:1rem;border-radius:0.8rem;background:#eff8e5;border:1px solid #d4e4bf;color:#34512b;line-height:1.65;font-size:0.9rem;}

@@ -1,0 +1,7 @@
+abi <abi/4.0>,
+include <tunables/global>
+
+# Excepción autorizada sólo para este Chromium versionado; /opt y toda su ruta son de root.
+profile tuerp-tour-chromium /opt/tuerp-tour-browsers/chromium_headless_shell-1248/chrome-headless-shell-linux64/chrome-headless-shell flags=(unconfined) {
+  userns,
+}

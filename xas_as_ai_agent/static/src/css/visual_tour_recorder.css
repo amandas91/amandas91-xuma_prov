@@ -1,0 +1,7 @@
+.xas_visual_recorder { position: fixed; right: 20px; bottom: 20px; width: min(500px, calc(100vw - 32px)); border: 1px solid #d8e6e1; border-radius: 18px; background: white; box-shadow: 0 12px 45px #153c3333; overflow: hidden; color: #203a35; }
+.xas_visual_recorder > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; background: #087c65; color: white; }
+.xas_visual_recorder .xas_visual_body { padding: 18px; max-height: 65vh; overflow-y: auto; overflow-wrap: anywhere; }
+.xas_visual_recorder .btn { border-radius: 10px; white-space: normal; }
+.xas_visual_recorder .xas_visual_steps { padding-left: 24px; }
+.xas_visual_recorder .xas_visual_steps li { margin-bottom: 12px; padding-left: 4px; }
+.xas_visual_recorder textarea { resize: vertical; min-width: 0; }

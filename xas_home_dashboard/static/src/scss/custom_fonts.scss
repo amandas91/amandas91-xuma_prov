@@ -1,0 +1,15 @@
+@font-face {
+    font-family: 'JuliusSansOne';
+    src: url('/xas_home_dashboard/static/src/fonts/JuliusSansOne-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+// Aplicar globalmente en todo Odoo
+* {
+    font-family: 'JuliusSansOne', sans-serif !important;
+}
+
+body {
+    font-family: 'JuliusSansOne', sans-serif !important;
+}

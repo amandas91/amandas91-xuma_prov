@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Acción del Dashboard -->
+    <record id="action_home_dashboard" model="ir.actions.client">
+        <field name="name">Inicio</field>
+        <field name="tag">home_dashboard</field>
+        <field name="target">current</field>
+    </record>
+
+    <record id="action_sales_dashboard" model="ir.actions.client">
+        <field name="name">Inicio de Ventas</field>
+        <field name="tag">tuerp_sales_dashboard</field>
+    </record>
+    <record id="action_purchase_dashboard" model="ir.actions.client">
+        <field name="name">Inicio de Compras</field>
+        <field name="tag">tuerp_purchase_dashboard</field>
+    </record>
+    <record id="action_pos_dashboard" model="ir.actions.client">
+        <field name="name">Inicio de Punto de venta</field>
+        <field name="tag">tuerp_pos_dashboard</field>
+    </record>
+    <record id="action_inventory_dashboard" model="ir.actions.client">
+        <field name="name">Inicio de Inventario</field>
+        <field name="tag">tuerp_inventory_dashboard</field>
+    </record>
+    <record id="sale.sale_menu_root" model="ir.ui.menu">
+        <field name="action" ref="action_sales_dashboard"/>
+    </record>
+    <record id="purchase.menu_purchase_root" model="ir.ui.menu">
+        <field name="action" ref="action_purchase_dashboard"/>
+    </record>
+    <record id="point_of_sale.menu_point_root" model="ir.ui.menu">
+        <field name="action" ref="action_pos_dashboard"/>
+    </record>
+    <record id="stock.menu_stock_root" model="ir.ui.menu">
+        <field name="action" ref="action_inventory_dashboard"/>
+    </record>
+
+    <!-- Menú principal -->
+    <menuitem 
+        id="menu_home_dashboard_root"
+        name="Home"
+        action="action_home_dashboard"
+        sequence="1"
+        web_icon="home_dashboard,static/description/icon.png"/>
+
+</odoo>

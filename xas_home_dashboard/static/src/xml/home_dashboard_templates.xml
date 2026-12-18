@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="home_dashboard.Dashboard">
+        <div class="home_dashboard_wrapper">
+
+            <!-- Contenido al estilo Reportes operativos -->
+            <div class="dashboard_container xas_home_surface">
+                <header class="xas_tu_erp_page_header xas_report_header xas_home_header">
+                    <div class="xas_tu_erp_page_header_brand">
+                        <span class="xas_tu_erp_eyebrow xas_report_eyebrow" t-esc="brandName"/>
+                        <h1>Inicio</h1>
+                        <p>
+                            Bienvenido, <strong t-esc="state.userName"/>
+                            · <t t-esc="state.userCompany"/>
+                        </p>
+                    </div>
+                    <div class="xas_tu_erp_page_header_actions xas_home_header_actions">
+                        <button type="button" class="btn btn-primary xas_home_primary_btn"
+                                data-action="xas_tu_erp_base.action_tu_erp_reports">
+                            <i class="fa fa-bar-chart me-1"/>Ver tableros
+                        </button>
+                    </div>
+                </header>
+
+                <nav class="xas_report_tabs xas_home_quick_tabs" aria-label="Accesos rápidos">
+                    <button type="button"
+                            data-action="sale.action_quotations_with_onboarding,sale.action_quotations"
+                            data-menu="sale.sale_menu_root">
+                        <img src="/xas_home_dashboard/static/src/img/sidebar/ventas.png" alt="" aria-hidden="true"/>Ventas
+                    </button>
+                    <button type="button"
+                            data-action="purchase.purchase_rfq"
+                            data-menu="purchase.menu_purchase_root">
+                        <img src="/xas_home_dashboard/static/src/img/sidebar/compras.png" alt="" aria-hidden="true"/>Compras
+                    </button>
+                    <button type="button"
+                            data-action="point_of_sale.action_pos_config_kanban"
+                            data-menu="point_of_sale.menu_point_root">
+                        <img src="/xas_home_dashboard/static/src/img/sidebar/pos.png" alt="" aria-hidden="true"/>Punto de venta
+                    </button>
+                    <button type="button"
+                            data-action="account.action_move_out_invoice"
+                            data-menu="account.menu_finance">
+                        <img src="/xas_home_dashboard/static/src/img/sidebar/facturacion.png" alt="" aria-hidden="true"/>Facturación
+                    </button>
+                    <button type="button"
+                            data-action="stock.action_picking_tree_all,stock.stock_picking_action_picking_type"
+                            data-menu="stock.menu_stock_root">
+                        <img src="/xas_home_dashboard/static/src/img/sidebar/inventario.png" alt="" aria-hidden="true"/>Inventario
+                    </button>
+                </nav>
+
+                <section class="xas_metric_grid">
+                    <article class="xas_metric_card">
+                        <span>Total ventas</span>
+                        <strong t-if="!state.metricsLoading" t-esc="formatCurrency(state.salesTotal)"/>
+                        <strong t-else="">…</strong>
+                        <small>Ventas + POS del mes</small>
+                    </article>
+                    <article class="xas_metric_card">
+                        <span>Facturas</span>
+                        <strong t-if="!state.metricsLoading" t-esc="formatCurrency(state.invoicesTotal)"/>
+                        <strong t-else="">…</strong>
+                        <small t-esc="(state.invoicesCount || 0) + ' facturas publicadas'"/>
+                    </article>
+                    <article class="xas_metric_card">
+                        <span>Reportes</span>
+                        <strong t-if="!state.metricsLoading" t-esc="formatNumber(state.operations)"/>
+                        <strong t-else="">…</strong>
+                        <small t-esc="'Ticket promedio ' + formatCurrency(state.averageTicket)"/>
+                    </article>
+                </section>
+
+                <section class="xas_report_columns xas_home_columns">
+                    <article class="xas_report_panel xas_home_chart">
+                        <div class="xas_panel_heading xas_home_chart_heading">
+                            <div>
+                                <h2>Ventas vs. compras</h2>
+                                <p class="xas_happening_meta">Últimos 7 días</p>
+                            </div>
+                            <div class="xas_home_chart_toggles">
+                                <button type="button"
+                                        t-att-class="state.showSales ? 'is-on' : ''"
+                                        t-on-click="() => this.toggleChartSeries('sales')">
+                                    <i class="dot sales"/>Ventas
+                                </button>
+                                <button type="button"
+                                        t-att-class="state.showPurchases ? 'is-on' : ''"
+                                        t-on-click="() => this.toggleChartSeries('purchases')">
+                                    <i class="dot purchases"/>Compras
+                                </button>
+                            </div>
+                        </div>
+                        <div class="xas_home_chart_canvas">
+                            <canvas t-ref="salesChart"/>
+                            <p t-if="state.chartLoading" class="xas_happening_empty">Cargando gráfica…</p>
+                        </div>
+                        <div class="xas_home_chart_footer">
+                            <div>
+                                <span>Ventas</span>
+                                <strong t-esc="state.chartLoading ? '…' : formatCurrency(state.chartSalesTotal)"/>
+                            </div>
+                            <div>
+                                <span>Compras</span>
+                                <strong t-esc="state.chartLoading ? '…' : formatCurrency(state.chartPurchasesTotal)"/>
+                            </div>
+                            <div>
+                                <span>Diferencia</span>
+                                <strong t-att-class="state.chartDifference >= 0 ? 'is-up' : 'is-down'"
+                                        t-esc="state.chartLoading ? '…' : formatSigned(state.chartDifference)"/>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="xas_report_panel xas_happening_panel">
+                        <div class="xas_panel_heading xas_happening_heading">
+                            <div>
+                                <span t-esc="state.happeningEyebrow"/>
+                                <h2>¿Qué está pasando?</h2>
+                                <p class="xas_happening_meta" t-esc="state.happeningMeta"/>
+                            </div>
+                            <div class="xas_happening_legend">
+                                <span><i class="dot urgent"/>Urgente</span>
+                                <span><i class="dot today"/>Atender hoy</span>
+                                <span><i class="dot review"/>Revisar</span>
+                            </div>
+                        </div>
+                        <p t-if="state.happeningLoading" class="xas_happening_empty">Revisando ventas, inventario y caja…</p>
+                        <p t-elif="!state.happening.length" class="xas_happening_empty">No hay pendientes operativos en este momento.</p>
+                        <ul t-else="" class="xas_happening_list">
+                            <li t-foreach="state.happening" t-as="item" t-key="item.key"
+                                t-attf-class="xas_happening_item sev_{{item.severity}}">
+                                <span class="xas_happening_icon"><i t-attf-class="fa {{item.icon}}"/></span>
+                                <div class="xas_happening_copy">
+                                    <strong t-esc="item.title"/>
+                                    <small t-esc="item.detail"/>
+                                </div>
+                                <div class="xas_happening_side">
+                                    <span t-attf-class="xas_happening_metric {{item.metric_tone}}" t-esc="item.metric"/>
+                                    <button t-if="item.action_label" type="button"
+                                            t-attf-class="xas_happening_action {{item.action_style}}"
+                                            t-on-click="() => this.openHappening(item)"
+                                            t-esc="item.action_label"/>
+                                </div>
+                            </li>
+                        </ul>
+                    </article>
+                </section>
+
+                <section class="xas_report_columns xas_home_bottom">
+                <article class="xas_report_panel xas_home_shortcuts">
+                    <div class="xas_panel_heading">
+                        <div>
+                            <span>Atajos</span>
+                            <h2>Operación diaria</h2>
+                        </div>
+                    </div>
+                    <div class="xas_home_shortcut_list">
+                        <button type="button" class="xas_home_shortcut"
+                                data-action="sale.action_quotations_with_onboarding,sale.action_quotations">
+                            <span class="xas_rank"><i class="fa fa-briefcase"/></span>
+                            <div>
+                                <strong>Cotizaciones</strong>
+                                <small>Crear y dar seguimiento a ventas</small>
+                            </div>
+                        </button>
+                        <button type="button" class="xas_home_shortcut"
+                                data-action="purchase.purchase_rfq">
+                            <span class="xas_rank"><i class="fa fa-shopping-bag"/></span>
+                            <div>
+                                <strong>Solicitudes de compra</strong>
+                                <small>Gestionar proveedores y pedidos</small>
+                            </div>
+                        </button>
+                        <button type="button" class="xas_home_shortcut"
+                                data-action="xas_tu_erp_base.action_tu_erp_reports">
+                            <span class="xas_rank"><i class="fa fa-bar-chart"/></span>
+                            <div>
+                                <strong>Reportes operativos</strong>
+                                <small>Inventario, clientes, proveedores y ventas</small>
+                            </div>
+                        </button>
+                    </div>
+                </article>
+
+                <article class="xas_report_panel xas_home_bestsellers">
+                    <div class="xas_panel_heading">
+                        <div>
+                            <span>Más vendidos</span>
+                            <h2>Días de cobertura</h2>
+                            <p class="xas_happening_meta">Cuántos días alcanza el stock al ritmo actual</p>
+                        </div>
+                        <button t-if="state.bestsellerIds.length" type="button"
+                                class="xas_happening_action ghost"
+                                t-on-click="() => this.openBestsellers()">
+                            Ver todos
+                        </button>
+                    </div>
+                    <p t-if="state.bestsellersLoading" class="xas_happening_empty">Buscando los más vendidos…</p>
+                    <p t-elif="!state.bestsellers.length" class="xas_happening_empty">No hay productos vendidos en los últimos 30 días.</p>
+                    <ul t-else="" class="xas_coverage_list">
+                        <li t-foreach="state.bestsellers" t-as="product" t-key="product.id"
+                            t-attf-class="xas_coverage_row tone_{{product.tone}}">
+                            <strong t-esc="product.name"/>
+                            <span t-esc="product.label"/>
+                            <div class="xas_coverage_track">
+                                <i t-attf-style="width: {{product.width}}%"/>
+                            </div>
+                        </li>
+                    </ul>
+                </article>
+                </section>
+            </div>
+        </div>
+    </t>
+
+</templates>

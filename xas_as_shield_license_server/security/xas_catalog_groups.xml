@@ -1,0 +1,5 @@
+<odoo>
+  <record id="xas_group_catalog_sync" model="res.groups">
+    <field name="name">Sincronizar catálogo MLA</field>
+  </record>
+</odoo>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_xas_tuerp_certificate_setup_wizard_form" model="ir.ui.view">
+        <field name="name">xas.tuerp.certificate.setup.wizard.form</field>
+        <field name="model">xas.tuerp.certificate.setup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Configurar timbrado CFDI" class="xas_initial_config_wizard xas_certificate_setup_wizard">
+                <field name="current_step" invisible="1"/>
+                <sheet>
+                    <div class="xas_initial_step" invisible="current_step != 1">
+                        <div class="xas_initial_step_heading">
+                            <span class="xas_initial_step_badge">Paso 1 de 5</span>
+                            <h2>Prepara tu facturación electrónica</h2>
+                            <p>Este asistente conectará tu servicio de timbrado, tus datos fiscales y el Certificado de Sello Digital.</p>
+                        </div>
+                        <div class="xas_certificate_intro_grid">
+                            <div class="xas_initial_upload_card"><div class="xas_initial_card_icon"><i class="fa fa-cloud"/></div><div><h3>Cuenta de timbrado</h3><p>Ten a la mano las credenciales entregadas por tu proveedor autorizado.</p></div></div>
+                            <div class="xas_initial_upload_card"><div class="xas_initial_card_icon"><i class="fa fa-building"/></div><div><h3>Datos fiscales</h3><p>Necesitarás RFC, razón social, código postal y régimen fiscal.</p></div></div>
+                            <div class="xas_initial_upload_card"><div class="xas_initial_card_icon"><i class="fa fa-certificate"/></div><div><h3>Certificado CSD</h3><p>Prepara los archivos <strong>.cer</strong>, <strong>.key</strong> y su contraseña.</p></div></div>
+                        </div>
+                        <div class="alert alert-warning xas_certificate_notice" role="alert">Utiliza el Certificado de Sello Digital, no la e.firma. Si todavía no cuentas con timbres, puedes adquirirlos en <a href="https://www.analytica.space/" target="_blank" rel="noopener noreferrer">Analytica Space</a>.</div>
+                    </div>
+
+                    <div class="xas_initial_step" invisible="current_step != 2">
+                        <div class="xas_initial_step_heading"><span class="xas_initial_step_badge">Paso 2 de 5</span><h2>Conecta tu servicio de timbrado</h2><p>Selecciona tu proveedor e ingresa las credenciales que te entregó.</p></div>
+                        <div class="xas_initial_company_card">
+                            <div class="xas_initial_field"><label for="provider"/><field name="provider" nolabel="1"/><small>Es la empresa autorizada que procesará tus timbres.</small></div>
+                            <div class="xas_initial_field"><field name="sandbox_mode"/><small>Déjalo activo mientras haces pruebas; desactívalo para emitir comprobantes reales.</small></div>
+                            <div class="xas_certificate_credentials_grid">
+                                <div class="xas_initial_field" invisible="provider not in ('finkok', 'prodigia', 'comerciodigital', 'swsapien', 'mysuite', 'facturama')"><label for="pac_user"/><field name="pac_user" nolabel="1"/></div>
+                                <div class="xas_initial_field" invisible="provider not in ('finkok', 'prodigia', 'comerciodigital', 'swsapien', 'diverza', 'facturama')"><label for="pac_password"/><field name="pac_password" password="True" nolabel="1"/></div>
+                                <div class="xas_initial_field" invisible="provider not in ('swsapien', 'diverza')"><label for="pac_token"/><field name="pac_token" password="True" nolabel="1"/></div>
+                                <div class="xas_initial_field" invisible="provider != 'diverza'"><label for="pac_rfc"/><field name="pac_rfc" nolabel="1"/></div>
+                                <div class="xas_initial_field" invisible="provider != 'diverza'"><label for="pac_client_id"/><field name="pac_client_id" nolabel="1"/></div>
+                                <div class="xas_initial_field" invisible="provider != 'prodigia'"><label for="pac_contract"/><field name="pac_contract" nolabel="1"/></div>
+                                <div class="xas_initial_field" invisible="provider != 'mysuite'"><label for="pac_requestor"/><field name="pac_requestor" nolabel="1"/></div>
+                                <div class="xas_initial_field" invisible="provider != 'mysuite'"><label for="pac_country"/><field name="pac_country" nolabel="1"/></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="xas_initial_step" invisible="current_step != 3">
+                        <div class="xas_initial_step_heading"><span class="xas_initial_step_badge">Paso 3 de 5</span><h2>Confirma tus datos fiscales</h2><p>Captúralos exactamente como aparecen en tu Constancia de Situación Fiscal.</p></div>
+                        <div class="xas_initial_company_card xas_certificate_credentials_grid">
+                            <div class="xas_initial_field"><label for="issuer_name"/><field name="issuer_name" nolabel="1"/></div>
+                            <div class="xas_initial_field"><label for="fiscal_name"/><field name="fiscal_name" nolabel="1"/></div>
+                            <div class="xas_initial_field"><label for="vat"/><field name="vat" nolabel="1" placeholder="Ej. XAXX010101000"/></div>
+                            <div class="xas_initial_field"><label for="zip"/><field name="zip" nolabel="1" placeholder="Código postal de tu domicilio fiscal"/></div>
+                            <div class="xas_initial_field xas_certificate_full_width"><label for="tax_regime_id"/><field name="tax_regime_id" nolabel="1" options="{'no_create': True, 'no_open': True}"/></div>
+                        </div>
+                    </div>
+
+                    <div class="xas_initial_step" invisible="current_step != 4">
+                        <div class="xas_initial_step_heading"><span class="xas_initial_step_badge">Paso 4 de 5</span><h2>Carga tu Certificado de Sello Digital</h2><p>Los archivos deben pertenecer al RFC capturado y encontrarse vigentes.</p></div>
+                        <div class="xas_initial_company_card">
+                            <div class="xas_initial_field"><label for="key_file" string="Clave privada .key"/><field name="key_file" filename="key_filename" nolabel="1"/><field name="key_filename" invisible="1"/></div>
+                            <div class="xas_initial_field"><label for="key_password"/><field name="key_password" password="True" nolabel="1" placeholder="Contraseña del archivo .key"/></div>
+                            <div class="xas_initial_field"><label for="certificate_file" string="Certificado .cer"/><field name="certificate_file" filename="certificate_filename" nolabel="1"/><field name="certificate_filename" invisible="1"/></div>
+                        </div>
+                    </div>
+
+                    <div class="xas_initial_step" invisible="current_step != 5">
+                        <div class="xas_initial_step_heading"><span class="xas_initial_step_badge">Paso 5 de 5</span><h2>Revisa y activa el timbrado</h2><p>Validaremos el CSD, el RFC y la conexión antes de marcar el emisor como listo.</p></div>
+                        <div class="xas_certificate_summary">
+                            <div><span>Proveedor</span><strong><field name="provider" nolabel="1" readonly="1"/></strong></div>
+                            <div><span>Ambiente</span><strong><span invisible="not sandbox_mode">Pruebas</span><span invisible="sandbox_mode">Producción</span></strong></div>
+                            <div><span>Emisor</span><strong><field name="fiscal_name" nolabel="1" readonly="1"/></strong></div>
+                            <div><span>RFC</span><strong><field name="vat" nolabel="1" readonly="1"/></strong></div>
+                            <div><span>Clave privada</span><strong><field name="key_filename" nolabel="1" readonly="1"/></strong></div>
+                            <div><span>Certificado</span><strong><field name="certificate_filename" nolabel="1" readonly="1"/></strong></div>
+                        </div>
+                        <div class="alert alert-info xas_certificate_stamp_notice" role="alert"><i class="fa fa-info-circle me-2"/>Al activar, TU ERP validará los datos. Si aún no tienes timbres disponibles, puedes adquirirlos en <a href="https://www.analytica.space/" target="_blank" rel="noopener noreferrer">Analytica Space</a>.</div>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_previous" string="Anterior" class="btn-secondary" type="object" invisible="current_step == 1"/>
+                    <button name="action_next" string="Siguiente" class="btn-primary" type="object" invisible="current_step == 5"/>
+                    <button name="action_finish" string="Validar y activar" class="btn-primary" type="object" invisible="current_step != 5"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

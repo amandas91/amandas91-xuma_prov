@@ -1,0 +1,9 @@
+[Unit]
+Description=Aplica entregas protegidas de AS Shield
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/as-shield/venv/bin/as-shield-update /etc/as-shield/client.json --aplicar
+TimeoutStartSec=75min

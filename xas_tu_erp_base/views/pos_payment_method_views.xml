@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_payment_method_view_form_mercado_pago" model="ir.ui.view">
+        <field name="name">pos.payment.method.form.mercado.pago</field>
+        <field name="model">pos.payment.method</field>
+        <field name="inherit_id" ref="point_of_sale.pos_payment_method_view_form"/>
+        <field name="mode">primary</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='use_payment_terminal']" position="after">
+                <field name="mercado_pago_access_token"
+                       password="True"
+                       invisible="use_payment_terminal not in ('mercado_pago_smart', 'mercado_pago_tap')"
+                       required="use_payment_terminal == 'mercado_pago_smart'"/>
+                <field name="mercado_pago_terminal_id"
+                       invisible="use_payment_terminal != 'mercado_pago_smart'"
+                       required="use_payment_terminal == 'mercado_pago_smart'"/>
+                <field name="mercado_pago_description"
+                       invisible="use_payment_terminal not in ('mercado_pago_smart', 'mercado_pago_tap')"
+                       required="use_payment_terminal in ('mercado_pago_smart', 'mercado_pago_tap')"/>
+                <field name="mercado_pago_receipt_email"
+                       placeholder="ventas@miempresa.com"
+                       invisible="use_payment_terminal not in ('mercado_pago_smart', 'mercado_pago_tap')"/>
+                <field name="mercado_pago_tap_instructions"
+                       invisible="use_payment_terminal != 'mercado_pago_tap'"
+                       required="use_payment_terminal == 'mercado_pago_tap'"/>
+                <div class="alert alert-info" role="alert"
+                     invisible="use_payment_terminal != 'mercado_pago_tap'">
+                    Point Tap se confirma manualmente con la referencia obtenida en la aplicación de Mercado Pago.
+                    Mercado Pago no ofrece actualmente una API pública para iniciar este cobro desde Odoo.
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

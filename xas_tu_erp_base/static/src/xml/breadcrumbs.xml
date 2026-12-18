@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="xas_tu_erp_base.Breadcrumbs">
+        <nav class="o_breadcrumb xas_tu_erp_breadcrumb" aria-label="Ruta de navegación">
+            <button type="button"
+                    class="xas_tu_erp_breadcrumb_home"
+                    t-on-click="goToInicio"
+                    title="Ir a Inicio">
+                <i class="fa fa-arrow-left" aria-hidden="true"/>
+                <span>Inicio</span>
+            </button>
+
+            <t t-foreach="displayBreadcrumbs" t-as="breadcrumb" t-key="breadcrumb.jsId">
+                <i class="fa fa-angle-right" aria-hidden="true"/>
+                <t t-if="breadcrumb_last">
+                    <span class="xas_tu_erp_breadcrumb_current" aria-current="page">
+                        <t t-call="web.Breadcrumb.Name"/>
+                    </span>
+                </t>
+                <t t-else="">
+                    <button type="button"
+                            class="xas_tu_erp_breadcrumb_link"
+                            t-on-click.prevent="breadcrumb.onSelected"
+                            t-att-data-tooltip="getBreadcrumbTooltip(breadcrumb)">
+                        <t t-call="web.Breadcrumb.Name"/>
+                    </button>
+                </t>
+            </t>
+
+            <t t-call="web.Breadcrumb.Actions"/>
+            <t t-slot="breadcrumb-status-indicator"/>
+        </nav>
+    </t>
+
+</templates>

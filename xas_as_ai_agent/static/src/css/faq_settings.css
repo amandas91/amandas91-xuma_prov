@@ -1,0 +1,42 @@
+/* Coder: Giovany Villarreal (giv@analytica.space) */
+.xas_faq_status_card {
+    padding: 20px;
+    border: 1px solid #dbe7e5;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #f0faf7, #fff);
+    box-shadow: 0 4px 16px rgba(23, 64, 55, .04);
+    min-width: 0;
+}
+.xas_faq_status_heading { display: flex; gap: 8px; align-items: center; color: #527069; font-size: 13px; font-weight: 600; }
+.xas_faq_status_date { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 10px 0; font-weight: 600; font-size: 16px; }
+.xas_faq_status_timezone { font-size: 10px; padding: 3px 7px; border-radius: 6px; background: #e4efeb; color: #527069; }
+.xas_faq_status_result { display: flex; align-items: flex-start; gap: 10px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #dbe7e5; color: #344d46; line-height: 1.55; }
+.xas_faq_status_result .o_field_widget { width: auto !important; flex: 1; min-width: 0; white-space: normal !important; overflow-wrap: anywhere; }
+.xas_faq_status_result .o_field_widget span,
+.xas_faq_status_result .o_field_widget .o_input {
+    white-space: normal !important; overflow-wrap: anywhere; max-width: 100%;
+}
+.xas_faq_status_card { width: 100%; box-sizing: border-box; height: auto; }
+.xas_faq_status_toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+.xas_faq_status_toolbar > span { color: #667c75; font-size: 12px; }
+.xas_faq_status_toolbar .xas_faq_run_button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 42px; padding: 10px 18px; border: 1px solid #087b63;
+    border-radius: 10px; background: #087b63; color: #fff !important;
+    font-weight: 600; box-shadow: 0 3px 8px rgba(8, 123, 99, .14);
+    transition: background .15s ease, box-shadow .15s ease;
+}
+.xas_faq_status_toolbar .xas_faq_run_button span,
+.xas_faq_status_toolbar .xas_faq_run_button i { color: inherit !important; }
+.xas_faq_status_toolbar .xas_faq_run_button:hover { background: #066650; box-shadow: 0 4px 12px rgba(8, 123, 99, .2); }
+.xas_faq_status_toolbar .xas_faq_run_button:focus-visible { outline: 3px solid #8bd6c1; outline-offset: 3px; }
+.xas_faq_status_result .o_field_widget { display: block; flex: 1 1 0%; min-width: 0 !important; max-width: 100%; }
+.xas_faq_message_text { display: block; width: 100%; min-width: 0; height: auto; white-space: pre-wrap !important; overflow-wrap: anywhere; word-break: normal; line-height: 1.6; }
+.xas_faq_status_result > i { flex: 0 0 auto; margin-top: 4px; }
+.xas_faq_next_run { display: flex; flex-direction: column; gap: 5px; margin-top: 18px; padding-top: 14px; border-top: 1px solid #dbe7e5; }
+.xas_faq_next_run > span { font-size: 12px; color: #527069; }
+html .o_settings_container .xas_ai_context_setting { flex: 0 0 100%; max-width: 100%; }
+.xas_ai_context_editor { padding: 16px; background: #f8faf9; border: 1px solid #dbe7e5; border-radius: 12px; }
+.xas_ai_context_editor .o_field_widget,
+.xas_ai_context_editor textarea { width: 100% !important; max-width: 100%; }
+.xas_ai_context_editor textarea { min-height: 180px; line-height: 1.6; resize: vertical; }

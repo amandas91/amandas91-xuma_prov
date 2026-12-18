@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="web.FormView" t-inherit="web.FormView" t-inherit-mode="extension">
+        <xpath expr="//t[@t-set-slot='control-panel-create-button']" position="after">
+            <t t-set-slot="control-panel-always-buttons">
+                <button t-if="hasXasChatter"
+                        type="button"
+                        class="btn btn-secondary xas_chatter_toggle d-print-none"
+                        t-att-class="{ active: xasChatter.open }"
+                        t-att-title="xasChatter.open ? 'Ocultar Log' : 'Mostrar Log'"
+                        t-att-aria-pressed="xasChatter.open ? 'true' : 'false'"
+                        t-on-click="toggleXasChatter">
+                    <i class="fa fa-comments" aria-hidden="true"/>
+                    <span class="xas_chatter_toggle_label">Log</span>
+                </button>
+            </t>
+        </xpath>
+    </t>
+
+</templates>

@@ -1,0 +1,19 @@
+{
+  "date": "2026-11-12",
+  "platform": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.11.0 (main, Nov 24 2023, 10:15:21) [Clang 15.0.0 (clang-1500.0.40.1)]",
+  "unit_tests": {
+    "passed": 39,
+    "failed": 0
+  },
+  "controller_regression": {
+    "source": "xas_sign_extend/controllers/controllers.py",
+    "before_guard_count": 0,
+    "after_guard_count": 1
+  },
+  "linux_integration": {
+    "status": "not-run",
+    "reason": "No Linux container engine installed; /usr/local/bin/docker points to missing Docker.app."
+  },
+  "static_checks": "Python AST passed; see verification.txt for YAML and whitespace checks"
+}

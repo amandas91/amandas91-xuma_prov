@@ -1,0 +1,56 @@
+/* El soporte de superusuario usa el shell de Odoo, no el header de TU ERP. */
+html body.xas_native_support {
+    --xas-sidebar-width: 0px;
+}
+
+html body.xas_native_support.o_web_client,
+html body.xas_native_support .o_web_client {
+    padding-left: 0 !important;
+    background: var(--o-webclient-background-color, #fff) !important;
+}
+
+html body.xas_native_support .modern_sidebar,
+html body.xas_native_support .modern_header_global,
+html body.xas_native_support .tuerp_license_banner,
+html body.xas_native_support .xas_support_chatbot {
+    display: none !important;
+}
+
+html body.xas_native_support .o_main_navbar {
+    order: 0;
+    position: relative !important;
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 46px !important;
+    max-height: none !important;
+    padding: 0 12px !important;
+    background: var(--o-navbar-background, #fff) !important;
+    pointer-events: auto !important;
+}
+
+html body.xas_native_support .o_main_navbar > .o_navbar_apps_menu,
+html body.xas_native_support .o_main_navbar > .o_menu_toggle,
+html body.xas_native_support .o_main_navbar > .o_menu_systray,
+html body.xas_native_support .o_main_navbar > *:not(.o_navbar_apps_menu):not(.o_menu_toggle):not(.o_menu_systray) {
+    display: flex !important;
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    opacity: 1 !important;
+    overflow: visible !important;
+    pointer-events: auto !important;
+}
+
+html body.xas_native_support .o_action_manager {
+    order: 1;
+    background: var(--o-webclient-background-color, #fff) !important;
+}
+
+html body.xas_native_support .o-dropdown--menu:has(.o_app),
+html body.xas_native_support .o-overlay-item:has(.o_app) {
+    left: auto !important;
+}

@@ -1,0 +1,11 @@
+<odoo>
+  <data noupdate="1">
+    <record id="xas_project_mla" model="xas.as.shield.project">
+      <field name="xas_name">MLA</field>
+      <field name="xas_code">mla</field>
+      <field name="xas_repository_url">https://github.com/analytica-space/MLA</field>
+      <field name="xas_branch">development</field>
+    </record>
+  </data>
+  <function model="xas.as.shield.project" name="_xas_link_mla"/>
+</odoo>

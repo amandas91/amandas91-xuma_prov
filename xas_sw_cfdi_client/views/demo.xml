@@ -1,0 +1,33 @@
+<odoo>
+    <record id="settings_demo" model="ir.ui.view">
+        <field name="name">res.config.settings.sw.demo</field><field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="xas_sw_cfdi.settings_view"/>
+        <field name="arch" type="xml"><xpath expr="//app[@name='xas_sw_cfdi']" position="inside">
+            <block title="Pruebas sin validez fiscal" invisible="xas_sw_is_central"><setting string="Timbrar en demo" help="Timbras dentro de esta base mediante SW de pruebas. Los CFDI no tienen validez fiscal y no consumen timbres productivos."><field name="xas_sw_demo_mode"/></setting>
+                <setting string="CSD de tu empresa" help="Comprueba localmente contraseña, llave, RFC y vigencia. No emite ni consume timbres."><button name="action_sw_validate_own_csd" type="object" string="Validar mi CSD sin emitir"/></setting>
+            </block>
+        </xpath></field>
+    </record>
+    <record id="purchase_demo" model="ir.ui.view">
+        <field name="name">xas.sw.purchase.wizard.demo</field><field name="model">xas.sw.purchase.wizard</field><field name="inherit_id" ref="xas_sw_cfdi_client.purchase_form"/>
+        <field name="arch" type="xml"><xpath expr="//div[hasclass('xas_sw_secondary')]" position="inside">
+
+        </xpath></field>
+    </record>
+    <record id="invoice_demo" model="ir.ui.view">
+        <field name="name">account.move.sw.demo</field><field name="model">account.move</field><field name="inherit_id" ref="l10n_mx_cfdi_account.view_move_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_sw_demo_stamp" type="object" string="Timbrar prueba SW" class="btn-primary" groups="account.group_account_invoice" invisible="not xas_sw_demo or state != 'posted' or cfdi_posted" confirm="Se enviará un CFDI únicamente a SW sandbox y se solicitará confirmar el consumo del recurso de pruebas seleccionado. No tiene validez fiscal y no se realiza ningún cobro."/>
+            </xpath>
+            <xpath expr="//page[@id='cfdi_tab']/group[1]" position="inside">
+                <field name="xas_sw_test_credit_choice" invisible="1"/>
+                <field name="xas_sw_test_funding" widget="radio" invisible="not xas_sw_test_credit_choice" readonly="cfdi_posted"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <field name="xas_sw_demo" invisible="1"/><field name="xas_sw_demo_mode" invisible="1"/><div class="alert alert-warning" invisible="not xas_sw_demo_mode or xas_sw_demo">Timbrado en demo activado: los nuevos CFDI se envían a SW de pruebas, sin validez fiscal y sin consumir timbres productivos.</div>
+                <div class="alert alert-warning" invisible="not xas_sw_demo"><strong>FACTURA DE PRUEBA · SIN VALIDEZ FISCAL · NO COBRAR</strong><br/>Datos y CSD públicos de SW. 1) Confirma esta factura ficticia. 2) Pulsa «Timbrar prueba SW». No utiliza tu certificado real ni descuenta timbres productivos.</div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

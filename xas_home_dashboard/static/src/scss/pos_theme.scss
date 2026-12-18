@@ -1,0 +1,43 @@
+/* ==========================================================================
+   TEMA VERDE PARA PUNTO DE VENTA (POS)
+   ========================================================================== */
+
+/* Botones primarios en POS */
+.pos .btn-primary,
+.pos-content .btn-primary {
+    background-color: #C6E54B !important;
+    border-color: #C6E54B !important;
+    color: #1E0F53 !important;
+}
+
+.pos .btn-primary:hover,
+.pos-content .btn-primary:hover {
+    background-color: #B3D23A !important;
+    border-color: #B3D23A !important;
+}
+
+/* Botones de acción en POS */
+.actionpad button.btn-primary,
+.payment-screen button.btn-primary,
+.product-screen button.btn-primary {
+    background-color: #C6E54B !important;
+    border-color: #C6E54B !important;
+}
+
+/* NumPad y botones numéricos */
+.numpad-buttons button.btn-primary {
+    background-color: #C6E54B !important;
+}
+
+/* Categorías activas */
+.category-button.active,
+.product-category-button.active {
+    background-color: #C6E54B !important;
+    border-color: #C6E54B !important;
+}
+
+/* Tabs en POS */
+.pos .nav-tabs .nav-link.active {
+    background-color: #C6E54B !important;
+    color: #1E0F53 !important;
+}

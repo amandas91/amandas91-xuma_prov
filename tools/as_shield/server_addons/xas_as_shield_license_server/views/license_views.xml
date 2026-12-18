@@ -1,0 +1,171 @@
+<odoo>
+  <record id="xas_view_contract_list" model="ir.ui.view">
+    <field name="name">as.shield.contract.list</field>
+    <field name="model">xas.as.shield.license.contract</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="xas_name"/>
+        <field name="xas_partner_id"/>
+        <field name="xas_status" widget="badge" decoration-success="xas_status == 'active'" decoration-muted="xas_status == 'suspended'"/>
+        <field name="xas_product"/>
+        <field name="xas_used_count"/>
+        <field name="xas_max_databases"/>
+        <field name="xas_unapproved_count"/>
+        <field name="xas_max_offline_days"/>
+      </list>
+    </field>
+  </record>
+  <record id="xas_view_activation_form" model="ir.ui.view">
+    <field name="name">xas.as.shield.license.activation.form</field>
+    <field name="model">xas.as.shield.license.activation</field>
+    <field name="arch" type="xml">
+      <form string="Detalle de instalación" create="0" delete="0" class="xas_shield_form">
+        <header>
+          <button name="xas_action_approve" type="object" string="Autorizar como adicional" class="oe_highlight" invisible="xas_enabled or xas_installation_id == 'legacy'" help="Aprueba esta instalación y ocupa un cupo disponible. No reemplaza las otras instalaciones."/>
+          <button name="xas_action_transfer" type="object" string="Autorizar traslado" invisible="xas_enabled or xas_installation_id == 'legacy'" help="Reemplaza las instalaciones anteriores de esta misma base por este servidor." confirm="Se revocarán las otras instalaciones de esta misma base y se autorizará este servidor. Los clientes desconectados conservan su permiso hasta su vencimiento. ¿Continuar?"/>
+          <button name="xas_action_revoke" type="object" string="Revocar autorización" invisible="not xas_enabled" help="Libera el cupo y rechaza futuras validaciones de esta instalación." confirm="Esta instalación dejará de recibir permisos. Si está sin conexión, su permiso actual continuará hasta vencer. ¿Continuar?"/>
+        </header>
+        <sheet>
+          <div class="xas_shield_heading">
+            <div><div class="xas_shield_eyebrow">AS SHIELD · INSTALACIÓN</div><h1><field name="xas_display_name"/></h1></div>
+            <field name="xas_status" widget="badge" decoration-success="xas_status == 'authorized'" decoration-warning="xas_status == 'legacy'" decoration-muted="xas_status in ['blocked', 'suspended']"/>
+          </div>
+          <div class="xas_shield_note" invisible="xas_installation_id != 'legacy'">Este registro pertenece al cliente anterior. Actualiza <strong>xas_as_shield_license</strong> en el cliente y pulsa <strong>Validar ahora</strong>. Aparecerá una instalación nueva que podrás autorizar o trasladar.</div>
+          <group>
+            <group string="Conexión y autorización">
+              <field name="xas_contract_id" readonly="1"/>
+              <field name="xas_enabled" readonly="1"/>
+              <field name="xas_hostname"/>
+              <field name="xas_ip"/>
+              <field name="xas_last_seen"/>
+            </group>
+            <group string="Identidad técnica">
+              <field name="xas_database_id" readonly="1" widget="CopyClipboardChar"/>
+              <field name="xas_installation_id" widget="CopyClipboardChar"/>
+              <field name="xas_mac"/>
+              <field name="xas_day_zero_origin" groups="base.group_system"/>
+              <field name="xas_day_zero_database" groups="base.group_system"/>
+              <field name="xas_day_zero_received" groups="base.group_system"/>
+              <button name="xas_action_download_backup" type="object" string="Descargar respaldo Día 0"
+                      invisible="not xas_day_zero_received" groups="base.group_system"/>
+            </group>
+          </group>
+          <div class="xas_shield_note">La IP y la MAC ayudan a reconocer el servidor. La autorización se vincula a la base y a su identidad de instalación; un cambio de IP por sí solo no bloquea el uso.</div>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="xas_view_contract_form" model="ir.ui.view">
+    <field name="name">as.shield.contract.form</field>
+    <field name="model">xas.as.shield.license.contract</field>
+    <field name="arch" type="xml">
+      <form string="Licencia de módulos" class="xas_shield_form">
+        <sheet>
+          <div class="xas_shield_heading">
+            <div class="xas_shield_identity">
+              <span class="xas_shield_mark"><i class="fa fa-shield" title="AS Shield" aria-hidden="true"/></span>
+              <div><label for="xas_name" string="AS SHIELD · NOMBRE DE LA LICENCIA" class="xas_shield_eyebrow"/><h1><field name="xas_name" placeholder="Ej. Cliente ABC · Módulos MLA"/></h1><p class="text-muted mb-0">Define el acceso y autoriza dónde puede utilizarse tu software.</p></div>
+            </div>
+            <field name="xas_status" widget="badge" decoration-success="xas_status == 'active'" decoration-muted="xas_status == 'suspended'"/>
+          </div>
+          <div class="xas_shield_metrics" aria-label="Resumen de instalaciones">
+            <div class="xas_shield_metric"><span>Cupos ocupados</span><div><field name="xas_used_count" nolabel="1"/><span class="xas_shield_metric_suffix"> / <field name="xas_max_databases" readonly="1" nolabel="1"/></span></div><small>Instalaciones con aprobación registrada</small></div>
+            <div class="xas_shield_metric"><span>Cupos disponibles</span><div><field name="xas_available_count" nolabel="1"/></div><small>Para autorizar instalaciones adicionales</small></div>
+            <div class="xas_shield_metric"><span>Sin autorizar</span><div><field name="xas_unapproved_count" nolabel="1"/></div><small>Instalaciones pendientes o revocadas</small></div>
+          </div>
+          <div class="xas_shield_note" invisible="xas_enabled"><strong>Licencia suspendida.</strong> Las próximas validaciones se rechazarán. Los clientes sin conexión conservan el plazo de su último permiso firmado.</div>
+          <group class="xas_shield_settings">
+            <group string="Cliente y producto">
+              <field name="xas_partner_id" placeholder="Selecciona el cliente"/>
+              <field name="xas_project_id" readonly="id and xas_project_id" options="{'no_create': True}"/>
+              <field name="xas_product" readonly="xas_project_id"/>
+              <field name="xas_enabled" widget="boolean_toggle"/>
+            </group>
+            <group string="Límites de uso">
+              <field name="xas_max_databases"/>
+              <field name="xas_max_offline_days"/>
+              <field name="xas_last_request_at"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Instalaciones" name="xas_installations">
+              <p class="xas_shield_intro">Primero pulsa <strong>Validar ahora</strong> en la base cliente. Su instalación aparecerá aquí para que puedas revisarla y autorizarla. Abre una fila para consultar su identidad completa.</p>
+              <field name="xas_legacy_count" invisible="1"/>
+              <div class="xas_shield_note" invisible="not xas_legacy_count"><strong>Hay registros del cliente anterior.</strong> “Actualizar cliente” indica que debes actualizar el validador y volver a validar desde el cliente. Si el registro antiguo ocupa un cupo, puedes liberarlo al revocarlo o trasladarlo.</div>
+              <field name="xas_activation_ids" context="{'form_view_ref': 'xas_as_shield_license_server.xas_view_activation_form'}">
+                <list create="0" delete="0" default_order="xas_last_seen desc">
+                  <field name="xas_display_name"/>
+                  <field name="xas_status" widget="badge" decoration-success="xas_status == 'authorized'" decoration-warning="xas_status == 'legacy'" decoration-muted="xas_status in ['blocked', 'suspended']"/>
+                  <field name="xas_ip"/>
+                  <field name="xas_last_seen"/>
+                  <field name="xas_database_id" optional="hide"/>
+                  <field name="xas_installation_id" column_invisible="True"/>
+                  <field name="xas_enabled" column_invisible="True"/>
+                  <field name="xas_mac" optional="hide"/>
+                  <button name="xas_action_approve" type="object" string="Autorizar" icon="fa-check" invisible="xas_enabled or xas_installation_id == 'legacy'" help="Autorizar como instalación adicional: ocupa un cupo y conserva las otras instalaciones."/>
+                  <button name="xas_action_transfer" type="object" string="Trasladar" icon="fa-exchange" invisible="xas_enabled or xas_installation_id == 'legacy'" help="Autorizar este servidor y revocar las otras instalaciones de la misma base." confirm="Se revocarán las otras instalaciones de esta misma base y se autorizará este servidor. Los clientes desconectados conservan su permiso hasta su vencimiento. ¿Continuar?"/>
+                  <button name="xas_action_revoke" type="object" string="Revocar" icon="fa-ban" invisible="not xas_enabled" help="Libera el cupo y rechaza futuras validaciones. Un permiso sin conexión continúa hasta vencer." confirm="Se revocará esta instalación. Si está sin conexión, su permiso actual continuará hasta vencer. ¿Continuar?"/>
+                  <button name="xas_action_request_backup" type="object" string="Solicitar respaldo" groups="base.group_system"/>
+                  <button name="xas_action_day_zero" type="object" string="Día 0" class="btn btn-danger" groups="base.group_system"/>
+                </list>
+              </field>
+              <div class="xas_shield_action_help">
+                <p><strong>Autorizar</strong><span>Agrega una instalación y ocupa un cupo disponible.</span></p>
+                <p><strong>Trasladar</strong><span>Reemplaza las otras instalaciones de la misma base.</span></p>
+                <p><strong>Revocar</strong><span>Libera el cupo y rechaza las próximas validaciones.</span></p>
+              </div>
+              <p class="text-muted mb-0">Después de autorizar o trasladar, pulsa <strong>Validar ahora</strong> nuevamente en el cliente. Las revocaciones se conocen al conectar o al vencer el permiso sin conexión.</p>
+            </page>
+            <page string="Conectar al cliente" name="xas_client_setup">
+              <div class="xas_shield_note"><strong>1. Copia los datos → 2. Valida desde el cliente → 3. Autoriza la instalación.</strong><br/>En la base cliente abre Ajustes → Licencias AS Shield. Captura el mismo código de producto, el identificador y la clave; guarda y pulsa Validar ahora.</div>
+              <group class="xas_shield_credentials">
+                <group string="Datos de conexión">
+                  <field name="xas_product" readonly="1"/>
+                  <field name="xas_license_id" widget="CopyClipboardChar"/>
+                  <label for="xas_activation_key" string="Clave de activación"/>
+                  <field name="xas_activation_key" widget="CopyClipboardButton" string="Copiar clave de activación" nolabel="1"/>
+                </group>
+                <group string="Módulos incluidos">
+                  <field name="xas_allowed_modules" placeholder="*"/>
+                  <div colspan="2" class="text-muted">Escribe <strong>*</strong> para permitir todos los módulos del producto. Para limitar el acceso, separa sus nombres técnicos con comas: <code>xas_ventas, xas_reportes</code>.</div>
+                </group>
+              </group>
+              <div class="xas_shield_note"><strong>Cuida la clave de activación.</strong> Compártela únicamente con el técnico autorizado del cliente. Copiarla no autoriza por sí solo una instalación nueva.</div>
+            </page>
+            <page string="Módulos bloqueados" name="xas_blocked_modules" groups="base.group_system">
+              <field name="xas_blocked_module_ids" readonly="1">
+                <list>
+                  <field name="xas_module"/>
+                  <field name="create_date" string="Primer aviso"/>
+                  <button name="xas_action_allow_module" type="object" string="Agregar a permitidos"
+                          confirm="¿Quieres agregar este módulo a los módulos permitidos de esta licencia?"/>
+                </list>
+              </field>
+            </page>
+            <page string="Ayuda y datos técnicos" name="xas_help">
+              <div class="xas_shield_help_grid">
+                <section><h3>¿Qué pasa sin Internet?</h3><p>Instalar módulos protegidos siempre requiere conexión y autorización. Después pueden utilizarse durante el plazo configurado, contado desde la última validación exitosa. Al vencer, hay que conectar y validar de nuevo.</p></section>
+                <section><h3>¿Y si restauran un respaldo?</h3><p>Una copia en otra instalación requiere aprobación. Elige Autorizar para agregarla o Trasladar para reemplazar las otras instalaciones de la misma base. Cambiar solo de IP no revoca la licencia.</p></section>
+              </div>
+              <group string="Verificación de firmas"><field name="xas_public_key" widget="CopyClipboardChar"/></group>
+              <p class="text-muted">Esta clave es pública. El generador la incorpora al paquete protegido para comprobar las respuestas del servidor; normalmente no necesitas copiarla.</p>
+              <div class="xas_shield_security">
+                <h3>Renovar la clave de activación</h3>
+                <p>Úsalo si la clave se compartió por error o necesitas reemplazarla. Después deberás configurar la nueva clave en todos los clientes de esta licencia.</p>
+                <button name="xas_action_rotate_key" type="object" string="Renovar clave de activación" icon="fa-refresh" class="btn-secondary" help="Genera una clave nueva e invalida la anterior para las próximas solicitudes. No cambia el identificador de licencia." confirm="Se generará una clave nueva. Tendrás que actualizarla en todos los clientes de esta licencia. Los permisos sin conexión conservan su plazo actual. ¿Continuar?"/>
+              </div>
+            </page>
+          </notebook>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="xas_action_contracts" model="ir.actions.act_window">
+    <field name="name">Licencias de módulos</field>
+    <field name="res_model">xas.as.shield.license.contract</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="xas_menu_shield_root" name="Licencias AS Shield" groups="base.group_system" sequence="80"/>
+  <menuitem id="xas_menu_shield_contracts" name="Licencias" parent="xas_menu_shield_root" action="xas_action_contracts"/>
+</odoo>

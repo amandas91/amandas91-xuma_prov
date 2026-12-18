@@ -1,0 +1,159 @@
+<odoo>
+    <record id="agent_settings" model="ir.ui.view">
+        <field name="name">xas.ai.settings</field><field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml"><xpath expr="//form" position="inside">
+            <app name="xas_as_ai_agent" string="Agente IA" logo="/xas_tu_erp_administrator/static/description/icon.png" groups="base.group_system">
+                <block name="xas_provider_configuration" title="Proveedor y límites">
+                    <setting string="Groq — cuenta gratuita"><field name="xas_ai_key" password="True"/>
+                        <div class="text-muted">Configura únicamente en la base administradora. No habilites facturación si deseas permanecer en la capa gratuita.</div>
+                    </setting>
+                    <setting string="Modelo">
+                        <field name="xas_ai_model" readonly="1"/>
+                        <field name="xas_ai_model_id" options="{'no_create': True, 'no_open': True}"/>
+                        <button name="action_refresh_ai_models" type="object" string="Actualizar modelos disponibles" class="btn-link" icon="fa-refresh"/>
+                        <div class="text-muted">Consulta los modelos de tu cuenta, elige uno para conversación y guarda. Algunos modelos son sólo para audio o moderación; la disponibilidad no garantiza cuota gratuita.</div>
+                    </setting>
+                    <setting string="Cuota diaria"><field name="xas_ai_limit"/></setting>
+                    <setting string="Documentación vigente"><field name="xas_ai_documentation_version"/><div class="text-muted">Revisa y adapta los manuales propios al cambiar de versión. El agente no utilizará material marcado para una versión anterior.</div></setting>
+                    <setting string="Asistencia ampliada"><field name="xas_ai_guidance"/>
+                        <div class="text-muted">Opcional para planes pagados. No implica tiempos garantizados de respuesta.</div>
+                    </setting>
+                </block>
+                <block title="Contexto funcional de TU ERP">
+                    <setting string="Guía para los agentes" class="xas_ai_context_setting">
+                        <div class="xas_ai_context_editor"><field name="xas_ai_context" nolabel="1" placeholder="País, localización y funcionalidades disponibles en TU ERP…"/></div>
+                        <div class="text-muted mt-2">Este contexto acompaña las consultas de IA. No incluyas contraseñas ni datos de clientes.</div>
+                    </setting>
+                </block>
+                <block title="Agente de preguntas frecuentes">
+                    <setting string="Generación automática"><field name="xas_faq_enabled"/><div class="text-muted">Sólo en la base administradora. Genera preguntas e investiga soluciones pendientes de revisión; nunca las publica automáticamente.</div></setting>
+                    <setting string="Frecuencia"><div class="d-flex gap-2"><field name="xas_faq_interval"/><field name="xas_faq_interval_type"/></div></setting>
+                    <setting string="Preguntas por ejecución"><field name="xas_faq_batch"/><div class="text-muted">Entre 1 y 5. Se detiene al acumular 20 propuestas sin revisar. Consume la cuota del proveedor IA.</div></setting>
+                    <setting string="Actividad del agente">
+                        <div class="xas_faq_status_card">
+                            <div class="xas_faq_status_toolbar"><button name="action_execute_faq_now" type="object" string="Ejecutar ahora" icon="fa-play" class="btn xas_faq_run_button"/><span>Guarda los ajustes y ejecuta un lote.</span></div>
+                            <div class="xas_faq_status_heading"><i class="fa fa-clock-o" aria-hidden="true"/><span>Última ejecución</span></div>
+                            <field name="xas_faq_last_run" invisible="1"/>
+                            <div class="xas_faq_status_date" invisible="not xas_faq_last_run"><field name="xas_faq_last_run_cdmx" nolabel="1"/><span class="xas_faq_status_timezone" title="America/Mexico_City">CDMX</span></div>
+                            <p invisible="xas_faq_last_run" class="text-muted mb-0">El agente aún no se ha ejecutado.</p>
+                            <div class="xas_faq_status_result" invisible="not xas_faq_last_result"><i class="fa fa-info-circle" aria-hidden="true"/><field name="xas_faq_last_result" widget="xas_wrapped_faq_message" nolabel="1"/></div>
+                            <field name="xas_faq_next_run" invisible="1"/>
+                            <div class="xas_faq_next_run" invisible="not xas_faq_next_run"><span>Próxima ejecución · CDMX</span><field name="xas_faq_next_run_cdmx" nolabel="1"/></div>
+                            <p invisible="xas_faq_next_run" class="text-muted mt-3 mb-0">La programación automática está desactivada.</p>
+                        </div>
+                    </setting>
+                </block>
+            </app>
+        </xpath></field>
+    </record>
+    <record id="source_list" model="ir.ui.view">
+        <field name="name">xas.ai.source.list</field><field name="model">xas.ai.source</field>
+        <field name="arch" type="xml"><list decoration-success="xas_state == 'approved'" decoration-danger="xas_state == 'rejected'">
+            <field name="name"/><field name="xas_similar_count"/><field name="xas_origin"/><field name="xas_state" widget="badge"/>
+            <field name="xas_research_state" optional="show"/><field name="xas_approved_by"/><field name="xas_approved_at"/>
+            <field name="xas_faq_generated_at" optional="hide"/>
+        </list></field>
+    </record>
+    <record id="source_form" model="ir.ui.view">
+        <field name="name">xas.ai.source.form</field><field name="model">xas.ai.source</field>
+        <field name="arch" type="xml"><form class="xas_knowledge_form">
+            <header>
+                <button name="action_approve" type="object" string="Aprobar" class="btn-success" icon="fa-check" invisible="xas_state == 'approved' or xas_research_state == 'queued'"/>
+                <button name="action_reject" type="object" string="Rechazar" class="btn-danger" icon="fa-times" invisible="xas_state == 'rejected'"/>
+                <button name="action_pending" type="object" string="Volver a revisión" invisible="xas_state == 'pending'"/>
+                <button name="action_generate_proposal" type="object" string="Proponer solución con IA" class="btn-primary" icon="fa-magic" invisible="xas_state != 'pending' or xas_research_state in ('queued', 'failed')"/>
+                <button name="action_generate_proposal" type="object" string="Reintentar con IA" class="btn-primary" icon="fa-refresh" invisible="xas_state != 'pending' or xas_research_state != 'failed'"/>
+                <field name="xas_state" widget="statusbar" statusbar_visible="pending,approved,rejected"/>
+            </header>
+            <sheet>
+                <div class="xas_knowledge_hero">
+                    <div class="xas_knowledge_hero_icon"><i class="fa fa-book" aria-hidden="true"/></div>
+                    <div class="xas_knowledge_heading">
+                        <div class="xas_knowledge_eyebrow">TU ERP · BASE DE CONOCIMIENTO</div>
+                        <label for="name" string="Título de la solución" class="xas_knowledge_title_label"/>
+                        <h1><field name="name" placeholder="Escribe un título claro para esta solución"/></h1>
+                        <p>Conocimiento que ayuda a resolver las dudas de tus clientes.</p>
+                    </div>
+                </div>
+                <div class="xas_knowledge_notice xas_knowledge_notice--approved" role="status" invisible="xas_state != 'approved'">
+                    <i class="fa fa-check-circle" aria-hidden="true"/>
+                    <div><strong>Solución aprobada</strong><div class="xas_knowledge_approval">Revisada por <field name="xas_approved_by" readonly="1"/> · <field name="xas_approved_at" readonly="1"/></div></div>
+                </div>
+                <div class="xas_knowledge_notice" role="status" invisible="xas_state != 'pending'"><i class="fa fa-shield" aria-hidden="true"/><div><strong>Pendiente de revisión</strong><span>Revisa los pasos y las fuentes antes de aprobar. El asistente utilizará esta solución una vez aprobada.</span></div></div>
+                <div class="xas_knowledge_notice xas_knowledge_notice--rejected" role="status" invisible="xas_state != 'rejected'"><i class="fa fa-times-circle" aria-hidden="true"/><div><strong>Solución rechazada</strong><span>Este contenido no se utiliza para responder a los clientes.</span></div></div>
+                <div class="xas_knowledge_notice xas_knowledge_notice--similar" invisible="not xas_similar_count"><i class="fa fa-copy" aria-hidden="true"/><div><strong>Hay registros similares</strong><span><field name="xas_similar_count" readonly="1" class="oe_inline"/> coincidencias para revisar en la pestaña Registros similares.</span></div></div>
+                <div class="xas_knowledge_layout">
+                    <div class="xas_knowledge_main">
+                        <div class="xas_knowledge_card xas_knowledge_question">
+                            <div class="xas_knowledge_card_heading"><i class="fa fa-comment-o" aria-hidden="true"/><div><h2><label for="xas_question" string="Pregunta del cliente"/></h2><p>La duda que buscamos resolver</p></div></div>
+                            <field name="xas_question" nolabel="1" placeholder="Describe la pregunta o el problema del cliente…"/>
+                        </div>
+                        <div class="xas_knowledge_card xas_knowledge_solution xas_knowledge_evidence">
+                            <notebook>
+                                <page string="Solución propuesta" name="solution">
+                            <div class="xas_knowledge_card_heading"><i class="fa fa-lightbulb-o" aria-hidden="true"/><div><h2><label for="xas_content" string="Solución propuesta"/></h2><p>Pasos, requisitos y recomendaciones para TU ERP</p></div></div>
+                            <field name="xas_content" nolabel="1" placeholder="Escribe la solución o solicita una propuesta con IA…"/>
+                                </page>
+                                <page string="Manual y videos TU ERP" name="tuerp_documentation">
+                                    <p>Adapta los pasos a las funciones reales de TU ERP. Revisa el material al cambiar de versión; modificarlo requiere nueva aprobación.</p>
+                                    <group><field name="xas_documentation_owner_id"/><field name="xas_documentation_version"/></group>
+                                    <field name="xas_documentation_attachment_ids" widget="many2many_binary"/>
+                                </page>
+                                <page string="Fuentes y referencias" name="sources"><p class="xas_knowledge_hint">Información interna para validar la propuesta antes de aprobarla.</p><group><field name="xas_url" widget="url"/></group><label for="xas_sources" string="Fuentes originales"/><field name="xas_sources" nolabel="1" placeholder="Enlaces y evidencia utilizados para preparar la solución…"/></page>
+                        <page string="Registros similares" name="similar">
+                            <p class="text-muted mt-3">Coincidencias de mayor a menor similitud con esta pregunta. Es un índice de texto e intención, no una probabilidad de duplicidad. 100 % indica acción y tema equivalentes según las reglas; revisa siempre las soluciones.</p>
+                            <field name="xas_similar_ids" readonly="1" context="{'active_test': False, 'xas_similarity_source_id': id}">
+                                <list create="0" delete="0"><field name="name"/><field name="xas_similarity_percentage" widget="progressbar"/><field name="xas_similarity_reason"/><field name="xas_state" widget="badge"/><field name="active"/><field name="xas_approved_by" optional="hide"/></list>
+                            </field>
+                        </page>
+                        <page string="Información del registro" name="record_information">
+                    <div class="xas_knowledge_sidebar">
+                        <div class="xas_knowledge_card">
+                            <div class="xas_knowledge_card_heading"><i class="fa fa-user-o" aria-hidden="true"/><div><h2>Solicitante</h2><p>Usuario y base que originaron la pregunta</p></div></div>
+                            <p class="xas_knowledge_hint" invisible="xas_origin_database">Este registro no conserva datos del solicitante.</p>
+                            <group col="2" invisible="not xas_origin_database"><field name="xas_requester_name"/><field name="xas_requester_login"/><field name="xas_requester_email" widget="email"/><field name="xas_requester_phone" widget="phone"/><field name="xas_requester_company"/><field name="xas_origin_business"/><field name="xas_origin_database"/></group>
+                        </div>
+                        <div class="xas_knowledge_card">
+                            <div class="xas_knowledge_card_heading"><i class="fa fa-magic" aria-hidden="true"/><div><h2>Asistencia de IA</h2><p>Investigación y preparación</p></div></div>
+                            <field name="xas_research_state" widget="xas_ai_research_status" nolabel="1" invisible="not xas_research_state"/>
+                            <p class="xas_knowledge_hint" invisible="xas_research_state">Solicita una propuesta para completar la solución y sus fuentes.</p>
+                            <field name="xas_research_error" nolabel="1" class="xas_knowledge_error" invisible="not xas_research_error"/>
+                        </div>
+                        <div class="xas_knowledge_card">
+                            <div class="xas_knowledge_card_heading"><i class="fa fa-tags" aria-hidden="true"/><div><h2><label for="xas_keywords" string="Palabras clave"/></h2><p>Temas que identifican esta solución</p></div></div>
+                            <field name="xas_keywords" nolabel="1" placeholder="Ej. facturación, CFDI, timbrado"/>
+                            <button name="action_evaluate_keywords" type="object" string="Evaluar con IA" class="btn btn-outline-primary xas_knowledge_keywords_action" icon="fa-magic" invisible="xas_state != 'pending' or xas_research_state == 'queued'"/>
+                        </div>
+                        <div class="xas_knowledge_card">
+                            <div class="xas_knowledge_card_heading"><i class="fa fa-folder-o" aria-hidden="true"/><div><h2>Detalles del registro</h2><p>Origen y disponibilidad</p></div></div>
+                            <group col="2"><field name="xas_origin" string="Creación"/><field name="xas_faq_generated_at" invisible="xas_origin != 'faq_agent'"/><field name="xas_kind" string="Referencia"/><field name="active" string="Disponible" widget="boolean_toggle"/></group>
+                        </div>
+                    </div>
+                        </page>
+                            </notebook>
+                        </div>
+                    </div>
+                </div>
+            </sheet>
+            <chatter/>
+        </form></field>
+    </record>
+    <record id="source_search" model="ir.ui.view">
+        <field name="name">xas.ai.source.search</field><field name="model">xas.ai.source</field>
+        <field name="arch" type="xml"><search><field name="name"/><field name="xas_keywords"/><field name="xas_question"/>
+            <filter name="pending" string="Pendientes" domain="[('xas_state','=','pending')]"/>
+            <filter name="approved" string="Aprobados" domain="[('xas_state','=','approved')]"/>
+            <filter name="rejected" string="Rechazados" domain="[('xas_state','=','rejected')]"/>
+            <separator/>
+            <filter name="faq_agent" string="Agente de preguntas frecuentes" domain="[('xas_origin','=','faq_agent')]"/>
+            <group><filter name="review" string="Revisión" context="{'group_by':'xas_state'}"/></group>
+        </search></field>
+    </record>
+    <record id="sources_action" model="ir.actions.act_window">
+        <field name="name">Base de conocimiento</field><field name="res_model">xas.ai.source</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="agent_menu" name="Soporte IA" web_icon="xas_tu_erp_administrator,static/description/icon.png" groups="group_consultant,base.group_system"/>
+    <menuitem id="sources_menu" name="Base de conocimiento" parent="agent_menu" action="sources_action" groups="base.group_system"/>
+</odoo>

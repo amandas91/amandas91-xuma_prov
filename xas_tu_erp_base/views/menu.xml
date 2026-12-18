@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="menu_config" model="ir.ui.menu">
+            <field name="name">Configuración</field>
+            <field name="sequence">90</field>
+            <field name="active" eval="True"/>
+            <field name="group_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <record id="menu_config_wizard" model="ir.ui.menu">
+            <field name="name">Configuración Inicial</field>
+            <field name="parent_id" ref="menu_config"/>
+            <field name="action" ref="config_wizard_action"/>
+            <field name="sequence">1</field>
+            <field name="group_ids" eval="[(4, ref('xas_tu_erp_base.group_initial_config'))]"/>
+        </record>
+
+        <record id="menu_support_request" model="ir.ui.menu">
+            <field name="name">Solicitar soporte</field>
+            <field name="parent_id" ref="menu_config"/>
+            <field name="action" ref="action_xas_tuerp_open_support_request"/>
+            <field name="sequence">20</field>
+            <field name="active" eval="False"/>
+            <field name="group_ids" eval="[(4, ref('base.group_user'))]"/>
+        </record>
+
+        <!-- Menú para historial de conexiones -->
+        <record id="menu_xas_monitoring" model="ir.ui.menu">
+            <field name="name">Monitoreo</field>
+            <field name="sequence">50</field>
+            <field name="group_ids" eval="[(4, ref('base.group_system'))]"/>
+        </record>
+
+        <record id="menu_xas_user_connections" model="ir.ui.menu">
+            <field name="name">Historial de Conexiones</field>
+            <field name="parent_id" ref="menu_xas_monitoring"/>
+            <field name="action" ref="action_xas_user_connections"/>
+            <field name="sequence">1</field>
+            <field name="group_ids" eval="[(4, ref('base.group_system'))]"/>
+        </record>
+
+        <!-- Menú Soporte como record -->
+        <record id="menu_support" model="ir.ui.menu">
+            <field name="name">Soporte</field>
+            <field name="action" ref="soporte_url_action"/>
+            <field name="sequence">1001</field>
+        </record>
+
+        <!-- Ocultar Tutorial del menú de apps -->
+        <record id="menu_tutorial" model="ir.ui.menu">
+            <field name="name">Tutorial</field>
+            <field name="action" ref="soporte_url_action"/>
+            <field name="sequence">1002</field>
+            <field name="active" eval="False"/>
+        </record>
+
+        <!-- Ocultar Aplicaciones (Apps) del menú raíz -->
+        <record id="base.menu_management" model="ir.ui.menu">
+            <field name="active" eval="False"/>
+        </record>
+
+        <!-- Ocultar del menú Aplicaciones: Tableros/Reportes, Monitoreo, Soporte, Conversaciones -->
+        <record id="menu_tu_erp_reports" model="ir.ui.menu">
+            <field name="active" eval="False"/>
+        </record>
+        <record id="menu_xas_monitoring" model="ir.ui.menu">
+            <field name="active" eval="False"/>
+        </record>
+        <record id="menu_support" model="ir.ui.menu">
+            <field name="active" eval="False"/>
+        </record>
+        <record id="mail.menu_root_discuss" model="ir.ui.menu">
+            <field name="active" eval="False"/>
+        </record>
+    </data>
+</odoo>

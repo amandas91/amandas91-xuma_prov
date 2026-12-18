@@ -1,0 +1,24 @@
+[Unit]
+Description=TU ERP - comprobacion aislada de recorridos con Chromium
+After=network-online.target postgresql.service odoo19-public-client.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=odoo19
+Group=odoo19
+WorkingDirectory=/opt/odoo/odoo19
+Environment=PLAYWRIGHT_BROWSERS_PATH=/opt/tuerp-tour-browsers
+Environment=XAS_BROWSER_PYTHON=/opt/odoo/odoo19/tour-browser-venv/bin/python
+ExecStart=/opt/odoo/odoo19/odoo19-venv/bin/python3 /opt/odoo/odoo19/tuerp/tools/tour_validation_worker.py --config /etc/odoo19-public-admin.conf --database ADMIN_TU_ERP
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=280
+KillMode=control-group
+MemoryMax=1100M
+CPUQuota=80%
+PrivateTmp=true
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,29 @@
+services:
+  db:
+    image: postgres:16.6-bookworm
+    environment:
+      POSTGRES_USER: xas
+      POSTGRES_PASSWORD: xas-test-only
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U xas]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    tmpfs:
+      - /var/lib/postgresql/data
+  validation:
+    environment:
+      XAS_MLA_SOURCE: /src/.xas_sources/MLA
+      XAS_SOURCE_SHA: ${XAS_SOURCE_SHA:-unrecorded}
+    build:
+      context: ../../..
+      dockerfile: tools/as_shield/validation/Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ${XAS_EVIDENCE_DIR:-./evidence}:/evidence
+
+networks:
+  default:
+    internal: true

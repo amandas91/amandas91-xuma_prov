@@ -1,0 +1,43 @@
+// Presentación del asistente nativo: se conservan edición, permisos y selección de Odoo.
+.modal-dialog:has(.xas_sw_wallet) { width: calc(100vw - 32px); max-width: 1000px; }
+.xas_sw_wallet {
+    color: #263445;
+    padding: 12px;
+    .xas_sw_heading { display: flex; gap: 16px; align-items: center; margin-bottom: 24px; }
+    .xas_sw_symbol { display: grid; place-items: center; width: 54px; height: 54px; flex-shrink: 0; border-radius: 16px; background: #e6f7f1; color: #079776; font-size: 26px; }
+    .xas_sw_eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 1.3px; color: #07866a; }
+    h2 { font-size: 27px; font-weight: 700; color: #182534; margin: 2px 0 4px; }
+    h3 { font-size: 18px; font-weight: 700; color: #182534; }
+    p { color: #68788c; line-height: 1.5; margin-bottom: 14px; }
+    .xas_sw_heading p { margin: 0; }
+    .xas_sw_environment { margin-left: auto; padding: 6px 12px; border-radius: 20px; background: #eaf5f1; color: #077c63; font-weight: 600; }
+    .xas_sw_environment .o_field_widget { margin-bottom: 0; }
+    .xas_sw_issuer { padding: 14px 18px 0; border: 1px solid #e2e8ee; border-radius: 14px; margin-bottom: 16px; }
+    .xas_sw_notice { padding: 12px 16px; border-radius: 12px; background: #eef7f5; color: #285e52; margin-bottom: 12px; line-height: 1.5; }
+    .xas_sw_notice i { margin-right: 6px; }
+    .xas_sw_stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 20px 0 28px; }
+    .xas_sw_stat { display: flex; flex-direction: column; padding: 18px; border: 1px solid #e2e8ee; border-radius: 14px; background: #f8fafb; }
+    .xas_sw_stat > span { font-weight: 600; color: #64748b; }
+    .xas_sw_stat .o_field_widget { font-size: 30px; font-weight: 700; margin: 6px 0; color: #1d3544; }
+    .xas_sw_stat small { color: #738194; }
+    .xas_sw_stat_primary { background: #edfaf5; border-color: #bce9da; }
+    .xas_sw_stat_primary .o_field_widget { color: #078468; }
+    .xas_sw_catalogue { margin-top: 24px; }
+    .o_field_radio .o_vertical { display: grid; width: 100%; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+    .o_field_radio .o_radio_item { display: flex; gap: 10px; align-items: start; margin: 0; padding: 18px; border: 1px solid #dce5eb; border-radius: 14px; background: #fff; transition: border-color .15s, background .15s; }
+    .o_field_radio .o_radio_item:hover { border-color: #40b99a; background: #f5fcf9; }
+    .o_field_radio .o_radio_item:has(input:checked) { border-color: #0aaa80; background: #eaf9f2; box-shadow: 0 0 0 1px #0aaa80; }
+    .o_field_radio input { accent-color: #079b76; margin: 5px 0 0; float: none; flex-shrink: 0; }
+    .o_field_radio label { white-space: pre-line; line-height: 1.9; font-size: 15px; font-weight: 600; cursor: pointer; color: #243b49; margin: 0; }
+    .xas_sw_policy { margin: 18px 0; font-size: 12px; }
+    .xas_sw_history { border-top: 1px solid #e4ebf0; padding-top: 16px; }
+    .xas_sw_history summary { cursor: pointer; font-weight: 600; color: #275a50; padding-bottom: 12px; }
+    .xas_sw_history p { font-size: 12px; }
+    .xas_sw_history table { font-size: 12px; }
+    .xas_sw_empty { border-radius: 12px; background: #f5f8fa; padding: 18px; color: #68788c; line-height: 1.6; }
+    .xas_sw_secondary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-top: 1px solid #e4ebf0; padding-top: 14px; margin-top: 16px; }
+    .xas_sw_secondary > span { color: #738194; font-size: 12px; margin-right: 4px; }
+    .xas_sw_secondary .btn-link { color: #078468; text-decoration: none; font-size: 12px; }
+    @media (max-width: 600px) { padding: 0; .xas_sw_stats { grid-template-columns: 1fr; } .xas_sw_heading { gap: 10px; } h2 { font-size: 23px; } .xas_sw_environment { font-size: 11px; padding: 5px 9px; } }
+}
+.xas_sw_wallet .xas_sw_stat > strong { display: block; font-size: 28px; line-height: 1.3; color: #164c39; margin: 6px 0; }

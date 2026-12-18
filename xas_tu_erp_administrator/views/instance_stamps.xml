@@ -1,0 +1,25 @@
+<odoo>
+    <record id="instance_form_stamps" model="ir.ui.view">
+        <field name="name">xas.tuerp.customer.instance.stamps</field>
+        <field name="model">xas.tuerp.customer.instance</field>
+        <field name="inherit_id" ref="view_xas_tuerp_customer_instance_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@name='button_box']" position="inside">
+                <button name="action_available_stamp_wallets" type="object" class="oe_stat_button" icon="fa-ticket" groups="base.group_system" help="Timbres disponibles de todos los RFC de esta base en el ambiente activo. Abre el detalle por RFC; no suma pruebas y producción.">
+                    <field name="xas_stamp_available" widget="statinfo" string="Timbres disponibles"/>
+                </button>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="xas_stamps" string="Timbres" groups="base.group_system">
+                    <div class="d-flex flex-wrap gap-2 mb-3">
+                        <button name="action_stamp_wallets" type="object" help="Abre los saldos de todos los RFC y ambientes asociados únicamente a esta base." string="Ver saldos" icon="fa-ticket" class="btn-secondary"/>
+                        <button name="action_stamp_orders" type="object" help="Abre todas las órdenes de compra de esta base, pagadas o pendientes. Consultar una orden no acredita saldo." string="Ver compras" icon="fa-shopping-cart" class="btn-secondary"/>
+                        <button name="action_stamp_children" type="object" help="Abre las cuentas de Smart Web registradas para esta base y sus distintos RFC y ambientes." string="Ver cuentas SW" icon="fa-users" class="btn-secondary"/>
+                        <button name="action_stamp_usage" type="object" help="Abre las solicitudes de timbrado, sus reservas y resultados para esta base. Los consumos confirmados no se devuelven al cancelar." string="Ver timbrados y reservas" icon="fa-history" class="btn-secondary"/>
+                    </div>
+                    <field name="xas_stamp_summary" widget="html" readonly="1" nolabel="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

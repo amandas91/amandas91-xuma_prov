@@ -1,0 +1,132 @@
+name: Generate licensed shielded development
+
+on:
+  push:
+    branches: [development]
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publicar commits en shielded/licensed-development
+        type: boolean
+        default: true
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mla-shielded-development
+  cancel-in-progress: false
+
+jobs:
+  linux-validation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    outputs:
+      source_sha: ${{ steps.source.outputs.sha }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && github.ref_name || 'development' }}
+          persist-credentials: false
+      - name: Record validated source
+        id: source
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Install and upgrade real MLA modules on Linux
+        env:
+          XAS_EVIDENCE_DIR: ${{ runner.temp }}/xas-shield-evidence
+          XAS_SOURCE_SHA: ${{ steps.source.outputs.sha }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$XAS_EVIDENCE_DIR"
+          docker compose -p xas-shield-validation -f tools/as_shield/validation/compose.yml up --build --abort-on-container-exit --exit-code-from validation 2>&1 | tee "$XAS_EVIDENCE_DIR/compose.txt"
+      - name: Keep Linux validation evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: as-shield-linux-validation
+          path: ${{ runner.temp }}/xas-shield-evidence
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Remove isolated test database
+        if: always()
+        run: docker compose -p xas-shield-validation -f tools/as_shield/validation/compose.yml down -v
+  shield:
+    needs: linux-validation
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      # Publica exactamente el origen que superó el ensayo Linux.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ needs.linux-validation.outputs.source_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set local source branch to validated commit
+        env:
+          XAS_VALIDATED_SHA: ${{ needs.linux-validation.outputs.source_sha }}
+        run: git checkout -B development "$XAS_VALIDATED_SHA"
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.11.0'
+
+      - name: Prepare signature verification tests
+        run: python -m pip install 'cryptography>=43'
+
+      - name: Test generator and Git synchronization
+        env:
+          PYTHONPATH: tools/as_shield/src
+        run: python -m unittest discover -s tools/as_shield/tests -v
+
+      - name: Generate commits and publish protected branch
+        env:
+          PYTHONPATH: tools/as_shield/src
+          SHIELD_TOKEN: ${{ github.token }}
+          PUBLISH: ${{ github.event_name != 'workflow_dispatch' || inputs.publish }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          auth=$(printf 'x-access-token:%s' "$SHIELD_TOKEN" | base64 -w 0)
+          echo "::add-mask::$auth"
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://github.com/.extraheader
+          export GIT_CONFIG_VALUE_0="AUTHORIZATION: basic $auth"
+          args=()
+          if [ "$PUBLISH" = true ]; then args+=(--publish); fi
+          python -m as_shield.sync \
+            --source-repo "$GITHUB_WORKSPACE" \
+            --config .as-shield-licensed.json \
+            --destination "https://github.com/$GITHUB_REPOSITORY.git" \
+            --output "$RUNNER_TEMP/as-shield-licensed-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            "${args[@]}"
+
+      - name: Report synchronization result
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          report = Path(os.environ['RUNNER_TEMP']) / ('as-shield-licensed-' + os.environ['GITHUB_RUN_ID'] + '-' + os.environ['GITHUB_RUN_ATTEMPT']) / 'sync-report.json'
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              if not report.exists():
+                  summary.write('La ejecución no terminó. Revisa los logs del paso que falló.\n')
+              else:
+                  data = json.loads(report.read_text())
+                  ready = data['status'] in ('generated', 'up-to-date')
+                  published = data['published'] or data['status'] == 'up-to-date'
+                  summary.write('## ' + ('✅ Entrega protegida con licencia lista' if ready else '⚠️ Se necesita revisión técnica') + '\n\n')
+                  if ready and published:
+                      summary.write('[⬇ Descargar ZIP protegido con licencia](https://github.com/' + os.environ['GITHUB_REPOSITORY'] + '/archive/refs/heads/shielded/licensed-development.zip)\n\n')
+                  elif ready:
+                      summary.write('Prueba sin publicar; la descarga conserva la entrega anterior.\n\n')
+                  summary.write('Todos los módulos de esta entrega dependen de xas_as_shield_license.\n\n')
+                  summary.write('[Guía sencilla](https://github.com/' + os.environ['GITHUB_REPOSITORY'] + '/blob/development/GUIA_LICENCIAS_AS_SHIELD.md)\n\n')
+                  summary.write('Commits nuevos: ' + str(len(data['mappings'])) + '. Estado: ' + data['status'] + '.\n')
+          PY

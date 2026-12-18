@@ -1,0 +1,23 @@
+<odoo noupdate="1">
+    <record id="cron_sync_remote" model="ir.cron">
+        <field name="name">TU ERP SW: sincronizar disponibilidad remota</field>
+        <field name="model_id" ref="model_xas_sw_stock"/>
+        <field name="state">code</field><field name="code">model._cron_sync_remote()</field>
+        <field name="interval_number">1</field><field name="interval_type">minutes</field>
+        <field name="active">True</field>
+    </record>
+    <record id="cron_payment_reconcile" model="ir.cron">
+        <field name="name">TU ERP SW: conciliar compras de bolsas</field>
+        <field name="model_id" ref="model_xas_sw_order"/>
+        <field name="state">code</field><field name="code">model._cron_reconcile()</field>
+        <field name="interval_number">10</field><field name="interval_type">minutes</field>
+        <field name="active">False</field>
+    </record>
+    <record id="cron_delivery_sw" model="ir.cron">
+        <field name="name">TU ERP SW: entregar bolsas acreditadas</field>
+        <field name="model_id" ref="model_xas_sw_order"/>
+        <field name="state">code</field><field name="code">model._cron_deliver_sw()</field>
+        <field name="interval_number">1</field><field name="interval_type">minutes</field>
+        <field name="active">True</field>
+    </record>
+</odoo>

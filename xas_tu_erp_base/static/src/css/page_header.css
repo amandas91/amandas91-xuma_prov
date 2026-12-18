@@ -1,0 +1,562 @@
+/* Header de página — layout estilo mockup Cotizaciones */
+
+.xas_tu_erp_page_shell {
+    --xas-ink: #1E0F53;
+    --xas-muted: #667085;
+    --xas-border: #e5e7eb;
+    --xas-surface: #ffffff;
+    --xas-bg: #FBF9FE;
+    --xas-accent: #401BA6;
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    color: var(--xas-ink);
+}
+
+.xas_tu_erp_page_shell > .xas_tu_erp_breadcrumb {
+    margin: 0 0 16px;
+}
+
+/* ---- Fila breadcrumb + vistas ---- */
+.xas_tu_erp_breadcrumb_row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    margin: 0 0 18px;
+}
+
+.xas_tu_erp_breadcrumb_row_left {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.xas_tu_erp_breadcrumb_row_left .o_breadcrumb.xas_tu_erp_breadcrumb {
+    margin: 0;
+}
+
+.xas_tu_erp_breadcrumb_row_right {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    gap: 12px;
+}
+
+.xas_tu_erp_breadcrumb_row_right .o_cp_switch_buttons {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #f3f4f6;
+    box-shadow: none;
+}
+
+.xas_tu_erp_breadcrumb_row_right .o_cp_switch_buttons .btn {
+    width: 34px;
+    height: 34px;
+    padding: 0 !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    color: #667085 !important;
+    box-shadow: none !important;
+}
+
+.xas_tu_erp_breadcrumb_row_right .o_cp_switch_buttons .btn.active {
+    color: #fff !important;
+    background: #401BA6 !important;
+}
+
+.xas_tu_erp_breadcrumb_row_right .o_cp_switch_buttons .btn:hover:not(.active) {
+    color: #401BA6 !important;
+    background: rgba(64, 27, 166, 0.12) !important;
+}
+
+/* ---- Fila título + Nuevo ---- */
+.xas_tu_erp_page_header,
+.xas_report_header,
+.xas_home_header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+    margin: 0 0 18px;
+}
+
+.xas_tu_erp_page_header_brand {
+    min-width: 0;
+    flex: 1 1 auto;
+}
+
+.xas_tu_erp_page_header h1,
+.xas_report_header h1,
+.xas_home_header h1 {
+    margin: 2px 0 0;
+    font-size: clamp(1.75rem, 2.6vw, 2.4rem);
+    font-weight: 750;
+    line-height: 1.15;
+    color: var(--xas-ink, #111827);
+}
+
+.xas_tu_erp_page_header p,
+.xas_tu_erp_page_header strong,
+.xas_report_header p,
+.xas_report_header strong,
+.xas_home_header p,
+.xas_home_header strong {
+    margin: 4px 0 0;
+    color: var(--xas-muted, #667085);
+}
+
+.xas_tu_erp_eyebrow,
+.xas_report_eyebrow,
+.xas_panel_heading span {
+    color: var(--xas-accent, #401BA6);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.xas_tu_erp_page_header_cta {
+    flex: 0 0 auto;
+}
+
+.xas_tu_erp_page_header_cta .btn-primary,
+.o_control_panel.xas_tu_erp_control_panel .xas_tu_erp_page_header_cta .btn-primary {
+    min-height: 44px !important;
+    padding: 0 20px !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: #C6E54B !important;
+    color: #1E0F53 !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    box-shadow: 0 6px 16px rgba(64, 27, 166, 0.25);
+}
+
+.xas_tu_erp_page_header_cta .btn-secondary,
+.o_control_panel.xas_tu_erp_control_panel .xas_tu_erp_page_header_cta .btn-secondary {
+    min-height: 44px !important;
+    border-radius: 10px !important;
+}
+
+/* Reportes / Home: bloque de acciones a la derecha del título */
+.xas_report_filters,
+.xas_home_header_actions {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--xas-border, #e5e7eb);
+    border-radius: 14px;
+    background: var(--xas-surface, #ffffff);
+    box-shadow: 0 8px 24px rgba(16, 24, 40, 0.04);
+}
+
+.xas_report_filters label {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    min-width: 150px;
+}
+
+.xas_report_filters label span {
+    color: var(--xas-muted, #667085);
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.xas_report_filters input,
+.xas_report_filters select {
+    width: 100%;
+    min-height: 40px;
+    padding: 6px 10px;
+    border: 1px solid var(--xas-border, #e5e7eb);
+    border-radius: 8px;
+    color: var(--xas-ink, #111827);
+    background: var(--xas-surface, #ffffff);
+}
+
+.xas_report_filters .btn {
+    min-height: 40px;
+    white-space: nowrap;
+}
+
+/* ---- Fila búsqueda full width ---- */
+.xas_tu_erp_search_toolbar {
+    display: flex;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    margin: 0 0 8px;
+}
+
+.xas_tu_erp_search_toolbar .o_control_panel_actions {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.xas_tu_erp_search_toolbar .o_cp_searchview {
+    width: 100%;
+    flex: 1 1 auto;
+}
+
+.o_control_panel.xas_tu_erp_control_panel {
+    gap: 0 !important;
+    padding: 20px 28px 16px !important;
+    border-bottom: 0 !important;
+    background: #f6f7f9 !important;
+}
+
+.o_control_panel.xas_tu_erp_control_panel .xas_tu_erp_page_shell {
+    max-width: none;
+}
+
+.o_control_panel.xas_tu_erp_control_panel .o_searchview {
+    min-height: 52px !important;
+    padding: 10px 16px !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px !important;
+    background: #ffffff !important;
+    box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04) !important;
+}
+
+.o_control_panel.xas_tu_erp_control_panel .o_searchview .o_searchview_input,
+.o_control_panel.xas_tu_erp_control_panel .o_searchview .o_searchview_input_container input {
+    min-height: 32px !important;
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+}
+
+.o_control_panel.xas_tu_erp_control_panel .o_searchview .o_searchview_icon {
+    font-size: 18px !important;
+    color: #98a2b3 !important;
+}
+
+/* Facets fuera del input, como “Filtros activos” */
+.o_control_panel.xas_tu_erp_control_panel .o_searchview_input_container {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+}
+
+.o_control_panel.xas_tu_erp_control_panel .o_searchview .o_searchview_facet {
+    min-height: 30px;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 999px !important;
+    background: #F2F6FE !important;
+    overflow: hidden;
+}
+
+.o_control_panel.xas_tu_erp_control_panel .o_searchview .o_searchview_facet .o_searchview_facet_label,
+.o_control_panel.xas_tu_erp_control_panel .o_searchview .o_searchview_facet .btn-primary {
+    background: transparent !important;
+    color: #401BA6 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.o_control_panel.xas_tu_erp_control_panel .o_searchview .o_searchview_facet .o_facet_values {
+    color: #401BA6 !important;
+    font-weight: 650;
+}
+
+.o_control_panel.xas_tu_erp_control_panel .o_searchview .o_searchview_facet .o_facet_remove {
+    color: #401BA6 !important;
+}
+
+/* Botón menú de búsqueda → estilo “Filtros” */
+.o_control_panel.xas_tu_erp_control_panel .o_cp_searchview {
+    gap: 12px;
+    align-items: stretch;
+}
+
+.o_control_panel.xas_tu_erp_control_panel .o_cp_searchview > .dropdown:first-child,
+.o_control_panel.xas_tu_erp_control_panel .o_cp_searchview > .o-dropdown:first-child {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.o_control_panel.xas_tu_erp_control_panel .o_searchview_dropdown_toggler {
+    min-width: 120px !important;
+    min-height: 52px !important;
+    padding: 0 16px !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px !important;
+    background: #fff !important;
+    color: #344054 !important;
+    font-weight: 650 !important;
+    box-shadow: none !important;
+}
+
+.o_control_panel.xas_tu_erp_control_panel .o_searchview_dropdown_toggler::before {
+    content: "Filtros";
+    font-size: 14px;
+}
+
+.o_control_panel.xas_tu_erp_control_panel .o_breadcrumb.xas_tu_erp_breadcrumb {
+    margin-bottom: 0;
+}
+
+.o_control_panel.xas_tu_erp_control_panel .xas_tu_erp_search_toolbar:not(:has(.o_searchview, .o_cp_pager, .btn, .o_cp_searchview)) {
+    display: none;
+}
+
+@media (max-width: 992px) {
+    .xas_tu_erp_page_header,
+    .xas_report_header,
+    .xas_home_header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .xas_tu_erp_breadcrumb_row {
+        flex-wrap: wrap;
+        align-items: flex-start;
+    }
+
+    .xas_tu_erp_breadcrumb_row_right {
+        width: 100%;
+        justify-content: flex-end;
+    }
+
+    .xas_tu_erp_search_toolbar {
+        flex-wrap: wrap;
+    }
+
+    .xas_tu_erp_page_header_actions,
+    .xas_report_filters {
+        width: 100%;
+    }
+
+    .xas_report_filters label {
+        flex: 1 1 180px;
+    }
+
+    .o_control_panel.xas_tu_erp_control_panel {
+        padding: 16px 18px !important;
+    }
+}
+
+@media (max-width: 680px) {
+    .xas_tu_erp_page_header h1,
+    .xas_report_header h1,
+    .xas_home_header h1 {
+        font-size: 1.65rem;
+    }
+
+    .xas_tu_erp_breadcrumb {
+        overflow: hidden;
+    }
+
+    .xas_tu_erp_breadcrumb_current {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .xas_report_filters label {
+        flex: 1 1 100%;
+        min-width: 0;
+    }
+
+    .xas_report_filters input,
+    .xas_report_filters select {
+        width: 100%;
+    }
+
+    .xas_report_filters .btn {
+        width: 100%;
+    }
+}
+
+/*
+ * En Odoo 19 el root es body.o_web_client (no un hijo .o_web_client).
+ * Usar flex:1 1 0% (no height:100%) para que el área rellene el alto
+ * restante junto al header/banner — en monitores grandes height:100%
+ * colapsaba la acción (~200px) y dejaba la pantalla en blanco.
+ */
+html body.o_web_client,
+html body .o_web_client {
+    height: 100% !important;
+    min-height: 0 !important;
+}
+
+html body.o_web_client > .tuerp_license_banner,
+html body .o_web_client > .tuerp_license_banner {
+    flex: 0 0 auto;
+}
+
+html body.o_web_client > .o_action_manager,
+html body .o_web_client > .o_action_manager {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+html body.o_web_client .o_action_manager > .o_action,
+html body .o_action_manager > .o_action {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: hidden !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+html body .o_action_manager .home_dashboard_wrapper,
+html body .o_action_manager .xas_report_dashboard {
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+}
+
+html body .o_form_view_container {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+html body .o_content {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: auto !important;
+    background: #f6f7f9 !important;
+}
+
+/* Listas/kanban: padding al final del scroll (sin reducir altura útil) */
+html body .o_list_renderer,
+html body .o_kanban_renderer {
+    padding-bottom: 160px !important;
+    box-sizing: content-box;
+}
+
+/* Formularios normales: ocupar alto disponible (también en XXL) */
+html body .o_form_view:not(.o_base_settings_view) {
+    padding-bottom: 0 !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: auto !important;
+}
+
+/*
+ * Ajustes en monitores XXL: Odoo aplica o_xxl_form_view (layout fila +
+ * container width:1px para chatter lateral). En Ajustes no hay chatter
+ * lateral y eso deja el panel casi vacío / blanco.
+ */
+html body .o_form_view.o_base_settings_view,
+html body .o_form_view.o_base_settings_view.o_xxl_form_view {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    flex-flow: column nowrap !important;
+}
+
+html body .o_base_settings_view .o_form_view_container,
+html body .o_base_settings_view.o_xxl_form_view .o_form_view_container {
+    width: auto !important;
+    max-width: none !important;
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: auto !important;
+}
+
+html body .o_base_settings_view .o_form_renderer,
+html body .o_base_settings_view .o_setting_container {
+    flex: 1 1 0% !important;
+    min-height: 0 !important;
+    height: auto !important;
+}
+
+html body .o_base_settings_view .settings_tab .tab {
+    cursor: pointer !important;
+}
+
+html body .o_form_view .o_form_sheet_bg {
+    min-height: 100%;
+    padding-bottom: 180px !important;
+    box-sizing: border-box;
+}
+
+html body .o_form_view .o_form_sheet {
+    margin-bottom: 24px !important;
+}
+
+/* Formularios: control panel más compacto → más alto para el contenido */
+html body .o_action:has(.o_form_view) .o_control_panel.xas_tu_erp_control_panel {
+    padding: 10px 28px 6px !important;
+}
+
+html body .o_action:has(.o_form_view) .xas_tu_erp_breadcrumb_row {
+    margin-bottom: 8px;
+}
+
+html body .o_action:has(.o_form_view) .xas_tu_erp_search_toolbar:not(:has(.o_searchview, .o_cp_pager, .btn, button)) {
+    display: none !important;
+    margin: 0 !important;
+}
+
+html body .dashboard_container.xas_home_surface {
+    padding: 28px 28px 180px !important;
+    overflow: visible !important;
+}
+
+html body .o_action_manager .home_dashboard_wrapper {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+html body .xas_report_dashboard {
+    height: 100% !important;
+    max-height: 100% !important;
+    min-height: 0 !important;
+    padding: 28px 28px 180px !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    box-sizing: border-box;
+}
+
+/* Lista: cabecera más limpia */
+html body .o_list_table thead th {
+    background: #f3f4f6 !important;
+    color: #667085 !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    text-transform: none !important;
+    border-color: #e5e7eb !important;
+}
+
+@media (max-width: 992px) {
+    html body .o_list_renderer,
+    html body .o_kanban_renderer {
+        padding-bottom: 180px !important;
+    }
+
+    html body .o_form_view .o_form_sheet_bg {
+        padding-bottom: 200px !important;
+    }
+
+    html body .dashboard_container.xas_home_surface,
+    html body .xas_report_dashboard {
+        padding: 18px 18px 160px !important;
+    }
+
+    html body .dashboard_container.xas_home_surface {
+        overflow: visible !important;
+    }
+}

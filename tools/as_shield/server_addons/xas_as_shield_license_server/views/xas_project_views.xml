@@ -1,0 +1,34 @@
+<odoo>
+  <record id="xas_view_project_list" model="ir.ui.view">
+    <field name="name">xas.as.shield.project.list</field>
+    <field name="model">xas.as.shield.project</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="xas_name"/>
+        <field name="xas_code"/>
+        <field name="xas_repository_url" widget="url"/>
+        <field name="xas_branch"/>
+      </list>
+    </field>
+  </record>
+  <record id="xas_view_project_form" model="ir.ui.view">
+    <field name="name">xas.as.shield.project.form</field>
+    <field name="model">xas.as.shield.project</field>
+    <field name="arch" type="xml">
+      <form><sheet><group>
+        <field name="xas_name"/>
+        <field name="xas_code" readonly="id"/>
+        <field name="xas_repository_url" widget="url"/>
+        <field name="xas_branch"/>
+        <field name="active"/>
+      </group></sheet></form>
+    </field>
+  </record>
+  <record id="xas_action_projects" model="ir.actions.act_window">
+    <field name="name">Proyectos</field>
+    <field name="res_model">xas.as.shield.project</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="xas_menu_projects" name="Proyectos" parent="xas_menu_shield_root"
+            action="xas_action_projects" groups="base.group_system" sequence="12"/>
+</odoo>

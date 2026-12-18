@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+source_admin,Fuente administrador,model_xas_ai_source,base.group_system,1,1,1,1
+usage_admin,Consumo administrador,model_xas_ai_usage,base.group_system,1,0,0,0
+provider_model_admin,Modelos proveedor administrador,model_xas_ai_provider_model,base.group_system,1,1,1,0
+source_review_admin,Revisión de fuentes similares,model_xas_ai_source_review_wizard,base.group_system,1,1,1,1
+provider_event_admin,Indicadores del proveedor administrador,model_xas_ai_provider_event,base.group_system,1,0,0,0
+tour_proposal_step_admin,Revisión humana de pasos,model_xas_ai_tour_proposal_step,base.group_system,1,1,1,1

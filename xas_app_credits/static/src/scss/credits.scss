@@ -1,0 +1,63 @@
+.xas_credit_client_form {
+    .xas_credit_store {border:1px solid #d0e4da;border-radius:1.3rem;background:#f4faf7;padding:1.5rem;margin-block:1.5rem;}
+    .xas_credit_store_intro {text-align:center;padding:1rem;margin-block-end:1rem;}
+    .xas_credit_store_eyebrow {font-size:.75rem;letter-spacing:.12em;color:#176a51;font-weight:750;}
+    .xas_credit_store_intro h2 {font-size:clamp(1.6rem,3vw,2.3rem);font-weight:750;color:#124f3b;margin-block:.6rem;}
+    .xas_credit_store_intro p {color:#4f6e5e;line-height:1.6;}
+    .xas_credit_test {display:inline-block;padding:.4rem .8rem;border-radius:2rem;background:#fff1cf;color:#745013;font-size:.75rem;font-weight:700;}
+    .o_field_xas_credit_package_cards {inline-size:100%;}
+    .xas_credit_packages {display:grid;inline-size:100%;grid-template-columns:repeat(auto-fit,minmax(#{'min(100%, 14rem)'},1fr));gap:1rem;}
+    .xas_credit_package {position:relative;display:flex;flex-direction:column;align-items:center;gap:.75rem;padding:1.4rem 1rem;border:2px solid #d9e6dd;border-radius:1.1rem;background:#fff;color:#194b38;cursor:pointer;min-inline-size:0;text-align:center;box-shadow:0 6px 20px rgba(17,62,44,.05);}
+    .xas_credit_package:has(input:focus-visible) {outline:3px solid #176b52;outline-offset:3px;}
+    .xas_credit_package input {align-self:flex-end;accent-color:#0d7654;inline-size:1.2rem;block-size:1.2rem;}
+    .xas_credit_package.xas_selected {border-color:#0e8059;background:#edf9f1;box-shadow:0 8px 24px rgba(10,102,62,.15);}
+    .xas_credit_offer {background:#cce94f;color:#203510;font-size:.72rem;font-weight:800;border-radius:2rem;padding:.4rem .8rem;}
+    .xas_credit_offer_base {background:#e5f1e9;color:#39614a;}
+    .xas_credit_package_name {font-size:1rem;overflow-wrap:anywhere;}
+    .xas_credit_package_units {font-size:2.5rem;font-weight:800;line-height:1.1;}
+    .xas_credit_package_units small {display:block;font-size:.85rem;font-weight:500;margin-block-start:.4rem;}
+    .xas_credit_package_price {font-size:1.5rem;font-weight:750;margin-block-start:.4rem;}
+    .xas_credit_package_price small {font-size:.75rem;}
+    .xas_credit_unit_price {font-size:.8rem;color:#526d5e;}
+    .xas_credit_choose {inline-size:100%;padding:.7rem .4rem;border-radius:.7rem;background:#e9f2ec;font-weight:700;font-size:.8rem;margin-block-start:auto;}
+    .xas_selected .xas_credit_choose {background:#0c7351;color:#fff;}
+    .xas_credit_checkout {text-align:center;margin-block-start:1.5rem;}
+    .xas_credit_checkout .btn {border-radius:.8rem;padding:.9rem 1.5rem;font-size:1.05rem;font-weight:700;}
+    .xas_credit_checkout p {font-size:.8rem;color:#567263;margin-block:.8rem 0;}
+}
+
+.xas_credit_wallet_form {
+    .xas_credit_wallet_hero {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.5rem;padding:1.8rem;border-radius:1.2rem;background:linear-gradient(120deg,#103e32,#087b61);color:#fff;}
+    .xas_credit_wallet_hero > div {min-inline-size:0;}
+    .xas_credit_wallet_eyebrow {font-size:.75rem;letter-spacing:.1em;font-weight:700;color:#cbeee1;}
+    .xas_credit_wallet_hero h1 {color:inherit;font-size:2rem;margin-block:.55rem;overflow-wrap:anywhere;}
+    .xas_credit_wallet_hero h1 .o_field_widget {color:inherit;margin:0;}
+    .xas_credit_wallet_hero p {margin:0;color:#e1f1eb;}
+    .xas_credit_wallet_hero .o_field_badge {inline-size:auto;margin:0;}
+    .xas_credit_wallet_hero .badge {background:#e8f6ef;color:#154f3b;border:0;padding:.6rem .9rem;font-size:.85rem;}
+    .xas_credit_wallet_metrics {display:grid;inline-size:100%;grid-template-columns:repeat(auto-fit,minmax(#{'min(100%, 12rem)'},1fr));gap:1rem;margin-block:1.5rem;}
+    .xas_credit_wallet_metric {min-inline-size:0;padding:1.4rem;border:1px solid #d9e6e0;border-radius:1rem;background:#fff;box-shadow:0 4px 18px rgba(16,62,50,.04);}
+    .xas_credit_wallet_metric > i {display:inline-grid;place-items:center;inline-size:2.6rem;block-size:2.6rem;border-radius:.8rem;background:#edf5f1;color:#176b52;font-size:1.25rem;}
+    .xas_credit_wallet_metric h2 {display:flex;align-items:center;gap:.5rem;font-size:.9rem;font-weight:600;color:#5a6d64;margin-block:1rem .25rem;}
+    .xas_credit_wallet_metric h2 span {font-size:.85rem;cursor:help;}
+    .xas_credit_wallet_metric > .o_field_widget {display:block;font-size:2.5rem;font-weight:750;line-height:1.2;color:#164e3d;margin:0;font-variant-numeric:tabular-nums;}
+    .xas_credit_wallet_metric_available {background:#f0f8f4;border-color:#b6d8c7;}
+    .o_notebook {margin-block-start:.5rem;}
+}
+
+.xas_credit_usage_notes {
+    border:1px solid #d9e6df;border-radius:1rem;padding:1.5rem;background:#fbfdfc;line-height:1.7;
+    h2 {font-size:1.35rem;font-weight:700;color:#164e3d;margin-block:0 1rem;}
+    ol {padding-inline-start:1.7rem;margin-block:1rem;}
+    li {padding-inline-start:.4rem;margin-block-end:1rem;}
+    li::marker {color:#176b52;font-weight:700;}
+    p {margin-block-end:.8rem;}
+    code {font-size:.9em;color:#165b45;background:#eaf5ef;border-radius:.3rem;padding:.12rem .35rem;overflow-wrap:anywhere;}
+    strong code {font-weight:750;}
+}
+
+.xas_credit_usage_notes .xas_credit_notes_example {border-inline-start:3px solid #8bbda6;background:#f0f7f3;padding:.7rem 1rem;border-radius:.4rem;color:#34594a;}
+
+.xas_credit_usage_notes pre {white-space:pre-wrap;overflow-wrap:anywhere;min-inline-size:0;padding:1rem;border:1px solid #d9e6df;border-radius:.6rem;background:#f3f6f4;line-height:1.6;}
+.xas_credit_usage_notes pre code {background:transparent;padding:0;color:#1d4335;font-size:.85rem;}
+.xas_credit_usage_notes pre strong {font-weight:800;}

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_config_settings_xas_tuerp" model="ir.ui.view">
+        <field name="name">res.config.settings.xas.tuerp</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app string="Administración TU ERP" name="xas_tu_erp_administrator" groups="base.group_system">
+                    <block title="Portal de registro" id="xas_tuerp_registration_portal_settings">
+                        <setting string="Video durante la creación de una instancia"
+                                 help="El portal reproduce este video de YouTube, sin sonido, mientras termina de preparar la base nueva.">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="xas_registration_video_url" class="col-lg-4 o_light_label"/>
+                                    <field name="xas_registration_video_url"
+                                           class="oe_inline"
+                                           widget="url"
+                                           placeholder="https://www.youtube.com/watch?v=..."/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Soporte" id="xas_tuerp_support_settings">
+                        <setting string="Tiempo de acceso del técnico"
+                                 help="El plazo comienza con la primera conexión del técnico y, al vencer, se revocan sus accesos.">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="xas_support_access_minutes" class="col-lg-4 o_light_label"/>
+                                    <field name="xas_support_access_minutes" class="oe_inline"/>
+                                    <span class="ms-2">minutos</span>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Seguridad de sesiones" id="xas_tuerp_session_security_settings">
+                        <setting string="Ruta visible del sistema"
+                                 help="Sustituye /odoo/ en el navegador y se aplica a todas las bases que tienen TU ERP.">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="xas_backend_route_prefix" class="col-lg-4 o_light_label"/>
+                                    <div class="col-lg-8">
+                                        <span class="me-1">/</span>
+                                        <field name="xas_backend_route_prefix"
+                                               class="oe_inline"
+                                               placeholder="tu_erp"/>
+                                    </div>
+                                </div>
+                                <div class="mt8 text-muted">
+                                    Los enlaces antiguos con /odoo/ continuarán funcionando y serán redirigidos.
+                                </div>
+                            </div>
+                        </setting>
+                        <setting string="Cierre automático por inactividad"
+                                 help="Las bases con TU ERP cerrarán la sesión cuando no detecten actividad del usuario durante el periodo configurado.">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="xas_session_inactivity_minutes" class="col-lg-4 o_light_label"/>
+                                    <field name="xas_session_inactivity_minutes" class="oe_inline"/>
+                                    <span class="ms-2">minutos</span>
+                                </div>
+                                <div class="mt8 text-muted">
+                                    Se consideran actividad el teclado, clics, movimiento del apuntador, desplazamiento y gestos táctiles.
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Mercado Pago - Checkout Pro" id="xas_tuerp_mercado_pago_settings">
+                        <setting string="Credenciales de Checkout Pro"
+                                 help="Las credenciales se almacenan solamente en la base central de Administración TU ERP.">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="xas_mp_access_token" class="col-lg-4 o_light_label"/>
+                                    <field name="xas_mp_access_token" class="oe_inline"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="xas_mp_public_key" class="col-lg-4 o_light_label"/>
+                                    <field name="xas_mp_public_key" class="oe_inline"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="xas_mp_webhook_secret" class="col-lg-4 o_light_label"/>
+                                    <field name="xas_mp_webhook_secret" class="oe_inline"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting string="Dirección pública"
+                                 help="Dominio HTTPS desde el que Mercado Pago regresará al usuario y enviará Webhooks.">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="xas_mp_public_url" class="col-lg-4 o_light_label"/>
+                                    <field name="xas_mp_public_url" placeholder="https://erp.midominio.com" class="oe_inline"/>
+                                </div>
+                            </div>
+                        </setting>
+                        <setting string="Ambiente de pruebas"
+                                 help="Utiliza un vendedor y un comprador de prueba. Checkout Pro selecciona el enlace compatible con sus credenciales; desactiva esta opción solamente al pasar a producción.">
+                            <field name="xas_mp_use_sandbox"/>
+                            <div class="content-group" invisible="not xas_mp_use_sandbox">
+                                <div class="row mt16">
+                                    <label for="xas_mp_test_payer_email" class="col-lg-4 o_light_label"/>
+                                    <field name="xas_mp_test_payer_email"
+                                           class="oe_inline"
+                                           placeholder="test_user_123@testuser.com"/>
+                                </div>
+                                <div class="mt8 text-muted">
+                                    Debe ser una cuenta de prueba tipo Comprador, diferente del vendedor de prueba.
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Caducidad y eliminación de bases" id="xas_tuerp_database_expiration_settings">
+                        <setting string="Eliminación automática por inactividad"
+                                 help="La base administrativa enviará los avisos, eliminará la base cliente y conservará el historial.">
+                            <field name="xas_auto_delete_inactive_databases"/>
+                        </setting>
+                        <setting string="Plazo y avisos"
+                                 help="Los avisos se envían antes de la fecha calculada a partir del último acceso registrado.">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="xas_database_inactivity_days" class="col-lg-4 o_light_label"/>
+                                    <field name="xas_database_inactivity_days" class="oe_inline"/>
+                                    <span class="ms-2">días sin actividad</span>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="xas_database_warning_days" class="col-lg-4 o_light_label"/>
+                                    <field name="xas_database_warning_days" class="oe_inline"/>
+                                    <span class="ms-2">días antes</span>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="xas_database_final_warning_days" class="col-lg-4 o_light_label"/>
+                                    <field name="xas_database_final_warning_days" class="oe_inline"/>
+                                    <span class="ms-2">día antes</span>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Notificaciones" id="xas_tuerp_notification_settings">
+                        <setting string="Correo saliente para notificaciones"
+                                 help="Selecciona el servidor SMTP que entregará los avisos. El remitente se obtiene de la configuración estándar de correo de Odoo.">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="xas_database_mail_server_id" class="col-lg-4 o_light_label"/>
+                                    <field name="xas_database_mail_server_id" class="oe_inline"/>
+                                </div>
+                                <div class="mt16 text-muted">
+                                    Las credenciales y el remitente se administran mediante la configuración estándar de correo de Odoo.
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_xas_tuerp_settings" model="ir.actions.act_window">
+        <field name="name">Configuración de Administración TU ERP</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'module': 'xas_tu_erp_administrator'}</field>
+    </record>
+</odoo>

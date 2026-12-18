@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="xas_tu_erp_base.UserMenuPlan" t-inherit="web.UserMenu" t-inherit-mode="extension">
+        <xpath expr="//small[hasclass('oe_topbar_name')]/mark" position="after">
+            <span class="xas_user_plan_badge" t-if="tuErpPlan.name"
+                  t-att-style="'--xas-plan-badge-color: ' + tuErpPlan.color">
+                <i class="fa fa-star me-1"/><t t-esc="tuErpPlan.name"/>
+            </span>
+        </xpath>
+    </t>
+</templates>

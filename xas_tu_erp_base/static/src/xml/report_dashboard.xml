@@ -1,0 +1,233 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="xas_tu_erp_base.ReportDashboard">
+        <div class="xas_report_dashboard">
+            <TuErpPageHeader title="'Reportes operativos'"
+                             currentLabel="'Reportes'"
+                             subtitle="headerSubtitle"
+                             onBack.bind="goBack">
+                <t t-set-slot="actions">
+                    <label>
+                        <span>Desde</span>
+                        <input type="date" t-model="state.dateFrom"/>
+                    </label>
+                    <label>
+                        <span>Hasta</span>
+                        <input type="date" t-model="state.dateTo"/>
+                    </label>
+                    <label>
+                        <span>Agrupar ventas</span>
+                        <select t-model="state.granularity">
+                            <option value="day">Por día</option>
+                            <option value="month">Por mes</option>
+                        </select>
+                    </label>
+                    <button type="button" class="btn btn-primary" t-on-click="applyFilters">
+                        <i class="fa fa-refresh me-1"/>Actualizar
+                    </button>
+                </t>
+            </TuErpPageHeader>
+
+            <nav class="xas_report_tabs" aria-label="Tipos de reporte">
+                <button t-att-class="state.activeReport === 'inventory' ? 'active' : ''"
+                        t-on-click="() => this.selectReport('inventory')">
+                    <i class="fa fa-cubes"/>Inventario
+                </button>
+                <button t-att-class="state.activeReport === 'customers' ? 'active' : ''"
+                        t-on-click="() => this.selectReport('customers')">
+                    <i class="fa fa-users"/>Clientes
+                </button>
+                <button t-att-class="state.activeReport === 'suppliers' ? 'active' : ''"
+                        t-on-click="() => this.selectReport('suppliers')">
+                    <i class="fa fa-truck"/>Proveedores
+                </button>
+                <button t-att-class="state.activeReport === 'sales' ? 'active' : ''"
+                        t-on-click="() => this.selectReport('sales')">
+                    <i class="fa fa-line-chart"/>Ventas
+                </button>
+            </nav>
+
+            <div t-if="state.loading" class="xas_report_loading">
+                <i class="fa fa-circle-o-notch fa-spin"/>
+                <span>Preparando reportes...</span>
+            </div>
+
+            <main t-elif="state.data" class="xas_report_content">
+                <t t-if="state.activeReport === 'inventory'">
+                    <t t-call="xas_tu_erp_base.InventoryReport"/>
+                </t>
+                <t t-elif="state.activeReport === 'customers'">
+                    <t t-call="xas_tu_erp_base.PartnerReport">
+                        <t t-set="report" t-value="state.data.customers"/>
+                        <t t-set="title" t-value="'Clientes'"/>
+                        <t t-set="activityLabel" t-value="'Última venta'"/>
+                    </t>
+                </t>
+                <t t-elif="state.activeReport === 'suppliers'">
+                    <t t-call="xas_tu_erp_base.PartnerReport">
+                        <t t-set="report" t-value="state.data.suppliers"/>
+                        <t t-set="title" t-value="'Proveedores'"/>
+                        <t t-set="activityLabel" t-value="'Última compra'"/>
+                    </t>
+                </t>
+                <t t-else="">
+                    <t t-call="xas_tu_erp_base.SalesReport"/>
+                </t>
+            </main>
+        </div>
+    </t>
+
+    <t t-name="xas_tu_erp_base.EmptyReport">
+        <div class="xas_report_empty">
+            <i class="fa fa-lock"/>
+            <p t-esc="message"/>
+        </div>
+    </t>
+
+    <t t-name="xas_tu_erp_base.MetricCard">
+        <article class="xas_metric_card">
+            <span t-esc="label"/>
+            <strong t-esc="value"/>
+            <small t-if="detail" t-esc="detail"/>
+        </article>
+    </t>
+
+    <t t-name="xas_tu_erp_base.InventoryReport">
+        <t t-set="report" t-value="state.data.inventory"/>
+        <t t-if="!report.available">
+            <t t-call="xas_tu_erp_base.EmptyReport"><t t-set="message" t-value="report.message"/></t>
+        </t>
+        <t t-else="">
+            <section class="xas_metric_grid">
+                <t t-call="xas_tu_erp_base.MetricCard">
+                    <t t-set="label" t-value="'Productos con existencia'"/>
+                    <t t-set="value" t-value="report.product_count"/>
+                    <t t-set="detail" t-value="'Ubicaciones internas'"/>
+                </t>
+                <t t-call="xas_tu_erp_base.MetricCard">
+                    <t t-set="label" t-value="'Unidades en existencia'"/>
+                    <t t-set="value" t-value="formatNumber(report.quantity_on_hand)"/>
+                    <t t-set="detail" t-value="'Cantidad física total'"/>
+                </t>
+                <t t-call="xas_tu_erp_base.MetricCard">
+                    <t t-set="label" t-value="'Productos vendidos'"/>
+                    <t t-set="value" t-value="report.sold_product_count"/>
+                    <t t-set="detail" t-value="'Durante el periodo seleccionado'"/>
+                </t>
+            </section>
+            <section class="xas_report_columns">
+                <article class="xas_report_panel">
+                    <div class="xas_panel_heading">
+                        <div><span>Existencias</span><h2>Inventario actual</h2></div>
+                        <small>Top 10 · Mayor a menor</small>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table xas_report_table">
+                            <thead><tr><th>Producto</th><th>Referencia</th><th class="text-end">Existencia</th><th class="text-end">Reservado</th><th class="text-end">Disponible</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="report.stock" t-as="row" t-key="row.id">
+                                    <td t-esc="row.name"/><td t-esc="row.code || '—'"/>
+                                    <td class="text-end" t-esc="formatNumber(row.quantity)"/>
+                                    <td class="text-end" t-esc="formatNumber(row.reserved)"/>
+                                    <td class="text-end fw-semibold" t-esc="formatNumber(row.available)"/>
+                                </tr>
+                                <tr t-if="!report.stock.length"><td colspan="5" class="xas_no_rows">No hay productos almacenables.</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+                <article class="xas_report_panel">
+                    <div class="xas_panel_heading">
+                        <div><span>Demanda</span><h2>Productos más vendidos</h2></div>
+                        <small>Top 10 · Mayor a menor</small>
+                    </div>
+                    <ol class="xas_ranking">
+                        <li t-foreach="report.top_selling" t-as="row" t-key="row.id">
+                            <span class="xas_rank" t-esc="row_index + 1"/>
+                            <div><strong t-esc="row.name"/><small t-esc="row.code || 'Sin referencia'"/></div>
+                            <b t-esc="formatNumber(row.quantity)"/>
+                        </li>
+                    </ol>
+                    <div t-if="!report.top_selling.length" class="xas_no_rows">No hubo productos vendidos en el periodo.</div>
+                </article>
+            </section>
+        </t>
+    </t>
+
+    <t t-name="xas_tu_erp_base.PartnerReport">
+        <t t-if="!report.available">
+            <t t-call="xas_tu_erp_base.EmptyReport"><t t-set="message" t-value="report.message"/></t>
+        </t>
+        <t t-else="">
+            <section class="xas_metric_grid">
+                <t t-call="xas_tu_erp_base.MetricCard"><t t-set="label" t-value="title + ' registrados'"/><t t-set="value" t-value="report.total"/><t t-set="detail" t-value="'Total del directorio'"/></t>
+                <t t-call="xas_tu_erp_base.MetricCard"><t t-set="label" t-value="'Activos'"/><t t-set="value" t-value="report.active"/><t t-set="detail" t-value="'Disponibles para operar'"/></t>
+                <t t-call="xas_tu_erp_base.MetricCard"><t t-set="label" t-value="'Archivados'"/><t t-set="value" t-value="report.archived"/><t t-set="detail" t-value="'Conservados como historial'"/></t>
+            </section>
+            <article class="xas_report_panel">
+                <div class="xas_panel_heading"><div><span>Top 10 del periodo</span><h2 t-esc="title"/></div><small>Mayor a menor por número de operaciones</small></div>
+                <div class="table-responsive">
+                    <table class="table xas_report_table">
+                        <thead><tr><th>Nombre</th><th>RFC / Identificación</th><th>Contacto</th><th>Estatus</th><th>Fecha de alta</th><th t-esc="activityLabel"/><th class="text-end" t-esc="title === 'Clientes' ? 'Ventas en el periodo' : 'Compras en el periodo'"/></tr></thead>
+                        <tbody>
+                            <tr t-foreach="report.rows" t-as="row" t-key="row.id">
+                                <td class="fw-semibold" t-esc="row.name"/>
+                                <td t-esc="row.tax_id || '—'"/>
+                                <td><span t-esc="row.email || row.phone || '—'"/></td>
+                                <td><span t-att-class="row.active ? 'xas_status active' : 'xas_status archived'" t-esc="row.status"/></td>
+                                <td t-esc="formatDate(row.created_at)"/>
+                                <td t-esc="formatDate(row.last_activity)"/>
+                                <td class="text-end fw-semibold" t-esc="row.operation_count"/>
+                            </tr>
+                            <tr t-if="!report.rows.length"><td colspan="7" class="xas_no_rows">No hay registros para mostrar.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </article>
+        </t>
+    </t>
+
+    <t t-name="xas_tu_erp_base.SalesReport">
+        <t t-set="report" t-value="state.data.sales"/>
+        <t t-if="!report.available">
+            <t t-call="xas_tu_erp_base.EmptyReport"><t t-set="message" t-value="report.message"/></t>
+        </t>
+        <t t-else="">
+            <section class="xas_metric_grid">
+                <t t-call="xas_tu_erp_base.MetricCard"><t t-set="label" t-value="'Ventas del periodo'"/><t t-set="value" t-value="formatCurrency(report.amount_total)"/><t t-set="detail" t-value="'Ventas + Punto de Venta'"/></t>
+                <t t-call="xas_tu_erp_base.MetricCard"><t t-set="label" t-value="'Operaciones'"/><t t-set="value" t-value="report.order_total"/><t t-set="detail" t-value="'Pedidos confirmados y tickets'"/></t>
+                <t t-call="xas_tu_erp_base.MetricCard"><t t-set="label" t-value="'Ticket promedio'"/><t t-set="value" t-value="formatCurrency(report.average_ticket)"/><t t-set="detail" t-value="'Promedio por operación'"/></t>
+            </section>
+            <section class="xas_report_columns sales">
+                <article class="xas_report_panel xas_sales_chart">
+                    <div class="xas_panel_heading"><div><span>Tendencia</span><h2>Ventas por <t t-esc="state.granularity === 'day' ? 'día' : 'mes'"/></h2></div></div>
+                    <div class="xas_sales_bars">
+                        <div t-foreach="report.rows" t-as="row" t-key="row.period" class="xas_sales_bar_row">
+                            <span t-esc="row.label"/>
+                            <div><i t-att-style="'width:' + salesBarWidth(row.amount)"/></div>
+                            <strong t-esc="formatCurrency(row.amount)"/>
+                        </div>
+                    </div>
+                    <div t-if="!report.rows.length" class="xas_no_rows">No hubo ventas confirmadas en el periodo.</div>
+                </article>
+                <article class="xas_report_panel">
+                    <div class="xas_panel_heading"><div><span>Detalle</span><h2>Canales de venta</h2></div></div>
+                    <div class="table-responsive">
+                        <table class="table xas_report_table">
+                            <thead><tr><th>Periodo</th><th class="text-end">Operaciones</th><th class="text-end">Ventas</th><th class="text-end">Punto de Venta</th><th class="text-end">Total</th></tr></thead>
+                            <tbody>
+                                <tr t-foreach="report.rows" t-as="row" t-key="row.period">
+                                    <td class="fw-semibold" t-esc="row.label"/>
+                                    <td class="text-end" t-esc="row.orders"/>
+                                    <td class="text-end" t-esc="formatCurrency(row.sale_amount)"/>
+                                    <td class="text-end" t-esc="formatCurrency(row.pos_amount)"/>
+                                    <td class="text-end fw-semibold" t-esc="formatCurrency(row.amount)"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+            </section>
+        </t>
+    </t>
+</templates>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <!-- Valor inicial editable desde Ajustes > Administración TU ERP > Portal de registro. -->
+    <record id="parameter_registration_video_url" model="ir.config_parameter">
+        <field name="key">xas_tu_erp_administrator.registration_video_url</field>
+        <field name="value">https://www.youtube.com/watch?v=7XPGU7dmZXg&amp;list=RD7XPGU7dmZXg&amp;start_radio=1&amp;t=418s</field>
+    </record>
+</odoo>

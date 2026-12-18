@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home_menu_helpdesk" name="Portal breadcrumbs: helpdesk" inherit_id="portal.portal_breadcrumbs" priority="40">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'ticket' or page_name == 'new_ticket' or ticket" t-attf-class="breadcrumb-item #{'active ' if not ticket else ''}">
+                <a t-if="ticket" t-attf-href="/my/tickets?{{ keep_query() }}">Tickets</a>
+                <t t-else="">Tickets</t>
+            </li>
+            <li t-if="ticket" class="breadcrumb-item active">
+                <span t-field="ticket.number"/>
+            </li>
+            <li t-if="page_name == 'new_ticket'" class="breadcrumb-item active">
+                New Ticket
+            </li>
+        </xpath>
+    </template>
+
+    <template id="portal_my_home_helpdesk" name="Tickets" customize_show="True" inherit_id="portal.portal_my_home" priority="40">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_service_category_enable" t-value="True"/>
+        </xpath>
+        <div id="portal_service_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/xas_helpdesk/static/src/img/ticket.svg'"/>
+                <t t-set="title">Tickets</t>
+                <t t-set="url" t-value="'/my/tickets'"/>
+                <t t-set="text">Create and follow your support tickets</t>
+                <t t-set="placeholder_count" t-value="'ticket_count'"/>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+        </div>
+    </template>
+
+    <template id="portal_my_tickets" name="My Tickets">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Tickets</t>
+            </t>
+            <div class="d-flex justify-content-end mb-3">
+                <a href="/my/tickets/new" class="btn btn-primary">New Ticket</a>
+            </div>
+            <t t-if="not tickets">
+                <div class="alert alert-warning" role="alert">There are currently no tickets for your account.</div>
+            </t>
+            <t t-if="tickets" t-call="portal.portal_table">
+                <thead>
+                    <tr>
+                        <th>Number</th>
+                        <th>Subject</th>
+                        <th>Stage</th>
+                        <th class="text-end">Created on</th>
+                    </tr>
+                </thead>
+                <t t-foreach="tickets" t-as="ticket">
+                    <tr>
+                        <td>
+                            <a t-att-href="ticket.get_portal_url()"><t t-esc="ticket.number"/></a>
+                        </td>
+                        <td>
+                            <a t-att-href="ticket.get_portal_url()"><span t-field="ticket.name"/></a>
+                        </td>
+                        <td>
+                            <span t-field="ticket.stage_id" class="badge rounded-pill text-bg-secondary"/>
+                        </td>
+                        <td class="text-end">
+                            <span t-field="ticket.create_date" t-options="{'widget': 'date'}"/>
+                        </td>
+                    </tr>
+                </t>
+            </t>
+        </t>
+    </template>
+
+    <template id="portal_ticket_new" name="New Ticket">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">New Ticket</t>
+            </t>
+            <div class="alert alert-danger" t-if="error" role="alert">
+                <t t-esc="error_message"/>
+            </div>
+            <form action="/my/tickets/new" method="post" class="o_portal_ticket_form">
+                <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                <div class="mb-3">
+                    <label class="form-label" for="name">Subject</label>
+                    <input type="text" class="form-control" name="name" id="name" required="required" t-att-value="name" placeholder="e.g. I cannot log in"/>
+                </div>
+                <div class="mb-3" t-if="categories">
+                    <label class="form-label" for="category_id">Category</label>
+                    <select class="form-select" name="category_id" id="category_id">
+                        <option value="">Select a category</option>
+                        <t t-foreach="categories" t-as="category">
+                            <option t-att-value="category.id" t-att-selected="str(category.id) == str(category_id) or None">
+                                <t t-esc="category.name"/>
+                            </option>
+                        </t>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="priority">Priority</label>
+                    <select class="form-select" name="priority" id="priority">
+                        <option value="0" t-att-selected="priority == '0' or None">Low</option>
+                        <option value="1" t-att-selected="priority == '1' or None">Medium</option>
+                        <option value="2" t-att-selected="priority == '2' or None">High</option>
+                        <option value="3" t-att-selected="priority == '3' or None">Urgent</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label" for="description">Description</label>
+                    <textarea class="form-control" name="description" id="description" rows="6" placeholder="Describe your request"><t t-esc="description"/></textarea>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">Submit Ticket</button>
+                    <a href="/my/tickets" class="btn btn-secondary">Cancel</a>
+                </div>
+            </form>
+        </t>
+    </template>
+
+    <template id="portal_my_ticket" name="My Ticket">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-set="o_portal_fullwidth_alert" groups="xas_helpdesk.group_helpdesk_user">
+                <t t-call="portal.portal_back_in_edit_mode">
+                    <t t-set="backend_url" t-value="'/web#id=%s&amp;model=xas.helpdesk.ticket&amp;view_type=form' % ticket.id"/>
+                </t>
+            </t>
+            <t t-call="portal.portal_searchbar">
+                <t t-set="title">Ticket</t>
+            </t>
+            <div class="row justify-content-between align-items-center mb-3">
+                <div class="col-12 col-md-8">
+                    <h3 class="my-0">
+                        <span t-field="ticket.name"/>
+                        <small class="text-muted">(<span t-field="ticket.number"/>)</small>
+                    </h3>
+                </div>
+                <div class="col-auto">
+                    <span t-field="ticket.stage_id" class="badge rounded-pill text-bg-secondary fs-6"/>
+                </div>
+            </div>
+            <div class="row mb-4">
+                <div class="col-12 col-md-6">
+                    <div t-if="ticket.category_id"><strong>Category:</strong> <span t-field="ticket.category_id"/></div>
+                    <div><strong>Created on:</strong> <span t-field="ticket.create_date"/></div>
+                    <div t-if="ticket.user_id"><strong>Assigned to:</strong> <span t-field="ticket.user_id"/></div>
+                </div>
+            </div>
+            <div t-if="ticket.description" class="mb-4">
+                <h5 class="mb-1">Description</h5>
+                <hr class="mt-1 mb-2"/>
+                <div t-field="ticket.description"/>
+            </div>
+            <div id="ticket_chat" data-anchor="true">
+                <h3>Communication history</h3>
+                <t t-call="portal.message_thread">
+                    <t t-set="token" t-value="ticket.access_token"/>
+                </t>
+            </div>
+        </t>
+    </template>
+</odoo>

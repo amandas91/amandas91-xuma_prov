@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <function model="res.company" name="_tuerp_apply_analytica_logo"/>
+        <function model="res.users" name="_tuerp_rename_notification_inbox_label"/>
+        <function model="res.users" name="_tuerp_rename_chatboot"/>
+        <function model="ir.config_parameter" name="_tuerp_sync_brand_name"/>
+    </data>
+</odoo>

@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+xas_access_shield_contract_system,Licencias administracion,model_xas_as_shield_license_contract,base.group_system,1,1,1,1
+xas_access_shield_activation_system,Bases administracion,model_xas_as_shield_license_activation,base.group_system,1,1,1,1
+xas_access_package_system,Preparar entrega,model_xas_as_shield_package,base.group_system,1,1,1,1
+xas_access_development_system,Catálogo de desarrollos,model_xas_as_shield_development,base.group_system,1,1,1,1
+xas_access_catalog_sync,Sincronizar catálogo MLA,model_xas_as_shield_development,xas_group_catalog_sync,1,0,1,0
+xas_access_project_system,Administrar proyectos,model_xas_as_shield_project,base.group_system,1,1,1,0
+xas_access_sftp_client,Clientes SFTP,model_xas_as_shield_sftp_client,base.group_system,1,1,1,0
+xas_access_sftp_inventory,Inventario SFTP,model_xas_as_shield_sftp_inventory,base.group_system,1,1,1,1
+xas_access_sftp_file,Archivos SFTP,model_xas_as_shield_sftp_file,base.group_system,1,0,0,0
+xas_access_blocked_module_system,Módulos bloqueados,model_xas_as_shield_module_request,base.group_system,1,0,0,0

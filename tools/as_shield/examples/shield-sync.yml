@@ -1,0 +1,84 @@
+# Plantilla: copiar a .github/workflows/shield-sync.yml del repositorio propio.
+# Reemplazar REPLACE_SOURCE_BRANCH aquí y en .as-shield.json.
+name: Generate shielded commits
+
+on:
+  push:
+    branches: [REPLACE_SOURCE_BRANCH]
+  # Respaldo para commits de bots que no generan otro evento push.
+  # Requiere este workflow también en la rama predeterminada.
+  schedule:
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publicar en el repositorio del cliente
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: as-shield-client-mirror
+  cancel-in-progress: false
+
+env:
+  SOURCE_BRANCH: REPLACE_SOURCE_BRANCH
+
+jobs:
+  mirror:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      # Lee la punta actual de la rama, no el SHA antiguo de un evento en espera.
+      # El cursor del espejo permite recuperar todos los commits pendientes.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.SOURCE_BRANCH }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - uses: actions/setup-python@v7
+        with:
+          # Ajustar a la versión exacta de construcción validada para el cliente.
+          python-version: '3.11.0'
+
+      - name: Install generator dependencies
+        run: python -m pip install 'cryptography>=43'
+
+      - name: Configure destination access
+        env:
+          DESTINATION_KEY: ${{ secrets.SHIELD_DESTINATION_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.SHIELD_KNOWN_HOSTS }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$DESTINATION_KEY"
+          test -n "$KNOWN_HOSTS"
+          umask 077
+          printf '%s\n' "$DESTINATION_KEY" > "$RUNNER_TEMP/as-shield-destination-key"
+          printf '%s\n' "$KNOWN_HOSTS" > "$RUNNER_TEMP/as-shield-known-hosts"
+          printf 'GIT_SSH_COMMAND=ssh -i "%s" -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile="%s"\n' "$RUNNER_TEMP/as-shield-destination-key" "$RUNNER_TEMP/as-shield-known-hosts" >> "$GITHUB_ENV"
+
+      - name: Generate and optionally publish
+        env:
+          PYTHONPATH: tools/as_shield/src
+          SHIELD_DESTINATION_URL: ${{ vars.SHIELD_DESTINATION_URL }}
+          PUBLISH: ${{ (github.event_name != 'workflow_dispatch' && vars.SHIELD_AUTO_PUBLISH == 'true') || (github.event_name == 'workflow_dispatch' && inputs.publish) }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$SHIELD_DESTINATION_URL"
+          args=()
+          if [ "$PUBLISH" = true ]; then args+=(--publish); fi
+          python -m as_shield.sync \
+            --source-repo "$GITHUB_WORKSPACE" \
+            --config .as-shield.json \
+            --output "$RUNNER_TEMP/as-shield-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" \
+            "${args[@]}"
+
+      - name: Remove temporary credentials
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/as-shield-destination-key" "$RUNNER_TEMP/as-shield-known-hosts"

@@ -1,0 +1,9 @@
+{
+  "source_id": "ORG/SOURCE_REPOSITORY",
+  "source_branch": "REPLACE_SOURCE_BRANCH",
+  "destination_branch": "shielded/REPLACE_SOURCE_BRANCH",
+  "module_roots": ["custom_addons"],
+  "modules": [],
+  "preserve": [],
+  "bootstrap": "tip"
+}

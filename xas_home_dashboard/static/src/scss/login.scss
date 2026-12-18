@@ -1,0 +1,370 @@
+/* ==========================================================================
+   LOGIN PERSONALIZADO - Estilo Moderno (Grises y Blancos)
+   ========================================================================== */
+
+/* Reset del login de Odoo */
+html body.o_web_client {
+    background: #F4F4F4 !important;
+}
+
+/* Container principal */
+.xas_login_container {
+    display: flex;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #F8F9FA 0%, #E9ECEF 100%);
+}
+
+/* ========== PANEL IZQUIERDO ========== */
+
+.xas_login_left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px;
+    position: relative;
+    overflow: hidden;
+}
+
+.xas_login_branding {
+    text-align: center;
+    z-index: 2;
+    position: relative;
+}
+
+.xas_login_logo {
+    max-width: 200px;
+    margin-bottom: 32px;
+    filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.2));
+}
+
+.xas_login_title {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.xas_login_subtitle {
+    font-size: 18px;
+    font-weight: 400;
+}
+
+/* Decoración con círculos */
+.xas_login_decoration {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+/* ========== PANEL DERECHO ========== */
+
+.xas_login_right {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    padding: 60px;
+}
+
+.xas_login_form_wrapper {
+    width: 100%;
+    max-width: 440px;
+}
+
+/* Formulario */
+.xas_login_form {
+    background: white;
+    padding: 48px;
+    border-radius: 50px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+}
+
+.xas_form_title {
+    font-size: 32px;
+    font-weight: 700;
+    color: #212529;
+    margin-bottom: 32px;
+    text-align: center;
+}
+
+.xas_form_group {
+    margin-bottom: 24px;
+}
+
+.xas_form_group label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #212529;
+    margin-bottom: 8px;
+}
+
+.xas_input_wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.xas_input_wrapper i {
+    position: absolute;
+    left: 16px;
+    color: #6C757D;
+    font-size: 16px;
+}
+
+.xas_input {
+    width: 100%;
+    height: 52px;
+    border: 2px solid #DEE2E6;
+    border-radius: 40px;
+    padding: 0 16px 0 48px;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    background: #F8F9FA;
+}
+
+.xas_input:focus {
+    outline: none;
+    border-color: #6C757D;
+    background: white;
+    box-shadow: 0 0 0 4px rgba(108, 117, 125, 0.1);
+}
+
+.xas_input::placeholder {
+    color: #ADB5BD;
+}
+
+/* Botón de contraste */
+.xas_login_button {
+    width: 100%;
+    height: 54px;
+    background: #C6E54B;
+    border: none;
+    border-radius: 40px;
+    color: #1E0F53;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.xas_login_button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(198, 229, 75, 0.45);
+    background: #B3D23A;
+}
+
+.xas_login_button:active {
+    transform: translateY(0);
+}
+
+/* Links */
+.xas_login_links {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.xas_link {
+    color: #6C757D;
+    font-size: 14px;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.xas_link:hover {
+    color: #495057;
+}
+
+.xas_link_primary {
+    color: #495057;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.xas_link_primary:hover {
+    text-decoration: underline;
+}
+
+/* Footer */
+.xas_login_footer {
+    text-align: center;
+    margin-top: 32px;
+    color: #6C757D;
+    font-size: 14px;
+}
+
+/* Alertas */
+.xas_alert {
+    border-radius: 40px;
+    padding: 16px;
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.xas_alert i {
+    font-size: 18px;
+}
+
+/* ========== SOBRESCRIBIR ESTILOS DE ODOO ========== */
+
+.xas_login_form {
+    .oe_login_form {
+        all: unset !important;
+        display: block !important;
+    }
+
+    .form-group,
+    .field-login,
+    .field-password,
+    .field-db {
+        margin-bottom: 24px;
+    }
+
+    label {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        color: #212529;
+        margin-bottom: 8px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    select {
+        width: 100%;
+        height: 52px;
+        border: 2px solid #DEE2E6;
+        border-radius: 40px;
+        padding: 0 16px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+        background: #F8F9FA;
+    }
+
+    input:focus,
+    select:focus {
+        outline: none;
+        border-color: #6C757D;
+        background: white;
+        box-shadow: 0 0 0 4px rgba(108, 117, 125, 0.1);
+    }
+
+    button[type="submit"],
+    .btn-primary {
+        width: 100%;
+        height: 54px;
+        background: #C6E54B !important;
+        border: none !important;
+        border-radius: 40px !important;
+        color: #1E0F53 !important;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 32px;
+    }
+
+    button[type="submit"]:hover,
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(198, 229, 75, 0.45) !important;
+        background: #B3D23A !important;
+    }
+
+    .alert {
+        border-radius: 40px;
+        padding: 16px;
+        margin-bottom: 24px;
+    }
+
+    /* Ocultar elementos de Odoo que no queremos */
+    .text-center.small.mt-4.pt-3.border-top {
+        display: none;
+    }
+
+    /* Ocultar selector de base de datos */
+    .field-db,
+    div[t-if*="databases"],
+    select[name="db"],
+    label[for="db"],
+    .form-group:has(select[name="db"]) {
+        display: none !important;
+    }
+}
+
+/* Responsive */
+@media (max-width: 968px) {
+    .xas_login_container {
+        flex-direction: column;
+    }
+    
+    .xas_login_left {
+        min-height: 40vh;
+        padding: 40px 20px;
+    }
+    
+    .xas_login_right {
+        padding: 40px 20px;
+    }
+    
+    .xas_login_form {
+        padding: 32px 24px;
+    }
+    
+    .xas_login_title {
+        font-size: 32px;
+    }
+}
+
+/* ========== FORZAR OCULTAR BASE DE DATOS ========== */
+
+/* Ocultar todo lo relacionado con la base de datos */
+body {
+    .field-db,
+    .o_database_list,
+    div:has(select[name="db"]),
+    div:has(label:contains("Base de datos")),
+    .form-group:has(select[name="db"]) {
+        display: none !important;
+        visibility: hidden !important;
+        height: 0 !important;
+        overflow: hidden !important;
+    }
+}
+
+.xas_login_form {
+    /* Ocultar campo de base de datos */
+    div:has(> select[name="db"]),
+    div:has(> label[for="db"]),
+    .field-db,
+    select[name="db"],
+    label[for="db"] {
+        display: none !important;
+    }
+    
+    /* Ocultar el div padre que contiene el select de BD */
+    > div:first-child:has(select[name="db"]) {
+        display: none !important;
+    }
+}
+
+/* Selector específico para Odoo 19 */
+.oe_login_form {
+    .field-db,
+    div.mb-3:has(select[name="db"]),
+    div.form-group:has(select[name="db"]) {
+        display: none !important;
+    }
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Controla la visibilidad del banner; se actualizará por el flujo de planes. -->
+        <record id="param_license_valid" model="ir.config_parameter">
+            <field name="key">xas_tu_erp_base.license_valid</field>
+            <field name="value">False</field>
+        </record>
+        <!-- Destino de los (?) de Ajustes; editable en Parámetros del sistema. -->
+        <record id="param_documentation_url" model="ir.config_parameter">
+            <field name="key">xas_tu_erp_base.documentation_url</field>
+            <field name="value">https://www.analytica.space/contactus</field>
+        </record>
+    </data>
+</odoo>

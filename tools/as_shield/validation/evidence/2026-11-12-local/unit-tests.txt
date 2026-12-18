@@ -1,0 +1,44 @@
+test_atomic_failure (test_builder.BuilderTests.test_atomic_failure) ... ok
+test_large_script (test_builder.BuilderTests.test_large_script) ... ok
+test_multiple_modules_and_preserve (test_builder.BuilderTests.test_multiple_modules_and_preserve) ... ok
+test_package_contracts_and_resources (test_builder.BuilderTests.test_package_contracts_and_resources) ... ok
+test_refuse_overwrite_and_nested_output (test_builder.BuilderTests.test_refuse_overwrite_and_nested_output) ... ok
+test_refuse_symlink (test_builder.BuilderTests.test_refuse_symlink) ... ok
+test_version_guard (test_builder.BuilderTests.test_version_guard) ... ok
+test_clock_rollback (test_licensing.LicenseTests.test_clock_rollback) ... ok
+test_database_binding (test_licensing.LicenseTests.test_database_binding) ... ok
+test_denial_and_module_entitlement (test_licensing.LicenseTests.test_denial_and_module_entitlement) ... ok
+test_licensed_build_independent_of_git (test_licensing.LicenseTests.test_licensed_build_independent_of_git) ... ok
+test_model_methods_and_declarative_models_instrumented (test_licensing.LicenseTests.test_model_methods_and_declarative_models_instrumented) ... ok
+test_response_replay_nonce (test_licensing.LicenseTests.test_response_replay_nonce) ... ok
+test_tampered_offline_days (test_licensing.LicenseTests.test_tampered_offline_days) ... ok
+test_valid_grace_period_and_exact_expiry (test_licensing.LicenseTests.test_valid_grace_period_and_exact_expiry) ... ok
+test_wrong_server_key (test_licensing.LicenseTests.test_wrong_server_key) ... ok
+test_complete_modules_always_depend_on_validator (test_manual.XasManualTests.test_complete_modules_always_depend_on_validator) ... ok
+test_plaintext_preserve_still_gets_installation_hook (test_manual.XasManualTests.test_plaintext_preserve_still_gets_installation_hook) ... ok
+test_reject_duplicate_and_nested_modules (test_manual.XasManualTests.test_reject_duplicate_and_nested_modules) ... ok
+test_reject_traversal_and_symlinks (test_manual.XasManualTests.test_reject_traversal_and_symlinks) ... ok
+test_direct_controller_alias_and_subclass (test_real_mla.XasRealMlaTests.test_direct_controller_alias_and_subclass) ... ok
+test_generate_all_real_modules (test_real_mla.XasRealMlaTests.test_generate_all_real_modules) ... ok
+test_real_upload_controller_requires_license (test_real_mla.XasRealMlaTests.test_real_upload_controller_requires_license) ... ok
+test_batched_commits_new_module_delete_and_no_duplicates (test_sync.SyncTests.test_batched_commits_new_module_delete_and_no_duplicates) ... ok
+test_bootstrap_independent_history_and_dirty_source (test_sync.SyncTests.test_bootstrap_independent_history_and_dirty_source) ... ok
+test_changed_config_stops (test_sync.SyncTests.test_changed_config_stops) ... ok
+test_concurrent_push_does_not_overwrite (test_sync.SyncTests.test_concurrent_push_does_not_overwrite) ... ok
+test_delete_entire_module (test_sync.SyncTests.test_delete_entire_module) ... ok
+test_export_ignore_does_not_omit_code (test_sync.SyncTests.test_export_ignore_does_not_omit_code) ... ok
+test_failed_validator (test_sync.SyncTests.test_failed_validator) ... ok
+test_history_bootstrap_and_merge (test_sync.SyncTests.test_history_bootstrap_and_merge) ... ok
+test_licensed_commits_require_validator_for_new_modules (test_sync.SyncTests.test_licensed_commits_require_validator_for_new_modules) ... ok
+test_manual_destination_commit_stops (test_sync.SyncTests.test_manual_destination_commit_stops) ... ok
+test_no_partial_publish_after_bad_python (test_sync.SyncTests.test_no_partial_publish_after_bad_python) ... ok
+test_preview_does_not_push (test_sync.SyncTests.test_preview_does_not_push) ... ok
+test_rewritten_source_stops (test_sync.SyncTests.test_rewritten_source_stops) ... ok
+test_same_repository_explicit_opt_in_and_root_modules (test_sync.SyncTests.test_same_repository_explicit_opt_in_and_root_modules) ... ok
+test_same_repository_never_overwrites_source_branch (test_sync.SyncTests.test_same_repository_never_overwrites_source_branch) ... ok
+test_same_repository_rejected (test_sync.SyncTests.test_same_repository_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 39 tests in 16.895s
+
+OK

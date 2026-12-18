@@ -1,0 +1,189 @@
+/* ==========================================================================
+   Ajustes: mismos iconos Font Awesome que el sidebar del Home Dashboard
+   ========================================================================== */
+
+html body .o_base_settings .settings_tab .tab .icon,
+html body .settings_tab .tab .icon {
+    background: none !important;
+    background-image: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    font-family: FontAwesome !important;
+    font-size: 1.5rem !important;
+    font-style: normal !important;
+    font-weight: normal !important;
+    line-height: 1 !important;
+    color: #C6E54B !important;
+    width: 1.5rem !important;
+    min-width: 1.5rem !important;
+    height: 1.5rem !important;
+}
+
+html body .settings_tab .tab.selected .icon,
+html body .settings_tab .tab:hover .icon {
+    color: #C6E54B !important;
+}
+
+/* Cabecera del bloque: sin imagen de Odoo (el tab ya muestra el icono) */
+html body .o_base_settings .settingSearchHeader .icon,
+html body .o_base_settings .app_settings_block img.icon {
+    display: none !important;
+}
+
+html body .settings_tab .tab .fa,
+html body .o_base_settings .fa {
+    color: #C6E54B !important;
+}
+
+/* Fallback */
+html body .settings_tab .tab .icon::before {
+    content: "\f009"; /* fa-th-large */
+    color: #C6E54B;
+    font-size: 1.5rem;
+}
+
+/* Mapeo = sidebar del Home */
+html body .settings_tab .tab[data-key="general_settings"] .icon::before {
+    content: "\f013"; /* fa-cog */
+}
+html body .settings_tab .tab[data-key="sale_management"] .icon::before,
+html body .settings_tab .tab[data-key="sale"] .icon::before {
+    content: "\f0b1"; /* fa-briefcase — Ventas */
+}
+html body .settings_tab .tab[data-key="purchase"] .icon::before {
+    content: "\f290"; /* fa-shopping-bag — Compras */
+}
+html body .settings_tab .tab[data-key="stock"] .icon::before {
+    content: "\f1b3"; /* fa-cubes — Inventario */
+}
+html body .settings_tab .tab[data-key="account"] .icon::before {
+    content: "\f15c"; /* fa-file-text — Facturación */
+}
+html body .settings_tab .tab[data-key="point_of_sale"] .icon::before {
+    content: "\f07a"; /* fa-shopping-cart — POS */
+}
+html body .settings_tab .tab[data-key="project"] .icon::before {
+    content: "\f0ae"; /* fa-tasks — Proyecto */
+}
+html body .settings_tab .tab[data-key="xas_tu_erp_base"] .icon::before,
+html body .settings_tab .tab[data-key="xas_home_dashboard"] .icon::before {
+    content: "\f015"; /* fa-home — TU ERP */
+}
+
+/* Grid de apps legado: icono del módulo Home */
+$tuerp-app-icon: url('/xas_home_dashboard/static/description/icon.png');
+
+html body .o_home_menu .o_apps .o_app .o_app_icon {
+    background: #0D0C15 !important;
+    border-radius: 16px !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+html body .o_home_menu .o_apps .o_app .o_app_icon img,
+html body .o_home_menu .o_apps .o_app .o_app_icon .o_app_icon_img {
+    opacity: 0 !important;
+}
+
+html body .o_home_menu .o_apps .o_app .o_app_icon::before {
+    content: "" !important;
+    display: block !important;
+    width: 60px !important;
+    height: 60px !important;
+    background-image: $tuerp-app-icon !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%) !important;
+}
+
+/* ==========================================================================
+   Menú móvil "Todas las aplicaciones": FA en lugar de iconos PNG de Odoo
+   (img.o_app_icon no admite ::before; se oculta y se pinta en el flex padre)
+   ========================================================================== */
+
+html body .o_app_menu_sidebar .o_app_icon {
+    display: none !important;
+}
+
+html body .o_app_menu_sidebar .o_app > .d-flex::before,
+html body .o_app_menu_sidebar .o_burger_menu_content > .d-flex.align-items-center::before {
+    content: "\f009"; /* fa-th-large */
+    font-family: FontAwesome !important;
+    font-style: normal !important;
+    font-weight: normal !important;
+    font-size: 1.35rem !important;
+    line-height: 1 !important;
+    color: #0D0C15 !important;
+    width: 1.75em !important;
+    margin-right: 0.5rem !important;
+    flex-shrink: 0 !important;
+    text-align: center !important;
+    display: inline-block !important;
+}
+
+/* Home */
+html body .o_app_menu_sidebar .o_app[data-menu-xmlid="xas_home_dashboard.menu_home_dashboard_root"] > .d-flex::before {
+    content: "\f015"; /* fa-home */
+}
+/* Conversaciones */
+html body .o_app_menu_sidebar .o_app[data-menu-xmlid="mail.menu_root_discuss"] > .d-flex::before {
+    content: "\f086"; /* fa-comments */
+}
+/* Actividades pendientes */
+html body .o_app_menu_sidebar .o_app[data-menu-xmlid="project_todo.menu_todo_todos"] > .d-flex::before {
+    content: "\f0ae"; /* fa-tasks */
+}
+/* Ventas */
+html body .o_app_menu_sidebar .o_app[data-menu-xmlid="sale.sale_menu_root"] > .d-flex::before {
+    content: "\f0b1"; /* fa-briefcase */
+}
+/* Reportes */
+html body .o_app_menu_sidebar .o_app[data-menu-xmlid="xas_tu_erp_base.menu_tu_erp_reports"] > .d-flex::before {
+    content: "\f080"; /* fa-bar-chart */
+}
+/* Tableros */
+html body .o_app_menu_sidebar .o_app[data-menu-xmlid="spreadsheet_dashboard.spreadsheet_dashboard_menu_root"] > .d-flex::before {
+    content: "\f0e4"; /* fa-tachometer */
+}
+/* Punto de venta */
+html body .o_app_menu_sidebar .o_app[data-menu-xmlid="point_of_sale.menu_point_root"] > .d-flex::before {
+    content: "\f07a"; /* fa-shopping-cart */
+}
+/* Monitoreo */
+html body .o_app_menu_sidebar .o_app[data-menu-xmlid="xas_tu_erp_base.menu_xas_monitoring"] > .d-flex::before {
+    content: "\f06e"; /* fa-eye */
+}
+/* Facturación */
+html body .o_app_menu_sidebar .o_app[data-menu-xmlid="account.menu_finance"] > .d-flex::before {
+    content: "\f15c"; /* fa-file-text */
+}
+/* Proyecto */
+html body .o_app_menu_sidebar .o_app[data-menu-xmlid="project.menu_main_pm"] > .d-flex::before {
+    content: "\f0ae"; /* fa-tasks */
+}
+/* Compras */
+html body .o_app_menu_sidebar .o_app[data-menu-xmlid="purchase.menu_purchase_root"] > .d-flex::before {
+    content: "\f290"; /* fa-shopping-bag */
+}
+/* Inventario */
+html body .o_app_menu_sidebar .o_app[data-menu-xmlid="stock.menu_stock_root"] > .d-flex::before {
+    content: "\f1b3"; /* fa-cubes */
+}
+/* Configuración / Soporte */
+html body .o_app_menu_sidebar .o_app[data-menu-xmlid="xas_tu_erp_base.menu_config"] > .d-flex::before,
+html body .o_app_menu_sidebar .o_app[data-menu-xmlid="xas_tu_erp_base.menu_support"] > .d-flex::before {
+    content: "\f013"; /* fa-cog */
+}
+/* Ajustes */
+html body .o_app_menu_sidebar .o_app[data-menu-xmlid="base.menu_administration"] > .d-flex::before {
+    content: "\f013"; /* fa-cog */
+}
+/* Rastreador de enlaces */
+html body .o_app_menu_sidebar .o_app[data-menu-xmlid="utm.menu_link_tracker_root"] > .d-flex::before {
+    content: "\f0c1"; /* fa-link */
+}

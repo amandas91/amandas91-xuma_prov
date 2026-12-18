@@ -1,0 +1,39 @@
+/* Logo Analytica en navbar del POS */
+.pos-logo {
+    background-image: url("/xas_tu_erp_base/static/img/xuma-logo-oscuro-fondo.png") !important;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    background-color: transparent;
+    border-radius: 6px;
+    min-width: 120px !important;
+    padding: 0 8px;
+}
+
+/* Pantalla saver / idle */
+.pos .pos-logo {
+    background-image: url("/xas_tu_erp_base/static/img/xuma-logo-oscuro-fondo.png") !important;
+}
+
+/* Banner de licencia bajo la navbar del POS */
+.pos .tuerp_license_banner {
+    margin-bottom: 0;
+    flex-shrink: 0;
+}
+
+.pos .tuerp_license_banner_inner {
+    padding: 16px 20px;
+    min-height: 96px;
+}
+
+.pos .tuerp_license_banner {
+    min-height: 96px;
+}
+
+/* Customer display: logo Odoo inverso */
+body .pos-customer_facing_display .pos-payment_info .pos-odoo_logo_container .logo {
+    background-image: url("/xas_tu_erp_base/static/img/xuma-logo-oscuro-fondo.png") !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+}

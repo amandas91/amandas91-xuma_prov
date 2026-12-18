@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_database_warning" model="mail.template">
+        <field name="name">TU ERP: primer aviso de eliminación</field>
+        <field name="model_id" ref="model_xas_tuerp_customer_instance"/>
+        <field name="subject">Tu base de TU ERP será eliminada próximamente</field>
+        <field name="email_to">{{ object.xas_email }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+            <div style="font-family:Arial,sans-serif;color:#272a3a;line-height:1.6;">
+                <h2 style="color:#765a9b;">Tu base lleva varios días sin actividad</h2>
+                <p>Hola, <strong><t t-out="object.xas_login"/></strong>.</p>
+                <p>
+                    La base <strong><t t-out="object.xas_database_name"/></strong> de
+                    <strong><t t-out="object.xas_business_name"/></strong> está programada para
+                    eliminarse por inactividad.
+                </p>
+                <p>
+                    Quedan <strong><t t-out="ctx.get('days_remaining')"/> días</strong>.
+                    Para conservarla, inicia sesión antes de la fecha límite.
+                </p>
+                <p t-if="object.xas_access_url" style="margin:28px 0;">
+                    <a t-att-href="object.xas_access_url"
+                       style="background:#20c8ad;color:#fff;padding:12px 22px;border-radius:24px;text-decoration:none;font-weight:bold;">
+                        Ingresar a TU ERP
+                    </a>
+                </p>
+                <p style="font-size:13px;color:#6b7280;">
+                    Fecha programada: <t t-out="ctx.get('scheduled_deletion_at')"/>.
+                </p>
+            </div>
+        </field>
+    </record>
+
+    <record id="mail_template_database_final_warning" model="mail.template">
+        <field name="name">TU ERP: aviso final de eliminación</field>
+        <field name="model_id" ref="model_xas_tuerp_customer_instance"/>
+        <field name="subject">Aviso final: tu base de TU ERP será eliminada</field>
+        <field name="email_to">{{ object.xas_email }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+            <div style="font-family:Arial,sans-serif;color:#272a3a;line-height:1.6;">
+                <h2 style="color:#d97706;">Último aviso</h2>
+                <p>Hola, <strong><t t-out="object.xas_login"/></strong>.</p>
+                <p>
+                    La base <strong><t t-out="object.xas_database_name"/></strong> será eliminada
+                    por inactividad en <strong><t t-out="ctx.get('days_remaining')"/> día</strong>.
+                </p>
+                <p>Inicia sesión ahora si deseas conservar tu información.</p>
+                <p t-if="object.xas_access_url" style="margin:28px 0;">
+                    <a t-att-href="object.xas_access_url"
+                       style="background:#20c8ad;color:#fff;padding:12px 22px;border-radius:24px;text-decoration:none;font-weight:bold;">
+                        Conservar mi base
+                    </a>
+                </p>
+                <p style="font-size:13px;color:#6b7280;">
+                    Fecha programada: <t t-out="ctx.get('scheduled_deletion_at')"/>.
+                </p>
+            </div>
+        </field>
+    </record>
+
+    <record id="mail_template_database_deleted" model="mail.template">
+        <field name="name">TU ERP: base eliminada</field>
+        <field name="model_id" ref="model_xas_tuerp_database_deletion_history"/>
+        <field name="subject">Tu base de TU ERP fue eliminada</field>
+        <field name="email_to">{{ object.xas_email }}</field>
+        <field name="auto_delete" eval="False"/>
+        <field name="body_html" type="html">
+            <div style="font-family:Arial,sans-serif;color:#272a3a;line-height:1.6;">
+                <h2 style="color:#b42318;">La base fue eliminada</h2>
+                <p>Hola, <strong><t t-out="object.xas_login"/></strong>.</p>
+                <p>
+                    La base <strong><t t-out="object.xas_database_name"/></strong> asociada a
+                    <strong><t t-out="object.xas_business_name"/></strong> fue eliminada después
+                    del periodo de inactividad configurado.
+                </p>
+                <p>Tu cuenta quedó liberada y podrás realizar un registro nuevo cuando lo necesites.</p>
+            </div>
+        </field>
+    </record>
+</odoo>

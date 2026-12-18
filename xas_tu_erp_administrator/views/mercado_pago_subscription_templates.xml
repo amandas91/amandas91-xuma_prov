@@ -1,0 +1,287 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="subscription_card_form" name="Autorizar suscripción Mercado Pago">
+        <t t-call="web.layout">
+            <t t-set="head">
+                <script src="https://sdk.mercadopago.com/js/v2"></script>
+                <style>
+                    :root { --xas-green: #12b886; --xas-green-dark: #08765a; --xas-ink: #172033; --xas-muted: #697386; --xas-border: #dfe5ec; }
+                    * { box-sizing: border-box; }
+                    body { margin: 0; color: var(--xas-ink); background: #f4f7f8; font-family: Sora, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+                    .xas-payment-page { min-height: 100vh; padding: 40px 20px; background: radial-gradient(circle at top right, rgba(32, 200, 173, .16), transparent 34%), #f4f7f8; }
+                    .xas-payment-shell { width: 100%; max-width: 760px; margin: 0 auto; }
+                    .xas-payment-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; color: var(--xas-green-dark); font-size: 18px; font-weight: 800; }
+                    .xas-payment-brand-mark { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 13px; color: #fff; background: linear-gradient(135deg, var(--xas-green-dark), var(--xas-green)); box-shadow: 0 10px 24px rgba(8, 118, 90, .2); }
+                    .xas-payment-card { overflow: hidden; border: 1px solid rgba(223, 229, 236, .9); border-radius: 22px; background: #fff; box-shadow: 0 24px 60px rgba(23, 32, 51, .12); }
+                    .xas-payment-header { padding: 30px 34px 24px; border-bottom: 1px solid var(--xas-border); background: linear-gradient(135deg, #fff, #f2fffb); }
+                    .xas-payment-title { margin: 0 0 8px; font-size: 28px; line-height: 1.2; font-weight: 800; }
+                    .xas-payment-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; color: var(--xas-muted); }
+                    .xas-payment-badge { padding: 5px 10px; border-radius: 999px; color: var(--xas-green-dark); background: #F2F6FE; font-size: 13px; font-weight: 700; }
+                    .xas-payment-body { padding: 30px 34px 34px; }
+                    .xas-payment-note { display: flex; gap: 12px; margin-bottom: 24px; padding: 14px 16px; border: 1px solid #bcebdd; border-radius: 14px; color: #315e52; background: #effcf8; font-size: 14px; line-height: 1.5; }
+                    .xas-payment-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+                    .xas-payment-field { min-width: 0; }
+                    .xas-payment-field--full { grid-column: 1 / -1; }
+                    .xas-payment-label { display: block; margin-bottom: 7px; color: #344054; font-size: 14px; font-weight: 700; }
+                    .xas-payment-input, .xas-mp-field { display: block; width: 100%; height: 48px; padding: 12px 14px; border: 1px solid var(--xas-border); border-radius: 11px; color: var(--xas-ink); background: #fff; font: inherit; transition: border-color .2s, box-shadow .2s; }
+                    .xas-payment-input:focus, .xas-mp-field:focus-within { outline: none; border-color: var(--xas-green); box-shadow: 0 0 0 4px rgba(18, 184, 134, .13); }
+                    .xas-payment-field.has-error .xas-payment-input, .xas-payment-field.has-error .xas-mp-field { border-color: #dc2626; box-shadow: 0 0 0 4px rgba(220, 38, 38, .1); }
+                    .xas-payment-field-error { display: none; margin: 7px 2px 0; color: #b42318; font-size: 13px; line-height: 1.4; }
+                    .xas-payment-field.has-error .xas-payment-field-error { display: block; }
+                    .xas-payment-input[readonly] { color: var(--xas-muted); background: #f7f9fa; }
+                    .xas-mp-field { overflow: hidden; padding: 0 12px; }
+                    .xas-mp-field iframe { width: 100% !important; height: 46px !important; min-height: 46px !important; border: 0 !important; }
+                    .xas-payment-hidden { display: none !important; }
+                    .xas-payment-error { margin-bottom: 18px; padding: 13px 15px; border: 1px solid #fecaca; border-radius: 12px; color: #991b1b; background: #fff1f2; }
+                    .xas-payment-error.is-hidden { display: none; }
+                    .xas-payment-submit { width: 100%; margin-top: 26px; padding: 14px 20px; border: 0; border-radius: 12px; color: #fff; background: linear-gradient(135deg, var(--xas-green-dark), var(--xas-green)); font-size: 16px; font-weight: 800; cursor: pointer; box-shadow: 0 12px 28px rgba(18, 184, 134, .24); }
+                    .xas-payment-submit:hover { filter: brightness(.97); transform: translateY(-1px); }
+                    .xas-payment-submit:disabled { cursor: wait; opacity: .65; transform: none; }
+                    .xas-payment-cancel { display: block; width: 100%; margin-top: 12px; padding: 12px 20px; border: 1px solid var(--xas-border); border-radius: 12px; color: #344054; background: #fff; font-size: 15px; font-weight: 700; cursor: pointer; }
+                    .xas-payment-cancel:hover, .xas-payment-cancel:focus-visible { border-color: #aeb9c6; background: #f7f9fa; }
+                    .xas-payment-security { margin: 18px 0 0; color: var(--xas-muted); font-size: 13px; text-align: center; }
+                    @media (max-width: 640px) {
+                        .xas-payment-page { padding: 18px 12px; }
+                        .xas-payment-header, .xas-payment-body { padding: 24px 20px; }
+                        .xas-payment-title { font-size: 23px; }
+                        .xas-payment-grid { grid-template-columns: 1fr; gap: 15px; }
+                        .xas-payment-field--full { grid-column: auto; }
+                    }
+                </style>
+            </t>
+            <main class="xas-payment-page">
+                <div class="xas-payment-shell">
+                    <div class="xas-payment-brand"><span class="xas-payment-brand-mark">A</span> TU ERP</div>
+                    <section class="xas-payment-card">
+                        <header class="xas-payment-header">
+                            <h1 class="xas-payment-title">Autoriza tu cargo recurrente</h1>
+                            <p class="xas-payment-summary">
+                                <span class="xas-payment-badge"><t t-esc="transaction.xas_plan_id.name"/></span>
+                                <strong><t t-esc="transaction.xas_amount"/> <t t-esc="transaction.xas_currency_id.name"/></strong>
+                            </p>
+                        </header>
+                        <div class="xas-payment-body">
+                            <div class="xas-payment-note"><strong>Pago seguro</strong><span>Los datos de tu tarjeta se procesan de forma cifrada y no se almacenan en TU ERP.</span></div>
+                        <div id="xas-card-config"
+                             t-att-data-public-key="public_key"
+                             t-att-data-amount="transaction.xas_amount"
+                             t-att-data-initial-error-field="initial_error_field or ''"
+                             t-att-data-initial-error-message="initial_error_message or ''"></div>
+                        <div id="xas-card-error" class="xas-payment-error is-hidden" role="alert"></div>
+                        <form id="form-checkout" method="post" action="/tu-erp/subscription/card/authorize">
+                            <input type="hidden" name="token" t-att-value="token"/>
+                            <input type="hidden" id="form-checkout__token" name="card_token_id"/>
+                            <div class="xas-payment-grid">
+                                <div class="xas-payment-field xas-payment-field--full" data-payment-field="cardNumber"><label class="xas-payment-label">Número de tarjeta</label><div id="form-checkout__cardNumber" class="xas-mp-field"></div><div class="xas-payment-field-error" role="alert"></div></div>
+                                <div class="xas-payment-field" data-payment-field="expirationDate"><label class="xas-payment-label">Vencimiento</label><div id="form-checkout__expirationDate" class="xas-mp-field"></div><div class="xas-payment-field-error" role="alert"></div></div>
+                                <div class="xas-payment-field" data-payment-field="securityCode"><label class="xas-payment-label">Código de seguridad</label><div id="form-checkout__securityCode" class="xas-mp-field"></div><div class="xas-payment-field-error" role="alert"></div></div>
+                                <div class="xas-payment-field xas-payment-field--full" data-payment-field="cardholderName"><label class="xas-payment-label">Nombre del titular</label><input id="form-checkout__cardholderName" class="xas-payment-input" type="text" autocomplete="cc-name"/><div class="xas-payment-field-error" role="alert"></div></div>
+                                <div class="xas-payment-hidden"><select id="form-checkout__identificationType"></select><input id="form-checkout__identificationNumber" type="text"/><input id="form-checkout__cardholderEmail" type="email" t-att-value="transaction.xas_payer_email" readonly="readonly"/><select id="form-checkout__issuer"></select><select id="form-checkout__installments"></select></div>
+                            </div>
+                            <button id="form-checkout__submit" class="xas-payment-submit" type="submit">Autorizar suscripción</button>
+                            <p class="xas-payment-security">Conexión cifrada y tokenización segura.</p>
+                        </form>
+                        <form method="post" action="/tu-erp/subscription/card/cancel">
+                            <input type="hidden" name="token" t-att-value="token"/>
+                            <button class="xas-payment-cancel" type="submit">Cancelar pago y volver a mi base</button>
+                        </form>
+                        </div>
+                    </section>
+                </div>
+            </main>
+            <script type="text/javascript">
+                document.addEventListener('DOMContentLoaded', function () {
+                    const config = document.getElementById('xas-card-config');
+                    const errorBox = document.getElementById('xas-card-error');
+                    const submitButton = document.getElementById('form-checkout__submit');
+                    const fieldErrors = new Map();
+                    let submitStarted = false;
+                    const normalizedField = function (field) {
+                        return ['expirationMonth', 'expirationYear'].includes(field) ? 'expirationDate' : field;
+                    };
+                    const fieldMessage = function (field) {
+                        const messages = {
+                            cardNumber: 'La tarjeta no es válida. Revisa el número ingresado.',
+                            expirationDate: 'La fecha de vencimiento no es válida o la tarjeta ya venció.',
+                            securityCode: 'El código de seguridad no es válido.',
+                            cardholderName: 'Escribe el nombre del titular de la tarjeta.',
+                        };
+                        return messages[normalizedField(field)] || 'Revisa este dato antes de continuar.';
+                    };
+                    const fieldContainer = function (field) {
+                        return document.querySelector('[data-payment-field="' + normalizedField(field) + '"]');
+                    };
+                    const clearFieldError = function (field) {
+                        field = normalizedField(field);
+                        fieldErrors.delete(field);
+                        const container = fieldContainer(field);
+                        if (container) {
+                            container.classList.remove('has-error');
+                            container.querySelector('.xas-payment-field-error').textContent = '';
+                        }
+                    };
+                    const showFieldError = function (field, message, focus) {
+                        field = normalizedField(field);
+                        const container = fieldContainer(field);
+                        if (!container) return;
+                        const text = message || fieldMessage(field);
+                        fieldErrors.set(field, text);
+                        container.classList.add('has-error');
+                        container.querySelector('.xas-payment-field-error').textContent = text;
+                        if (focus) {
+                            const control = container.querySelector('input, select, iframe, .xas-mp-field');
+                            if (control) control.focus();
+                            container.scrollIntoView({behavior: 'smooth', block: 'center'});
+                        }
+                    };
+                    const focusFirstError = function () {
+                        const first = fieldErrors.keys().next();
+                        if (!first.done) showFieldError(first.value, fieldErrors.get(first.value), true);
+                    };
+                    const showGeneralError = function (message) {
+                        errorBox.textContent = message;
+                        errorBox.classList.remove('is-hidden');
+                    };
+                    const mp = new MercadoPago(config.dataset.publicKey, {locale: 'es-MX'});
+                    const cardForm = mp.cardForm({
+                        amount: config.dataset.amount,
+                        iframe: true,
+                        form: {
+                            id: 'form-checkout',
+                            cardNumber: {id: 'form-checkout__cardNumber'},
+                            expirationDate: {id: 'form-checkout__expirationDate'},
+                            securityCode: {id: 'form-checkout__securityCode'},
+                            cardholderName: {id: 'form-checkout__cardholderName'},
+                            issuer: {id: 'form-checkout__issuer'},
+                            installments: {id: 'form-checkout__installments'},
+                            identificationType: {id: 'form-checkout__identificationType'},
+                            identificationNumber: {id: 'form-checkout__identificationNumber'},
+                            cardholderEmail: {id: 'form-checkout__cardholderEmail'},
+                        },
+                        callbacks: {
+                            onFormMounted: function (error) {
+                                if (error) {
+                                    showGeneralError('No fue posible cargar el formulario seguro. Actualiza la página e inténtalo nuevamente.');
+                                }
+                            },
+                            onValidityChange: function (errors, field) {
+                                if (errors &amp;&amp; errors.length) {
+                                    showFieldError(field, fieldMessage(field), false);
+                                } else {
+                                    clearFieldError(field);
+                                }
+                            },
+                            onCardTokenReceived: function (error) {
+                                if (error) {
+                                    submitStarted = false;
+                                    submitButton.disabled = false;
+                                    if (!fieldErrors.size) showFieldError('cardNumber', null, true);
+                                    else focusFirstError();
+                                }
+                            },
+                            onError: function () {
+                                submitStarted = false;
+                                submitButton.disabled = false;
+                                showGeneralError('No pudimos validar los datos. Revisa los campos marcados.');
+                                focusFirstError();
+                            },
+                            onSubmit: function (event) {
+                                event.preventDefault();
+                                submitStarted = true;
+                                submitButton.disabled = true;
+                                errorBox.classList.add('is-hidden');
+                                const holder = document.getElementById('form-checkout__cardholderName');
+                                if (!holder.value.trim()) {
+                                    showFieldError('cardholderName', null, true);
+                                    submitStarted = false;
+                                    submitButton.disabled = false;
+                                    return;
+                                }
+                                clearFieldError('cardholderName');
+                                if (fieldErrors.size) {
+                                    focusFirstError();
+                                    submitStarted = false;
+                                    submitButton.disabled = false;
+                                    return;
+                                }
+                                const data = cardForm.getCardFormData();
+                                if (!data.token) {
+                                    showFieldError('cardNumber', 'La tarjeta no es válida. Revisa sus datos.', true);
+                                    submitStarted = false;
+                                    submitButton.disabled = false;
+                                    return;
+                                }
+                                document.getElementById('form-checkout__token').value = data.token;
+                                event.target.submit();
+                            },
+                            onFetching: function () {
+                                submitButton.disabled = true;
+                                return function () { submitButton.disabled = false; };
+                            },
+                        },
+                    });
+                    if (config.dataset.initialErrorField) {
+                        showFieldError(
+                            config.dataset.initialErrorField,
+                            config.dataset.initialErrorMessage,
+                            true
+                        );
+                    }
+                    submitButton.addEventListener('click', function () {
+                        window.setTimeout(function () {
+                            if (!submitStarted &amp;&amp; fieldErrors.size) focusFirstError();
+                        }, 50);
+                    });
+                });
+            </script>
+        </t>
+    </template>
+
+    <template id="subscription_card_result" name="Resultado de suscripción Mercado Pago">
+        <t t-call="web.layout">
+            <t t-set="head">
+                <meta name="viewport" content="width=device-width, initial-scale=1"/>
+                <style>
+                    :root { --xas-green: #401BA6; --xas-dark: #102033; --xas-muted: #667085; }
+                    body { margin: 0; background: radial-gradient(circle at top, #e8faf5, #f5f7fa 48%); font-family: Sora, Arial, sans-serif; color: var(--xas-dark); }
+                    .xas-result-page { min-height: 100vh; display: grid; place-items: center; padding: 32px 18px; box-sizing: border-box; }
+                    .xas-result-card { width: min(100%, 660px); overflow: hidden; background: #fff; border: 1px solid #e3e8ef; border-radius: 24px; box-shadow: 0 22px 60px rgba(16, 32, 51, .14); }
+                    .xas-result-brand { padding: 20px 28px; border-bottom: 1px solid #e8edf2; color: #087b61; font-weight: 800; font-size: 18px; }
+                    .xas-result-body { padding: 46px 48px 40px; text-align: center; }
+                    .xas-result-icon { width: 74px; height: 74px; margin: 0 auto 24px; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 38px; font-weight: 800; }
+                    .xas-result-icon.success { background: var(--xas-green); }
+                    .xas-result-icon.error { background: #e5484d; }
+                    .xas-result-card h1 { margin: 0; font-size: clamp(26px, 5vw, 36px); line-height: 1.15; }
+                    .xas-result-message { margin: 18px auto 28px; max-width: 530px; color: var(--xas-muted); font-size: 17px; line-height: 1.65; }
+                    .xas-result-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+                    .xas-result-button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 24px; border-radius: 12px; text-decoration: none; font-weight: 800; box-sizing: border-box; }
+                    .xas-result-button.primary { color: #fff; background: linear-gradient(135deg, #087b61, var(--xas-green)); }
+                    .xas-result-button.secondary { color: #344054; background: #edf1f5; }
+                    .xas-result-details { margin-top: 28px; text-align: left; border: 1px solid #e3e8ef; border-radius: 12px; background: #f8fafc; }
+                    .xas-result-details summary { padding: 14px 16px; cursor: pointer; color: #475467; font-weight: 700; }
+                    .xas-result-details pre { margin: 0; padding: 0 16px 16px; color: #667085; font: 12px/1.5 ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+                    @media (max-width: 560px) { .xas-result-page { padding: 16px; } .xas-result-body { padding: 34px 22px 28px; } .xas-result-actions { display: grid; } .xas-result-button { width: 100%; } }
+                </style>
+            </t>
+            <main class="xas-result-page">
+                <section class="xas-result-card">
+                    <header class="xas-result-brand">TU ERP</header>
+                    <div class="xas-result-body">
+                        <div t-if="success" class="xas-result-icon success">✓</div>
+                        <div t-else="" class="xas-result-icon error">!</div>
+                        <h1 t-esc="'Solicitud registrada' if success else 'No fue posible autorizar'"/>
+                        <p class="xas-result-message" t-esc="message"/>
+                        <div class="xas-result-actions">
+                            <a t-if="not success" class="xas-result-button primary" t-att-href="retry_url">Intentar nuevamente</a>
+                            <a t-attf-class="xas-result-button {{ 'primary' if success else 'secondary' }}" t-att-href="access_url">Volver a TU ERP</a>
+                        </div>
+                        <details t-if="technical_message" class="xas-result-details">
+                            <summary>Ver detalle técnico</summary>
+                            <pre t-esc="technical_message"/>
+                        </details>
+                    </div>
+                </section>
+            </main>
+        </t>
+    </template>
+</odoo>

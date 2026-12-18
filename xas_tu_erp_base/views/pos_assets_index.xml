@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="xas_pos_assets_index" inherit_id="point_of_sale.index" name="TU ERP POS Index">
+        <xpath expr="//title" position="replace">
+            <title t-esc="(request.env['ir.config_parameter'].sudo().get_param('xas_tu_erp_base.brand_name') or request.env['ir.config_parameter'].sudo().get_param('web.web_app_name') or 'TU ERP') + ' POS'"/>
+        </xpath>
+        <xpath expr="//link[@rel='icon']" position="replace">
+            <link rel="icon" href="/xas_tu_erp_base/static/img/favicon-oscuro.ico" type="image/x-icon"/>
+        </xpath>
+    </template>
+</odoo>

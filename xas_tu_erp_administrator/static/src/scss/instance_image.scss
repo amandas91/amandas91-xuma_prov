@@ -1,0 +1,30 @@
+// Native image widget: a contrasting, proportionate frame for transparent logos.
+.o_form_view .o_field_image.xas_instance_logo {
+    float: inline-end;
+    inline-size: 14rem;
+    max-inline-size: 100%;
+    margin-inline-start: 1.25rem;
+    margin-block-end: 1rem;
+    padding: 0.875rem;
+    border: 1px solid #284b43;
+    border-radius: 1rem;
+    background: #142e28;
+    box-shadow: 0 4px 12px rgba(20, 46, 40, 0.12);
+    > div { display: block !important; inline-size: 100%; }
+    img {
+        display: block;
+        inline-size: 100%;
+        block-size: auto;
+        aspect-ratio: 11 / 5;
+        object-fit: contain;
+        border: 0;
+    }
+    .o_image_uploader_container { z-index: 1; }
+}
+@media (max-width: 575px) {
+    .o_form_view .o_field_image.xas_instance_logo {
+        inline-size: 10rem;
+        padding: 0.625rem;
+        margin-inline-start: 0.75rem;
+    }
+}

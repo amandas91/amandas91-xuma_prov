@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-inherit="point_of_sale.OrderTabs" t-inherit-mode="extension">
+
+        <!-- Buscamos el ListContainer -->
+        <xpath expr="//ListContainer/t[@t-slot='default']" position="replace">
+
+            <t t-slot="default" t-as="order">
+                <span>
+                    <t t-if="order.get_partner()">
+                        <t t-esc="order.get_partner().name"/>
+                        (<t t-esc="order.sequence_number"/>)
+                    </t>
+                    <t t-else="">
+                        <t t-esc="order.sequence_number"/>
+                    </t>
+                </span>
+            </t>
+
+        </xpath>
+
+    </t>
+
+</templates>

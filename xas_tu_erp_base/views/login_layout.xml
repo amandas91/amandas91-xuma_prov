@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copyright © 2025 TugIT. All rights reserved. -->
+<odoo>
+    <template id="tu_erp_browser_title" inherit_id="web.layout">
+        <xpath expr="//title" position="replace">
+            <title t-esc="'Odoo' if request.session.get('xas_native_support') else (request.env['ir.config_parameter'].sudo().get_param('xas_tu_erp_base.brand_name') or request.env['ir.config_parameter'].sudo().get_param('web.web_app_name') or 'TU ERP')"/>
+        </xpath>
+    </template>
+
+    <template id="remove_powered_by_login" inherit_id="web.login_layout">
+        <xpath expr="//div[contains(@class, 'card-body')]//div[contains(@class, 'text-center') and contains(@class, 'small')]/a[contains(@href, 'odoo.com')]" position="replace"/>
+    </template>
+</odoo>

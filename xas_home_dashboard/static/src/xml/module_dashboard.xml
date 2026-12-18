@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="home_dashboard.ModuleDashboard">
+        <main class="home_dashboard_wrapper">
+            <div class="dashboard_container xas_home_surface">
+                <nav aria-label="Navegación del dashboard" class="d-flex align-items-center gap-2 mb-3">
+                    <button type="button" class="btn btn-link p-0 text-decoration-none" t-on-click="() => this.homeNavigation.goHome()"><i class="fa fa-home me-1"/>Inicio</button>
+                    <span class="text-muted" aria-hidden="true">/</span><span aria-current="page" t-esc="module.title"/>
+                </nav>
+                <header class="xas_tu_erp_page_header xas_report_header xas_home_header">
+                    <div class="xas_tu_erp_page_header_brand">
+                        <span class="xas_tu_erp_eyebrow xas_report_eyebrow">TU ERP</span>
+                        <h1 t-esc="module.title"/>
+                        <p t-esc="module.description"/>
+                    </div>
+                </header>
+                <section class="xas_module_entry_grid" t-att-aria-label="'Acciones de ' + module.title">
+                    <t t-foreach="module.entries" t-as="entry" t-key="entry.title">
+                        <button type="button" class="xas_module_entry" t-on-click="() => this.openEntry(entry)">
+                            <span class="xas_module_entry_icon"><i t-att-class="'fa ' + entry.icon"/></span>
+                            <span class="xas_module_entry_copy">
+                                <strong t-esc="entry.title"/>
+                                <small t-esc="entry.description"/>
+                            </span>
+                            <i class="fa fa-arrow-right" aria-hidden="true"/>
+                        </button>
+                    </t>
+                </section>
+            </div>
+        </main>
+    </t>
+</templates>

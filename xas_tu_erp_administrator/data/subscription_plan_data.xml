@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data noupdate="1">
+    <!-- El plan inicial permite comenzar a registrar pruebas sin cerrar todavía la estrategia comercial. -->
+    <record id="subscription_plan_trial" model="xas.tuerp.subscription.plan">
+        <field name="name">Prueba</field>
+        <field name="xas_code">trial</field>
+        <field name="xas_sequence">1</field>
+        <field name="xas_level">0</field>
+        <field name="xas_billing_period">monthly</field>
+        <field name="xas_trial_days">15</field>
+        <field name="xas_user_limit">1</field>
+    </record>
+    <record id="subscription_plan_remove_ads" model="xas.tuerp.subscription.plan">
+        <field name="name">Quitar anuncios</field>
+        <field name="xas_code">remove_ads</field>
+        <field name="xas_sequence">10</field>
+        <field name="xas_level">10</field>
+        <field name="xas_price">5.00</field>
+        <field name="xas_monthly_price">5.00</field>
+        <field name="xas_yearly_price">60.00</field>
+        <field name="xas_billing_period">monthly</field>
+        <field name="xas_currency_id" ref="base.MXN"/>
+        <field name="xas_trial_days">0</field>
+        <field name="xas_user_limit">1</field>
+        <field name="xas_description">Navega en TU ERP sin anuncios y conserva todas tus funciones actuales.</field>
+        <field name="xas_card_color">#20C8AD</field>
+        <field name="xas_features" type="html">
+            <ul>
+                <li>Navega en TU ERP sin anuncios</li>
+                <li>Mantén todas tus funciones actuales</li>
+            </ul>
+        </field>
+    </record>
+    <record id="subscription_plan_silver" model="xas.tuerp.subscription.plan">
+        <field name="name">Silver</field>
+        <field name="xas_code">silver</field>
+        <field name="xas_sequence">20</field>
+        <field name="xas_level">20</field>
+        <field name="xas_price">500.00</field>
+        <field name="xas_monthly_price">500.00</field>
+        <field name="xas_yearly_price">6000.00</field>
+        <field name="xas_billing_period">monthly</field>
+        <field name="xas_currency_id" ref="base.MXN"/>
+        <field name="xas_trial_days">0</field>
+        <field name="xas_card_color">#94A3B8</field>
+        <field name="xas_description">Plan Silver</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="subscription_plan_gold" model="xas.tuerp.subscription.plan">
+        <field name="name">Gold</field>
+        <field name="xas_code">gold</field>
+        <field name="xas_sequence">30</field>
+        <field name="xas_level">30</field>
+        <field name="xas_price">1500.00</field>
+        <field name="xas_monthly_price">1500.00</field>
+        <field name="xas_yearly_price">18000.00</field>
+        <field name="xas_billing_period">monthly</field>
+        <field name="xas_currency_id" ref="base.MXN"/>
+        <field name="xas_trial_days">0</field>
+        <field name="xas_card_color">#D4AF37</field>
+        <field name="xas_description">Plan Gold</field>
+        <field name="active" eval="True"/>
+    </record>
+</data>
+</odoo>

@@ -1,0 +1,90 @@
+/* Coder: Giovany Villarreal (giv@analytica.space) */
+.xas_support_request_form {
+    .xas_support_details {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+        margin: 0 0 24px;
+    }
+    .xas_support_detail_card {
+        min-width: 0;
+        padding: 18px;
+        border: 1px solid #e4e7ec;
+        border-radius: 14px;
+        background: #fafbfc;
+        box-shadow: 0 2px 6px rgba(16, 24, 40, .025);
+    }
+    .xas_support_detail_heading {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 14px;
+        margin-bottom: 14px;
+        border-bottom: 1px solid #e4e7ec;
+        h3 { margin: 0; color: #172033; font-size: 15px; font-weight: 700; }
+        p { margin: 3px 0 0; color: #667085; font-size: 11px; }
+    }
+    .xas_support_detail_icon {
+        display: grid;
+        place-items: center;
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
+        border: 1px solid #dceee7;
+        border-radius: 11px;
+        color: #087f66;
+        background: #e8f7f0;
+        font-size: 16px;
+    }
+    .xas_support_detail_fields {
+        margin: 0;
+        row-gap: 13px;
+        .o_wrap_label { min-width: 0; }
+        .o_form_label { color: #667085; font-size: 12px; font-weight: 500; }
+        .o_field_widget { min-width: 0; margin-bottom: 0; color: #263445; font-size: 13px; overflow-wrap: anywhere; }
+        .o_field_widget a { font-weight: 600; text-decoration: none; }
+        .o_field_badge .badge { padding: 6px 9px; border: 1px solid #dceee7; border-radius: 7px; color: #087f66; background: #e8f7f0; font-size: 11px; font-weight: 600; white-space: normal; text-align: left; }
+    }
+}
+
+@media (max-width: 767px) {
+    .xas_support_request_form .xas_support_details { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Encabezado del asunto con el mismo lenguaje visual de las tarjetas. */
+.xas_support_request_form {
+    .xas_support_title {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        width: 100%;
+        margin: 2px 0 18px;
+        padding: 18px 20px;
+        border: 1px solid #dceee7;
+        border-radius: 14px;
+        background: linear-gradient(110deg, #f0faf6, #fafcfc);
+    }
+    .xas_support_title_icon {
+        display: grid;
+        place-items: center;
+        flex: 0 0 48px;
+        width: 48px;
+        height: 48px;
+        border: 1px solid #cfe8dd;
+        border-radius: 14px;
+        color: #087f66;
+        background: #e0f3e9;
+        font-size: 23px;
+    }
+    .xas_support_title_content {
+        min-width: 0;
+        flex: 1;
+        > label { display: block; margin: 0 0 5px; color: #087f66; font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+        h1 { margin: 0; color: #172033; font-size: clamp(1.3rem, 2vw, 1.8rem); font-weight: 700; line-height: 1.3; }
+        .o_field_widget { display: block; width: 100%; margin: 0; font: inherit; overflow-wrap: anywhere; }
+        input { font: inherit; color: inherit; }
+    }
+}
+@media (max-width: 767px) {
+    .xas_support_request_form .xas_support_title { gap: 12px; padding: 15px; }
+}

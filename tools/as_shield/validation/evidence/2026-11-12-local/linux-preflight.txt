@@ -1,0 +1,1 @@
+Este ensayo exige Linux; usa Docker Compose según README.md.

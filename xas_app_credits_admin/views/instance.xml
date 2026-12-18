@@ -1,0 +1,15 @@
+<odoo>
+ <record id="xas_app_credits.menu_root" model="ir.ui.menu"><field name="active" eval="False"/></record>
+ <record id="xas_app_credits.menu_client" model="ir.ui.menu"><field name="active" eval="False"/></record>
+ <record id="instance_credit_button" model="ir.ui.view"><field name="name">instance.app.credits</field><field name="model">xas.tuerp.customer.instance</field><field name="inherit_id" ref="xas_tu_erp_administrator.view_xas_tuerp_customer_instance_form"/><field name="arch" type="xml"><xpath expr="//div[@name='button_box']" position="inside"><button name="action_app_credits" type="object" class="oe_stat_button" icon="fa-diamond" invisible="state != 'active'"><field name="app_credit_balance" widget="statinfo" string="Créditos de aplicaciones"/></button></xpath></field></record>
+ <menuitem id="menu_admin_credits" name="Créditos" parent="xas_tu_erp_administrator.menu_xas_tuerp_administration_root" groups="base.group_system" sequence="50"/>
+ <!-- Reuse the original menu records: actions and access groups stay unchanged. -->
+ <record id="menu_admin_credits" model="ir.ui.menu"><field name="action" eval="False"/></record>
+ <menuitem id="menu_credit_configuration" name="Créditos de aplicaciones" parent="xas_tu_erp_administrator.menu_xas_tuerp_configuration" sequence="30" groups="base.group_system"/>
+ <record id="xas_app_credits.menu_wallets" model="ir.ui.menu"><field name="parent_id" ref="menu_admin_credits"/><field name="sequence">10</field></record>
+ <record id="xas_app_credits.menu_ledger" model="ir.ui.menu"><field name="parent_id" ref="menu_admin_credits"/><field name="sequence">20</field></record>
+ <record id="xas_app_credits.menu_uses" model="ir.ui.menu"><field name="parent_id" ref="menu_admin_credits"/><field name="sequence">30</field></record>
+ <record id="xas_app_credits.menu_orders" model="ir.ui.menu"><field name="parent_id" ref="xas_tu_erp_administrator.menu_xas_tuerp_payments"/><field name="name">Compras de créditos · Mercado Pago</field><field name="sequence">30</field></record>
+ <record id="xas_app_credits.menu_tariffs" model="ir.ui.menu"><field name="parent_id" ref="menu_credit_configuration"/><field name="sequence">10</field></record>
+ <record id="xas_app_credits.menu_packages" model="ir.ui.menu"><field name="parent_id" ref="menu_credit_configuration"/><field name="sequence">20</field></record>
+</odoo>

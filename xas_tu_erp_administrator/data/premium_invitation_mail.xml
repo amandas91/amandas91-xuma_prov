@@ -1,0 +1,33 @@
+<odoo noupdate="1">
+ <record id="mail_template_premium_invitation" model="mail.template">
+  <field name="name">TU ERP · Invitación de acceso premium</field>
+  <field name="model_id" ref="model_xas_tuerp_premium_code"/>
+  <field name="subject">Tu código para descubrir {{ object.plan_id.name }} en TU ERP</field>
+  <field name="email_from">{{ user.email_formatted }}</field>
+  <field name="auto_delete" eval="False"/>
+  <field name="body_html" type="html">
+   <div style="background-color:#f1f6f3;padding:24px 12px;font-family:Arial,sans-serif;color:#203c32;line-height:1.65;">
+    <table role="presentation" style="width:100%;max-width:600px;margin:auto;border-collapse:separate;border-spacing:0;background-color:white;border:1px solid #d7e6de;border-radius:18px;"><tbody>
+     <tr><td style="background-color:#e8f7ef;padding:32px;color:#125840;border-radius:18px 18px 0 0;"><p style="font-size:12px;letter-spacing:2px;color:#0e7059;margin:0;">TU ERP · ACCESO PREMIUM</p><h1 style="font-size:28px;line-height:1.2;color:#125840;margin:16px 0;">Tu siguiente nivel empieza aquí</h1><p style="margin:0;color:#294f41;">Te compartimos una invitación para disfrutar el plan <strong><t t-out="object.plan_id.name"/></strong>.</p></td></tr>
+     <tr><td style="padding:28px;"><p style="margin:0 0 8px;">Este es tu código de acceso:</p><div style="background-color:#eef9f2;border:2px dashed #178265;border-radius:12px;padding:20px;text-align:center;font-family:monospace;font-size:26px;letter-spacing:2px;font-weight:bold;color:#125840;word-break:break-all;"><t t-out="object.code"/></div>
+      <p style="text-align:center;font-size:20px;color:#125840;"><strong><t t-out="object.duration_days"/> días de acceso</strong> desde la activación.</p>
+      <h2 style="font-size:19px;color:#125840;">Cómo activarlo</h2><p>Ingresa a tu base de TU ERP como administrador. Abre el menú de tu usuario → <strong>Canjea un código</strong>. Escribe este código, consulta las condiciones y confirma su activación.</p>
+      <h2 style="font-size:19px;color:#125840;">Condiciones de esta invitación</h2>
+      <ul style="padding-left:20px;">
+       <li>Disponible del <strong><t t-out="format_date(object.valid_from)"/></strong> al <strong><t t-out="format_date(object.valid_until)"/></strong>, sujeto a que el código y el plan sigan activos.</li>
+       <li>Un solo canje de este código por base, con un máximo total de <strong><t t-out="object.max_uses"/> <t t-if="object.max_uses == 1">base</t><t t-else="">bases</t></strong>. Su disponibilidad se valida al activar.</li>
+       <li>El plan del código debe ser de un nivel superior al plan vigente de tu base.</li>
+       <li t-if="object.penalty_days">Por cada día sin inicio de sesión se descuentan <strong><t t-out="object.penalty_days"/> días adicionales</strong>, además del transcurso normal del tiempo. Basta con que cualquier usuario de la base inicie sesión ese día. El día de activación está exento.</li>
+       <li t-else="">Este código no tiene penalización adicional por inactividad.</li>
+       <li>Desde las 23:55 de Ciudad de México se revisan días calendario completos anteriores. Un fallo de conexión no genera penalizaciones.</li>
+       <li>Recibirás la confirmación de activación y los ajustes por inactividad en el correo con el que registraste tu base.</li>
+      </ul>
+      <div style="background-color:#fff3df;border-left:4px solid #b36b16;padding:16px;border-radius:8px;"><strong>Importante: los días no se acumulan.</strong><p style="margin:8px 0 0;">Si aún tienes días de un plan pagado o promoción, activar este código reemplaza ese periodo: los días anteriores no se suman ni se guardan. Conviene esperar a los últimos días o al vencimiento de tu plan, considerando la fecha límite del código. Si tienes renovación automática vinculada a Mercado Pago, cancélala desde «Actualizar plan» antes del canje para evitar nuevos cargos.</p></div>
+      <p style="font-size:13px;color:#596e63;margin:22px 0 0;">Esta invitación no activa el plan por sí sola ni genera un cobro. Revisa las condiciones actuales dentro de TU ERP antes de aceptar.</p>
+     </td></tr>
+     <tr><td style="padding:18px 28px;background-color:#f6faf7;color:#557162;font-size:12px;border-radius:0 0 18px 18px;">TU ERP · Más posibilidades para tu negocio</td></tr>
+    </tbody></table>
+   </div>
+  </field>
+ </record>
+</odoo>

@@ -1,0 +1,80 @@
+<odoo>
+    <record id="sw_service_only_view" model="ir.ui.view">
+        <field name="name">l10n_mx_cfdi.service.sw.only</field>
+        <field name="model">l10n_mx_cfdi.cfdi_service</field>
+        <field name="inherit_id" ref="l10n_mx_cfdi.action_l10n_mx_cfdi_service_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='provider']" position="attributes"><attribute name="readonly">1</attribute></xpath>
+            <xpath expr="//field[@name='user'] | //field[@name='password'] | //field[@name='pac_token'] | //field[@name='pac_rfc'] | //field[@name='pac_client_id'] | //field[@name='pac_contrato'] | //field[@name='pac_requestor'] | //field[@name='pac_country']" position="attributes"><attribute name="invisible">1</attribute></xpath>
+        </field>
+    </record>
+    <record id="certificate_wizard_view" model="ir.ui.view"><field name="name">certificate.setup.sw.central</field><field name="model">xas.tuerp.certificate.setup.wizard</field><field name="inherit_id" ref="xas_tu_erp_base.view_xas_tuerp_certificate_setup_wizard_form"/><field name="arch" type="xml">
+        <xpath expr="//field[@name='current_step']" position="after"><field name="xas_sw_managed" invisible="1"/></xpath>
+        <xpath expr="//div[@invisible='current_step != 2']" position="replace">
+            <div class="xas_initial_step" invisible="current_step != 2">
+                <field name="provider" invisible="1"/>
+                <div class="xas_initial_step_heading">
+                    <span class="xas_initial_step_badge">Paso 2 de 5</span>
+                    <h2>Elige cómo vas a facturar</h2>
+                    <p>Haz una prueba antes de comenzar a emitir comprobantes reales.</p>
+                </div>
+                <div class="xas_initial_company_card">
+                    <div class="xas_initial_field xas_certificate_full_width">
+                        <label for="sandbox_mode" string="Timbrar en demo"/>
+                        <field name="sandbox_mode" widget="boolean_toggle" nolabel="1"/>
+                        <small>Actívalo para realizar pruebas sin validez fiscal y sin consumir tus timbres productivos.</small>
+                    </div>
+                    <div class="alert alert-info xas_certificate_full_width" invisible="not sandbox_mode">Modo demo: los comprobantes serán de prueba. En el siguiente paso revisaremos los datos fiscales de tu empresa.</div>
+                    <div class="alert alert-warning xas_certificate_full_width" invisible="sandbox_mode">Comprobantes reales: al finalizar la configuración podrás timbrar con el RFC y CSD de tu empresa. Necesitarás timbres disponibles en Mis timbres.</div>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//div[hasclass('xas_certificate_intro_grid')]/div[1]" position="replace">
+            <div class="xas_initial_upload_card"><div class="xas_initial_card_icon"><i class="fa fa-file-text-o"/></div><div><h3>Modo de facturación</h3><p>Elige si realizarás pruebas o emitirás comprobantes reales.</p></div></div>
+        </xpath>
+        <xpath expr="//div[hasclass('xas_certificate_summary')]/div[1]" position="replace">
+            <div><span>Servicio</span><strong>Timbrado TU ERP</strong></div>
+        </xpath>
+        <xpath expr="//div[hasclass('xas_certificate_notice')]" position="replace">
+            <div class="alert alert-warning xas_certificate_notice" role="alert">Utiliza el Certificado de Sello Digital (CSD), no la e.firma. Puedes consultar tu saldo y comprar timbres desde Mis timbres.</div>
+        </xpath>
+        <xpath expr="//div[hasclass('xas_certificate_stamp_notice')]" position="replace">
+            <div class="alert alert-info xas_certificate_stamp_notice" role="alert">Al finalizar validaremos tus datos y consultaremos los timbres disponibles para el RFC configurado. Puedes adquirir más desde Mis timbres.</div>
+        </xpath>
+    </field></record>
+    <record id="purchase_form" model="ir.ui.view"><field name="name">xas.sw.purchase.wizard.form</field><field name="model">xas.sw.purchase.wizard</field><field name="arch" type="xml">
+        <form string="Mis timbres" class="xas_sw_purchase_form">
+            <field name="xas_enabled" invisible="1"/><field name="xas_can_purchase" invisible="1"/>
+            <field name="xas_has_offers" invisible="1"/><field name="xas_multi_company" invisible="1"/>
+            <field name="xas_shared_rfc" invisible="1"/>
+            <div class="xas_sw_wallet">
+                <div class="xas_sw_heading"><span class="xas_sw_symbol"><i class="fa fa-ticket"/></span>
+                    <div><span class="xas_sw_eyebrow">FACTURACIÓN TU ERP</span><h2>Mis timbres</h2>
+                        <p>Consulta tu saldo y elige la bolsa que necesitas.</p></div>
+                    <div class="xas_sw_environment"><field name="xas_environment" nolabel="1"/></div>
+                </div>
+                <div class="xas_sw_issuer"><group col="4"><field name="xas_company_id" readonly="not xas_multi_company" options="{'no_create': True, 'no_open': True}"/><field name="xas_rfc"/></group></div>
+                <div class="xas_sw_notice" invisible="xas_enabled"><i class="fa fa-info-circle"/> Puedes consultar los precios. Para comprar, administración debe habilitar el servicio de timbres en esta base.</div>
+                <div class="xas_sw_notice" invisible="xas_environment != 'Pruebas'"><i class="fa fa-flask"/> Catálogo de pruebas: estas bolsas son ejemplos. No son una compra de timbres productivos.</div>
+                <div class="xas_sw_notice" invisible="not xas_shared_rfc">Las empresas de esta base con este mismo RFC comparten el saldo.</div>
+                <field name="xas_balance" widget="xas_sw_live_balance" nolabel="1" invisible="not xas_enabled"/>
+                <div class="xas_sw_catalogue"><h3>Elige tu bolsa</h3><p>Precio total en pesos mexicanos. El saldo se acredita cuando Mercado Pago confirma el pago.</p>
+                    <field name="xas_plan" widget="radio" class="w-100" nolabel="1" invisible="not xas_has_offers"/>
+                    <div class="xas_sw_empty" invisible="xas_has_offers">No hay bolsas publicadas para este ambiente. Solicita a administración que prepare el catálogo.</div>
+                </div>
+                <p class="xas_sw_policy"><i class="fa fa-shield"/> Tu saldo está vinculado a esta base y RFC. Cancelar un CFDI no devuelve el timbre consumido.</p>
+                <details class="xas_sw_history"><summary><i class="fa fa-history"/> Historial de timbres</summary>
+                    <p>Últimos 20 abonos por compras, reservas pendientes y consumos. Este historial te ayuda a identificar cómo cambió tu saldo.</p>
+                    <field name="xas_history_html" nolabel="1" widget="html"/>
+                </details>
+                <div class="xas_sw_secondary"/>
+            </div>
+            <footer><button name="action_purchase" type="object" string="Comprar con Mercado Pago" class="btn-primary" invisible="not xas_can_purchase"/><button string="Cerrar" special="cancel" class="btn-secondary"/></footer>
+        </form>
+    </field></record>
+    <record id="action_purchase" model="ir.actions.act_window"><field name="name">Mis timbres</field><field name="res_model">xas.sw.purchase.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
+    <menuitem id="menu_client_root" name="Timbres TU ERP" sequence="45" groups="account.group_account_invoice,base.group_system"/>
+    <menuitem id="menu_purchase" parent="menu_client_root" name="Mis timbres" action="action_purchase" sequence="1"/>
+    <menuitem id="menu_purchase_account" parent="account.menu_finance" name="Mis timbres TU ERP" action="action_purchase" groups="account.group_account_invoice" sequence="30"/>
+    <record id="client_settings" model="ir.ui.view"><field name="name">res.config.settings.sw.client</field><field name="model">res.config.settings</field><field name="inherit_id" ref="xas_sw_cfdi.settings_view"/><field name="arch" type="xml"><xpath expr="//app[@name='xas_sw_cfdi']" position="inside"><block title="Servicio de timbres TU ERP" invisible="xas_sw_is_central"><setting string="Habilitar en esta base" help="Activa sólo después de configurar y probar la cuenta central. Los servicios del cliente deberán usar SW Sapien."><field name="xas_sw_enabled"/></setting></block></xpath></field></record>
+</odoo>

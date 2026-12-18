@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <!-- CRON para limpiar conexiones antiguas-->
+        <record id="cron_xas_clean_old_connections" model="ir.cron">
+            <field name="name">XAS Limpiar Conexiones Antiguas</field>
+            <field name="active">True</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">7</field>
+            <field name="interval_type">days</field>
+            <field name="model_id" ref="xas_tu_erp_base.model_xas_user_connection"/>
+            <field name="state">code</field>
+            <field name="code">model = env['xas.user.connection']
+model._clean_old_connections()
+</field>
+        </record>
+
+        <record id="cron_xas_sync_central_service_status" model="ir.cron">
+            <field name="name">TU ERP: Sincronizar estado central</field>
+            <field name="active">True</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">5</field>
+            <field name="interval_type">minutes</field>
+            <field name="model_id" ref="xas_tu_erp_base.model_xas_user_connection"/>
+            <field name="state">code</field>
+            <field name="code">model.sync_central_service_status()</field>
+        </record>
+
+        <!-- CRON para verificar actividad de base de datos -->
+        <record id="cron_xas_check_database_activity" model="ir.cron">
+            <field name="name">XAS - Verificar Actividad de Base de Datos</field>
+            <field name="active">True</field>
+            <field name="user_id" ref="base.user_root"/>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="model_id" ref="xas_tu_erp_base.model_xas_user_connection"/>
+            <field name="state">code</field>
+            <field name="code">model = env['xas.user.connection']
+is_inactive = model.check_database_activity()
+if is_inactive:
+    now_str = datetime.datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+    _logger.warning("Base de datos %s inactiva por más de 15 días" % env.cr.dbname)
+    env['ir.config_parameter'].sudo().set_param(
+        'xas_database.inactive_warning',
+        now_str
+    )</field>
+        </record>
+    </data>
+</odoo>

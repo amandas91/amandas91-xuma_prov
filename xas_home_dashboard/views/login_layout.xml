@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    
+    <!-- Heredar el template de login -->
+    <template id="login_layout_custom" name="Custom Login Layout" inherit_id="web.login_layout">
+        
+        <!-- Reemplazar el contenedor completo -->
+        <xpath expr="//div[@class='container py-5']" position="replace">
+            <div class="xas_login_container">
+                
+                <!-- Panel izquierdo con branding -->
+                <div class="xas_login_left">
+                    <div class="xas_login_branding">
+                       <img src="/xas_tu_erp_base/static/img/xuma-logo-oscuro-fondo.png"
+                             alt="xuma"
+                             class="xas_login_logo"/>
+                        <h1 class="xas_login_title">Bienvenido a <t t-esc="request.env['ir.config_parameter'].sudo().get_param('xas_tu_erp_base.brand_name') or request.env['ir.config_parameter'].sudo().get_param('web.web_app_name') or 'TU ERP'"/></h1>
+                        <p class="xas_login_subtitle">Gestiona tu negocio de manera eficiente</p>
+                    </div>
+                    
+                </div>
+                
+                <!-- Panel derecho con formulario -->
+                <div class="xas_login_right">
+                    <div class="xas_login_form_wrapper">
+                        
+                        <!-- Contenido original (alertas + formulario) -->
+                        <div class="xas_login_form">
+                            <h2 class="xas_form_title">Iniciar Sesión</h2>
+                            
+                            <!-- Aquí se inyecta el contenido original -->
+                            <t t-out="0"/>
+                        </div>
+                        
+                        <!-- Footer personalizado -->
+                        <div class="xas_login_footer">
+                            <p>
+                                ¿Necesitas ayuda? 
+                                <a href="https://www.analytica.space/helpdesk/soporte-1" 
+                                   class="xas_link_primary" 
+                                   target="_blank">Contacta con soporte</a>
+                            </p>
+                        </div>
+                        
+                    </div>
+                </div>
+                
+            </div>
+        </xpath>
+        
+    </template>
+    
+</odoo>

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_initial_config_wizard_form" model="ir.ui.view">
+        <field name="name">initial.config.wizard.form</field>
+        <field name="model">initial.config.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Configuración inicial de TU ERP" class="xas_initial_config_wizard">
+                <sheet>
+                    <field name="current_step" invisible="1"/>
+                    <field name="xas_preview_step" invisible="1"/>
+                    <field name="xas_preview_digest" invisible="1"/>
+                    <div class="xas_initial_step" invisible="current_step != 1">
+                        <div class="xas_initial_step_heading"><span class="xas_initial_step_badge">Paso 1 de 4</span><h2>Información de la empresa</h2><p>Confirma los datos principales con los que comenzarás a trabajar.</p></div>
+                        <div class="xas_initial_company_card">
+                            <div class="xas_initial_field"><label for="company_name"/><field name="company_name" nolabel="1" placeholder="Nombre de tu empresa"/></div>
+                            <div class="xas_initial_field"><label for="currency_id"/><field name="currency_id" nolabel="1" readonly="1"/><small>Las operaciones de TU ERP se registrarán en pesos mexicanos.</small></div>
+                        </div>
+                    </div>
+
+                    <div class="xas_initial_step" invisible="current_step != 2">
+                        <div class="xas_initial_step_heading"><span class="xas_initial_step_badge">Paso 2 de 4</span><h2>Carga de clientes</h2><p>Importa tu directorio de clientes desde un archivo CSV o Excel.</p></div>
+                        <div class="xas_initial_import_grid">
+                            <div class="xas_initial_upload_card"><div class="xas_initial_card_icon"><i class="fa fa-users"/></div><div><h3>Archivo de clientes</h3><p>Selecciona un archivo <strong>CSV o XLSX</strong>.</p></div><field name="clientes_file" filename="clientes_filename" nolabel="1"/><field name="clientes_filename" invisible="1"/></div>
+                            <div class="xas_initial_guide_card"><span class="xas_initial_guide_label">Formato requerido</span><h3>Prepara tu archivo</h3><p><strong>Columnas:</strong> Nombre, Correo electrónico, Teléfono, Dirección, Ciudad, Código postal y RFC.</p><p>Nombre es obligatorio. RFC o correo electrónico permiten actualizar registros existentes.</p><a class="btn btn-outline-primary xas_initial_template_button" href="/xas_tu_erp_base/static/templates/clientes.csv?v=62" download="clientes_tu_erp.csv"><i class="fa fa-download me-2"/>Descargar plantilla con 5 ejemplos</a></div>
+                        </div>
+                        <field name="clientes_result" invisible="not clientes_result" nolabel="1" class="xas_initial_result"/>
+                    </div>
+
+                    <div class="xas_initial_step" invisible="current_step != 3">
+                        <div class="xas_initial_step_heading"><span class="xas_initial_step_badge">Paso 3 de 4</span><h2>Carga de productos</h2><p>Agrega tu catálogo inicial listo para compras, ventas e inventario.</p></div>
+                        <div class="xas_initial_import_grid">
+                            <div class="xas_initial_upload_card"><div class="xas_initial_card_icon"><i class="fa fa-cubes"/></div><div><h3>Archivo de productos</h3><p>Selecciona un archivo <strong>CSV o XLSX</strong>.</p></div><field name="productos_file" filename="productos_filename" nolabel="1"/><field name="productos_filename" invisible="1"/></div>
+                            <div class="xas_initial_guide_card"><span class="xas_initial_guide_label">Formato requerido</span><h3>Prepara tu archivo</h3><p><strong>Columnas:</strong> Nombre, Referencia, Código de barras, Categoría, Precio y Costo.</p><p>Nombre es obligatorio. Los productos se crean como bienes almacenables.</p><a class="btn btn-outline-primary xas_initial_template_button" href="/xas_tu_erp_base/static/templates/productos.csv?v=61" download="productos_tu_erp.csv"><i class="fa fa-download me-2"/>Descargar plantilla con 5 ejemplos</a></div>
+                        </div>
+                        <field name="productos_result" invisible="not productos_result" nolabel="1" class="xas_initial_result"/>
+                    </div>
+
+                    <div class="xas_initial_step" invisible="current_step != 4">
+                        <div class="xas_initial_step_heading"><span class="xas_initial_step_badge">Paso 4 de 4</span><h2>Carga de proveedores</h2><p>Completa la configuración importando tu directorio de proveedores.</p></div>
+                        <div class="xas_initial_import_grid">
+                            <div class="xas_initial_upload_card"><div class="xas_initial_card_icon"><i class="fa fa-truck"/></div><div><h3>Archivo de proveedores</h3><p>Selecciona un archivo <strong>CSV o XLSX</strong>.</p></div><field name="proveedores_file" filename="proveedores_filename" nolabel="1"/><field name="proveedores_filename" invisible="1"/></div>
+                            <div class="xas_initial_guide_card"><span class="xas_initial_guide_label">Formato requerido</span><h3>Prepara tu archivo</h3><p><strong>Columnas:</strong> Nombre, Correo electrónico, Teléfono, Dirección, Ciudad, Código postal y RFC.</p><p>Nombre es obligatorio. RFC o correo electrónico permiten actualizar registros existentes.</p><a class="btn btn-outline-primary xas_initial_template_button" href="/xas_tu_erp_base/static/templates/proveedores.csv?v=62" download="proveedores_tu_erp.csv"><i class="fa fa-download me-2"/>Descargar plantilla con 5 ejemplos</a></div>
+                        </div>
+                        <field name="proveedores_result" invisible="not proveedores_result" nolabel="1" class="xas_initial_result"/>
+                    </div>
+                    <div class="xas_initial_confirm_card" invisible="xas_preview_step != current_step or not xas_import_preview">
+                        <i class="fa fa-check-circle" aria-hidden="true"/>
+                        <field name="xas_import_preview" nolabel="1" readonly="1"/>
+                    </div>
+                </sheet>
+                <footer>
+                    <button name="action_previous" string="Anterior" class="btn-secondary" type="object" invisible="current_step == 1"/>
+                    <button name="action_next" string="Siguiente" class="btn-primary" type="object" invisible="current_step == 4 or xas_preview_step == current_step"/>
+                    <button name="action_finish" string="Finalizar" class="btn-primary" type="object" invisible="current_step != 4 or xas_preview_step == current_step"/>
+                    <button name="action_confirm_import" string="Confirmar e importar" class="btn-primary" type="object" invisible="xas_preview_step != current_step or not xas_import_preview"/>
+                    <button name="action_cancel" string="Cancelar" class="btn-secondary" type="object"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

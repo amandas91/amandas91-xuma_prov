@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Ocultar Herramientas de desarrollador y Acerca de (Odoo) -->
+    <record id="res_config_settings_view_form_tuerp_hide_odoo" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.tuerp.hide.odoo</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//widget[@name='res_config_dev_tool']" position="replace"/>
+            <xpath expr="//div[@id='about']" position="replace"/>
+        </field>
+    </record>
+
+    <!-- TU ERP administra sus dos flujos de Mercado Pago como métodos
+         independientes. No se usa el instalador del conector estándar porque
+         no incluye Point Tap y entraría en conflicto con estos métodos. -->
+    <record id="res_config_settings_view_form_tuerp_mercado_pago" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.tuerp.mercado.pago</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[field[@name='module_pos_mercado_pago']]" position="replace">
+                <setting id="tuerp_mercado_pago_smart_setting"
+                         string="Mercado Pago Point Smart"
+                         title="Envía el cobro directamente a una terminal Point Smart."
+                         help="Configura el Access Token, la terminal y los datos de los comprobantes.">
+                    <button name="action_open_mercado_pago_smart"
+                            icon="oi-arrow-right"
+                            type="object"
+                            string="Configurar Point Smart"
+                            class="btn-link"/>
+                </setting>
+                <setting id="tuerp_mercado_pago_tap_setting"
+                         string="Mercado Pago Point Tap"
+                         title="Registra por separado los cobros realizados con Point Tap."
+                         help="Configura la descripción, el correo de respaldo y las instrucciones para el operador.">
+                    <button name="action_open_mercado_pago_tap"
+                            icon="oi-arrow-right"
+                            type="object"
+                            string="Configurar Point Tap"
+                            class="btn-link"/>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+</odoo>

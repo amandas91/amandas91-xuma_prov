@@ -1,0 +1,78 @@
+<odoo>
+  <record id="xas_view_license_tree" model="ir.ui.view">
+    <field name="name">as.shield.client.tree</field>
+    <field name="model">xas.as.shield.license.client</field>
+    <field name="arch" type="xml">
+      <tree>
+        <field name="xas_product" />
+        <field name="xas_license_id" />
+      </tree>
+    </field>
+  </record>
+  <record id="xas_view_license_form" model="ir.ui.view">
+    <field name="name">as.shield.client.form</field>
+    <field name="model">xas.as.shield.license.client</field>
+    <field name="arch" type="xml">
+      <form string="Licencia de esta base">
+        <header>
+          <button name="xas_action_validate" type="object" string="Validar ahora" class="oe_highlight" />
+          <field name="xas_backup_pending" invisible="1" groups="base.group_system"/>
+          <button name="action_review_backup" type="object" string="Revisar solicitud de respaldo"
+                  invisible="1" groups="base.group_system"/>
+        </header>
+        <sheet>
+          <group>
+            <field name="xas_product" />
+            <field name="xas_license_id" />
+            <field name="xas_activation_key" password="True" />
+          </group>
+          <group string="Descargas SFTP">
+            <field name="xas_sftp_last_attempt"/>
+            <field name="xas_sftp_last_version"/>
+            <field name="xas_sftp_download_status"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="xas_action_license_client" model="ir.actions.act_window">
+    <field name="name">Licencias AS Shield</field>
+    <field name="res_model">xas.as.shield.license.client</field>
+    <field name="view_mode">tree,form</field>
+  </record>
+  <menuitem id="xas_menu_license_client" name="Licencias AS Shield" parent="base.menu_administration" action="xas_action_license_client" groups="base.group_system" sequence="90" />
+  <record id="xas_view_day_zero_form" model="ir.ui.view">
+    <field name="name">as.shield.day.zero.form</field>
+    <field name="model">xas.shield.day.zero</field>
+    <field name="arch" type="xml">
+      <form string="Asistente de AS Shield">
+        <field name="stage" invisible="1"/>
+        <field name="backup_only" invisible="1"/>
+        <field name="uploaded" invisible="1"/>
+        <div class="alert alert-danger" role="alert" invisible="stage != 'initial' or backup_only">
+          <strong>Operación destructiva</strong>
+          <p>Día 0 desinstala todos los desarrollos protegidos por AS Shield de todas las bases de este servicio que tengan el validador instalado y elimina sus datos en Odoo. ¿Quieres generar y descargar primero los respaldos de las bases y de los addons?</p>
+        </div>
+        <div class="alert alert-danger" role="alert" invisible="stage != 'ready' or backup_only">
+          <strong>¿Seguro que quieres regresar al Día 0?</strong>
+          <p>Comprueba que guardaste el ZIP con la carpeta de bases, el inventario y addons.zip. Conserva también la identidad original de AS Shield para poder restaurar los módulos protegidos. Autorizar desinstalará los desarrollos de las bases indicadas.</p>
+          <field name="module_names" nolabel="1"/>
+        </div>
+        <div class="alert alert-warning" role="alert" invisible="not backup_only">
+          ADMIN solicitó un respaldo de este servicio. Confirma para prepararlo y descargarlo localmente.
+          <field name="module_names" nolabel="1" invisible="stage != 'ready'"/>
+        </div>
+        <footer>
+          <button name="action_prepare" type="object" string="Adelante, generar y descargar respaldos" class="btn-danger" invisible="stage != 'initial'"/>
+          <button name="action_upload_backup" type="object" string="Autorizar envío a ADMIN" class="btn-danger"
+                  invisible="not backup_only or stage != 'ready' or uploaded"
+                  confirm="Se enviarán las bases completas, sus adjuntos y los addons a ADMIN cifrados. ¿Autorizar el envío?"/>
+          <button name="action_download" type="object" string="Descargar de nuevo" class="btn-secondary" invisible="stage != 'ready'"/>
+          <button name="action_revoke_delegation" type="object" string="Retirar autorización de ADMIN" class="btn-secondary" invisible="stage == 'done'"/>
+          <button name="action_apply" type="object" string="Autorizar regreso a Día 0" class="btn-danger" invisible="stage != 'ready' or backup_only"/>
+          <button string="Rechazar y cerrar" special="cancel" class="btn-secondary"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

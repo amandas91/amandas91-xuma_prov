@@ -1,0 +1,96 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+  <record id="configuration_tariff_form" model="ir.ui.view">
+    <field name="name">central.configuration.tariff</field>
+    <field name="model">xas.app.credit.tariff</field>
+    <field name="inherit_id" ref="xas_app_credits.tariff_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//form" position="attributes">
+        <attribute name="class">xas_premium_use_form xas_subscription_plan_form</attribute>
+      </xpath>
+      <xpath expr="//sheet/h1" position="replace">
+        <div class="xas_use_hero">
+          <div class="xas_use_intro">
+            <span class="xas_use_eyebrow">TU ERP · COSTOS POR ACCIÓN</span>
+            <h1>
+              <field name="name" placeholder="Nombre de la acción"/>
+            </h1>
+            <p>Define el consumo de créditos de cada funcionalidad integrada.</p>
+          </div>
+        </div>
+        <div class="xas_use_metrics">
+          <div class="xas_use_metric xas_use_remaining">
+            <label for="units"/>
+            <field name="units" nolabel="1" help="Créditos reservados por cada operación. El costo queda guardado en cada reserva."/>
+            <span>Créditos por operación</span>
+          </div>
+        </div>
+        <div class="xas_use_details">
+          <div class="xas_use_card">
+            <h3>Integración de la aplicación</h3>
+            <group>
+              <field name="application" help="Aplicación que utiliza esta acción."/>
+              <field name="code" help="Identificador estable utilizado por la integración. No puede cambiarse después de crear la tarifa."/>
+            </group>
+          </div>
+          <div class="xas_use_card">
+            <h3>Disponibilidad</h3>
+            <group>
+              <field name="active" string="Tarifa activa" help="Habilita esta tarifa para su uso por la aplicación."/>
+            </group>
+          </div>
+        </div>
+      </xpath>
+      <xpath expr="//sheet/group" position="replace"/>
+    </field>
+  </record>
+  <record id="configuration_package_form" model="ir.ui.view">
+    <field name="name">central.configuration.package</field>
+    <field name="model">xas.app.credit.package</field>
+    <field name="inherit_id" ref="xas_app_credits.package_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//form" position="attributes">
+        <attribute name="class">xas_premium_use_form xas_subscription_plan_form</attribute>
+      </xpath>
+      <xpath expr="//sheet/h1" position="replace">
+        <div class="xas_use_hero">
+          <div class="xas_use_intro">
+            <span class="xas_use_eyebrow">TU ERP · PAQUETES DE CRÉDITOS</span>
+            <h1>
+              <field name="name" placeholder="Nombre del paquete"/>
+            </h1>
+            <p>Prepara una oferta clara para las aplicaciones de tus clientes.</p>
+          </div>
+        </div>
+        <div class="xas_use_metrics">
+          <div class="xas_use_metric xas_use_remaining">
+            <label for="units"/>
+            <field name="units" nolabel="1" help="Cantidad de créditos que se abona tras validar el pago aprobado."/>
+            <span>Créditos incluidos</span>
+          </div>
+          <div class="xas_use_metric">
+            <label for="price"/>
+            <field name="price" nolabel="1" help="Precio final que se solicita a Mercado Pago para este paquete."/>
+            <span>Importe final del paquete</span>
+          </div>
+        </div>
+        <div class="xas_use_details">
+          <div class="xas_use_card">
+            <h3>Moneda del precio</h3>
+            <group>
+              <field name="currency_id" help="Moneda del paquete; la compra requiere MXN."/>
+            </group>
+          </div>
+          <div class="xas_use_card">
+            <h3>Publicación y ambiente</h3>
+            <group>
+              <field name="demo" help="Si está marcado, el paquete sólo aparece en el catálogo de pruebas."/>
+              <field name="active" string="Paquete disponible" help="Habilita la oferta del paquete en el catálogo de su ambiente."/>
+            </group>
+          </div>
+        </div>
+      </xpath>
+      <xpath expr="//sheet/group" position="replace"/>
+    </field>
+  </record>
+</odoo>

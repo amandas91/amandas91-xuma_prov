@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="xas_tu_erp_base.LicenseBanner">
+        <div t-if="showBanner" class="tuerp_license_banner" role="status">
+            <div class="tuerp_license_banner_inner">
+                <div class="tuerp_license_banner_text">
+                    <strong><t t-esc="brandName"/> Community</strong>
+                    <span class="tuerp_license_banner_sep">·</span>
+                    <span>Versión gratuita — el banner se oculta al activar una licencia.</span>
+                </div>
+                <div class="tuerp_license_banner_actions">
+                    <button type="button" class="btn btn-sm tuerp_license_banner_btn"
+                            t-on-click="onActivateLicense">
+                        Activar licencia
+                    </button>
+                </div>
+            </div>
+        </div>
+    </t>
+
+</templates>

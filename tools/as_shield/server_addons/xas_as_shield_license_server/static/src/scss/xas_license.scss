@@ -1,0 +1,182 @@
+.xas_shield_form {
+    .o_form_sheet { max-width: 76rem; margin-inline: auto; }
+    .xas_shield_heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-block-end: 1.5rem; }
+    .xas_shield_identity { display: flex; align-items: flex-start; gap: 1rem; min-width: 0; flex: 1; }
+    .xas_shield_mark { display: grid; place-items: center; flex: 0 0 3rem; height: 3rem; border-radius: 0.85rem; color: #665481; background: #f0ecf5; font-size: 1.5rem; }
+    .xas_shield_eyebrow { color: #665481; font-size: 0.75rem; letter-spacing: 0.08em; font-weight: 700; margin-block-end: 0.35rem; }
+    .xas_shield_heading h1 { font-size: 1.65rem; line-height: 1.25; margin-block-end: 0.4rem; }
+    .xas_shield_heading h1 .o_field_widget { width: 100%; overflow-wrap: anywhere; }
+    .xas_shield_heading > .o_field_widget { flex: 0 0 auto; }
+    .xas_shield_metrics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; margin-block-end: 1.5rem; }
+    .xas_shield_metric { border: 1px solid var(--border-color, #dee2e6); border-radius: 0.75rem; padding: 1rem 1.15rem; background: var(--o-view-background-color, #fff); }
+    .xas_shield_metric > span { font-weight: 600; }
+    .xas_shield_metric > div { display: flex; align-items: baseline; gap: 0.35rem; margin-block: 0.35rem 0.15rem; font-size: 1.9rem; font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .xas_shield_metric .o_field_widget { width: auto; margin: 0; }
+    .xas_shield_metric_suffix { font-size: 1rem; font-weight: 400; }
+    .xas_shield_metric small { color: var(--body-color, #495057); }
+    .xas_shield_note { padding: 0.9rem 1rem; margin-block-end: 1rem; border-inline-start: 3px solid #8e7daa; background: rgba(113, 91, 143, 0.07); border-radius: 0 0.5rem 0.5rem 0; line-height: 1.6; }
+    .xas_shield_intro { margin-block: 1rem; max-width: 68rem; line-height: 1.6; }
+    .xas_shield_action_help, .xas_shield_help_grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-block: 1.2rem; }
+    .xas_shield_action_help p { margin: 0; padding-inline-start: 0.85rem; border-inline-start: 2px solid var(--border-color, #dee2e6); }
+    .xas_shield_action_help strong, .xas_shield_action_help span { display: block; }
+    .xas_shield_action_help span { margin-block-start: 0.3rem; line-height: 1.5; }
+    .xas_shield_help_grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .xas_shield_help_grid h3, .xas_shield_security h3 { font-size: 1rem; font-weight: 700; }
+    .xas_shield_help_grid p, .xas_shield_security p { line-height: 1.6; }
+    .xas_shield_security { border-block-start: 1px solid var(--border-color, #dee2e6); padding-block-start: 1.25rem; margin-block-start: 1.5rem; }
+    .o_field_x2many .o_list_table .o_data_cell { vertical-align: middle; }
+    .o_field_x2many .o_list_table th[data-name="xas_status"] { min-width: 9.5rem; }
+    .o_field_x2many .o_list_table td[name="xas_status"] .badge { white-space: normal; max-width: none; }
+    .o_field_x2many .o_list_table button { white-space: nowrap; }
+    @media (min-width: 768px) {
+        .xas_shield_settings > .o_inner_group { width: 50%; min-width: 0; }
+    }
+    @media (max-width: 767px) {
+        .xas_shield_heading { flex-wrap: wrap; }
+        .xas_shield_heading h1 { font-size: 1.35rem; }
+        .xas_shield_mark { display: none; }
+        .xas_shield_metrics, .xas_shield_action_help, .xas_shield_help_grid { grid-template-columns: 1fr; }
+        .xas_shield_metric { padding: 0.85rem; }
+        .xas_shield_metric > div { font-size: 1.6rem; }
+        button { min-height: 3rem; }
+    }
+}
+
+.xas_development_form {
+    .xas_development_heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.25rem;
+        margin-block-end: 1.5rem;
+        border: 1px solid var(--border-color, #dee2e6);
+        border-radius: 0.75rem;
+        background: rgba(113, 91, 143, 0.07);
+    }
+
+    // Permite que los nombres largos envuelvan dentro del ancho real de la ficha.
+    .xas_development_heading .xas_development_title {
+        flex: 1 1 auto;
+        min-inline-size: 0;
+        max-inline-size: none;
+
+        h1 {
+            font-size: 1.65rem;
+            min-block-size: 0;
+            line-height: 1.25;
+            margin-block: 0.25rem 0;
+
+            .o_field_widget {
+                inline-size: 100%;
+                white-space: normal;
+                overflow-wrap: anywhere;
+            }
+        }
+    }
+
+    .xas_development_icon {
+        flex: 0 0 4rem;
+        aspect-ratio: 1;
+        margin: 0;
+
+        img {
+            display: block;
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: contain;
+            border-radius: 0.65rem;
+        }
+    }
+
+    .xas_development_draft {
+        margin-block: 1rem 1.5rem;
+        padding: 1.25rem;
+        border: 1px solid var(--border-color, #dee2e6);
+        border-inline-start: 0.25rem solid #8e7daa;
+        border-radius: 0.75rem;
+
+        h2 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-block-end: 0.65rem;
+        }
+    }
+
+    // El borrador usa texto nativo de Odoo y crece según toda la respuesta.
+    .xas_development_draft_text {
+        display: block;
+        max-inline-size: 76ch;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+        line-height: 1.65;
+    }
+
+    .xas_development_draft_footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem 1rem;
+        margin-block-start: 1rem;
+        padding-block-start: 0.85rem;
+        border-block-start: 1px solid var(--border-color, #dee2e6);
+    }
+
+    .xas_development_provenance {
+        min-inline-size: 0;
+        margin: 0;
+        font-size: 0.875rem;
+        overflow-wrap: anywhere;
+
+        dd { margin-block-end: 0.25rem; }
+    }
+
+    .xas_development_description {
+        inline-size: 100%;
+        overflow-wrap: anywhere;
+
+        textarea {
+            inline-size: 100%;
+            min-block-size: 3lh;
+            max-block-size: 12lh;
+            height: auto;
+            field-sizing: content;
+        }
+    }
+}
+
+
+.xas_package_result {
+    .xas_package_intro {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1.25rem;
+        border: 1px solid var(--border-color, #dee2e6);
+        border-radius: .75rem;
+
+        .fa { color: var(--bs-success, #198754); font-size: 1.75rem; }
+    }
+
+    .xas_package_details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-block: 1rem;
+    }
+
+    .xas_package_panel { flex: 1 1 18rem; }
+
+    .xas_package_panel, .xas_package_summary {
+        min-inline-size: 0;
+        padding: 1rem 1.25rem;
+        border: 1px solid var(--border-color, #dee2e6);
+        border-radius: .75rem;
+        overflow-wrap: anywhere;
+
+        .o_field_widget { max-inline-size: 100%; margin-block-end: 0; }
+    }
+
+    .xas_package_summary .o_field_widget { white-space: pre-wrap; }
+}

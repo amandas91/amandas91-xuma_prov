@@ -1,0 +1,88 @@
+.xas_certificate_alert_button {
+    position: relative;
+    display: inline-grid !important;
+    visibility: visible !important;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin: 0 4px;
+    border: 0;
+    border-radius: 12px;
+    background: #fff4cc;
+    color: #a96800;
+    font-size: 19px;
+    transition: transform .18s ease, background .18s ease;
+}
+
+.xas_certificate_alert_button:hover,
+.xas_certificate_alert_button:focus {
+    background: #ffe59a;
+    color: #875300;
+    transform: translateY(-1px);
+}
+
+.xas_certificate_alert_dot {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 9px;
+    height: 9px;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: #f5a524;
+}
+
+.xas_certificate_intro_grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.xas_certificate_notice,
+.xas_certificate_stamp_notice {
+    margin-top: 22px;
+    border-radius: 14px;
+}
+
+.xas_certificate_summary {
+    display: grid;
+    gap: 12px;
+    padding: 20px;
+    border: 1px solid #dde4eb;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.xas_certificate_summary > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eef1f4;
+}
+
+.xas_certificate_summary > div:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
+.xas_certificate_summary span { color: #667085; }
+.xas_certificate_summary strong { color: #172033; text-align: right; }
+.xas_certificate_stamp_notice a { font-weight: 800; }
+
+.xas_certificate_credentials_grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+}
+
+.xas_certificate_full_width { grid-column: 1 / -1; }
+
+@media (max-width: 700px) {
+    .xas_certificate_intro_grid { grid-template-columns: 1fr; }
+    .xas_certificate_credentials_grid { grid-template-columns: 1fr; }
+    .xas_certificate_full_width { grid-column: auto; }
+    .xas_certificate_summary > div { align-items: flex-start; flex-direction: column; gap: 4px; }
+    .xas_certificate_summary strong { text-align: left; }
+}

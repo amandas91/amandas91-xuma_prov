@@ -1,0 +1,31 @@
+/* Backend footer (Odoo 19 safe) */
+.o_footer,
+.o_webclient_footer {
+    display: none !important;
+}
+
+/* Replace Odoo logo text */
+.o_main_navbar .o_menu_brand {
+    background-image: none !important;
+}
+
+.o_main_navbar .o_menu_brand::after {
+    content: "Tu ERP";
+    font-weight: 600;
+    color: white;
+}
+
+
+/* Hide 'My Odoo.com account' menu entry (Odoo 19 safe) */
+.o_user_menu a[href*="odoo.com"] {
+    display: none !important;
+}
+
+/* Frontend header logo sizing */
+#top img[alt="Analytica Space"],
+#top img[src*="xas_tu_erp_base/static/img/xuma-logo"],
+#top img[src*="xas_tu_erp_base/static/img/logo"] {
+    max-height: 72px !important;
+    width: auto !important;
+    object-fit: contain;
+}

@@ -1,0 +1,18 @@
+<templates xml:space="preserve"><t t-name="xas_app_credits.ResourceDashboard">
+<section class="xas_resource_dashboard" aria-label="Saldos y consumo">
+ <header class="xas_resource_intro"><div><span class="xas_resource_eyebrow">TU ERP · TUS RECURSOS</span><h2>Todo bajo control</h2><p>Consulta los recursos de tu base. Los timbres corresponden a la empresa activa.</p></div><div class="xas_resource_tools"><span t-if="state.environment" class="xas_resource_environment" t-esc="state.environment"/><button type="button" class="btn btn-light" t-on-click="load" t-att-disabled="state.loading"><i class="fa fa-refresh" aria-hidden="true"/> Actualizar</button></div></header>
+ <p t-if="state.loading" role="status" class="xas_resource_message">Consultando tus saldos…</p>
+ <div t-elif="state.error" role="alert" class="alert alert-warning">No pudimos consultar los saldos. Pulsa Actualizar para volver a intentarlo.</div>
+ <div t-else="" class="xas_resource_grid">
+  <article t-foreach="state.cards" t-as="card" t-key="card.key" t-att-class="'xas_resource_card xas_resource_' + card.key">
+   <div class="xas_resource_card_header"><span class="xas_resource_icon"><i t-att-class="card.key === 'credits' ? 'fa fa-diamond' : 'fa fa-file-text-o'" aria-hidden="true"/></span><div><h3 t-esc="card.title"/><span t-esc="card.scope"/></div></div>
+   <meter class="visually-hidden" min="0" t-att-max="Math.max(1, card.total)" t-att-value="card.available" t-att-aria-label="card.title" t-att-aria-valuetext="valueText(card)"/>
+   <div class="xas_resource_dial" aria-hidden="true"><svg viewBox="0 0 240 145"><path class="xas_resource_track" d="M 20 120 A 100 100 0 0 1 220 120"/><path class="xas_resource_fill" d="M 20 120 A 100 100 0 0 1 220 120" pathLength="100" t-att-stroke-dasharray="arc(card)"/><path class="xas_resource_ticks" d="M 35 120 H 43 M 120 35 V 43 M 197 120 H 205"/><line class="xas_resource_needle" x1="120" y1="120" x2="120" y2="52" t-att-transform="needle(card)"/><circle class="xas_resource_hub" cx="120" cy="120" r="9"/></svg><div class="xas_resource_scale"><span>0</span><span t-esc="number(card.total / 2)"/><span t-esc="number(card.total)"/></div><strong class="xas_resource_value" t-esc="number(card.available * state.progress)"/><span class="xas_resource_available">disponibles</span></div>
+   <p class="xas_resource_capacity" t-esc="valueText(card)"/>
+   <div class="xas_resource_details"><div><span>Reservados</span><strong t-esc="number(card.reserved)"/></div><div><span>Consumidos</span><strong t-esc="number(card.consumed)"/></div></div>
+   <p t-if="card.blocked" class="xas_resource_notice">Saldo en revisión de pago.</p><p t-elif="card.needs_rfc" class="xas_resource_notice">Configura el RFC de la empresa para consultar sus timbres.</p>
+  </article>
+ </div>
+ <p class="xas_resource_footnote">La escala compara el saldo disponible con el total registrado: disponibles, reservados y consumidos. Consultar este tablero no consume recursos.</p>
+</section>
+</t></templates>

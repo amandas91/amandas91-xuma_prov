@@ -1,0 +1,12 @@
+.git
+**/__pycache__
+**/*.pyc
+**/.venv
+**/*.egg-info
+tools/as_shield/validation/evidence
+tools/as_shield/build
+tools/as_shield/addons
+
+.xas_state
+.xas_migration
+.xas_sources/**/.git

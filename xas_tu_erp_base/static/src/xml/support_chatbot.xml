@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="xas_tu_erp_base.SupportChatbot">
+        <div class="xas_support_chatbot">
+            <button t-if="!state.open || state.minimized" type="button"
+                    t-att-class="'xas_support_launcher' + (state.minimized ? ' xas_support_launcher_minimized' : '') + (state.attention ? ' xas_attention' : '')"
+                    t-on-click="openChat"
+                    t-att-aria-label="state.minimized ? 'Restaurar asistente de soporte' : 'Abrir asistente de soporte'"
+                    t-att-title="state.minimized ? 'Restaurar ayuda' : 'Abrir ayuda'">
+                <i class="fa fa-comments" aria-hidden="true"/>
+                <span t-if="!state.minimized">Ayuda</span>
+                <span t-if="unreadCount" class="xas_support_unread_badge" t-att-aria-label="unreadCount + ' mensajes sin leer'" t-esc="unreadCount"/>
+                <span t-if="state.attention &amp;&amp; !state.minimized" class="xas_support_ping"/>
+            </button>
+            <div t-if="!state.open and state.attention" class="xas_support_invitation">
+                <button type="button" class="xas_support_invitation_close"
+                        t-on-click="dismissInvitation" title="Ocultar mensaje"
+                        aria-label="Ocultar mensaje de ayuda">
+                    <i class="fa fa-times" aria-hidden="true"/>
+                </button>
+                <strong>¿Necesitas ayuda?</strong>
+                <span>Estoy aquí para ayudarte a resolver tus dudas.</span>
+            </div>
+
+            <section t-if="state.open &amp;&amp; !state.minimized"
+                     class="xas_support_panel"
+                     aria-label="Asistente de soporte">
+                <header class="xas_support_header">
+                    <button type="button" class="xas_support_identity" t-on-click="openChat">
+                        <span class="xas_support_avatar"><i class="fa fa-life-ring"/></span>
+                        <span><strong>Ayuda <t t-esc="brandName"/></strong><small>Asistente de soporte</small></span>
+                    </button>
+                    <div class="xas_support_window_actions">
+                        <button t-if="unreadCount" type="button" class="xas_support_unread_button" t-on-click="showTickets" t-att-aria-label="unreadCount + ' mensajes sin leer. Ver conversaciones'" title="Mensajes sin leer"><span class="xas_support_unread_badge" t-esc="unreadCount"/></button>
+                        <button type="button" t-on-click="toggleMinimized"
+                                t-att-title="state.minimized ? 'Restaurar' : 'Minimizar'">
+                            <i t-att-class="state.minimized ? 'fa fa-window-maximize' : 'fa fa-minus'"/>
+                        </button>
+                        <button type="button" t-on-click="closeChat" title="Cerrar">
+                            <i class="fa fa-times"/>
+                        </button>
+                    </div>
+                </header>
+
+                <t>
+                    <div t-if="state.step !== 'tickets'" class="xas_support_progress" aria-hidden="true">
+                        <span t-att-class="state.step !== 'subject' ? 'complete' : 'active'"/>
+                        <span t-att-class="['technician', 'confirm', 'done'].includes(state.step) ? 'complete' : (state.step === 'description' ? 'active' : '')"/>
+                        <span t-att-class="['confirm', 'done'].includes(state.step) ? 'complete' : (state.step === 'technician' ? 'active' : '')"/>
+                    </div>
+                    <div class="xas_support_body">
+                        <div t-if="state.step !== 'tickets'" class="xas_bot_message">
+                            <span class="xas_support_avatar"><i class="fa fa-life-ring"/></span>
+                            <div>
+                                <strong>Hola<t t-if="state.requesterName">, <t t-esc="state.requesterName"/></t></strong>
+                                <p t-if="state.aiEnabled">Primero te ayudaré con el agente de IA. Si no lo resolvemos, podrás conversar con un consultor.</p>
+                                <p t-else="">Te ayudaré a registrar una solicitud para nuestro equipo de soporte.</p>
+                            </div>
+                        </div>
+
+                        <div t-if="state.step === 'subject'" class="xas_support_step">
+                            <label for="xas_support_subject">¿En qué necesitas ayuda?</label>
+                            <input id="xas_support_subject" type="text" maxlength="120"
+                                   t-model="state.subject"
+                                   t-on-keydown="onSubjectKeydown"
+                                   placeholder="Ej. Ayuda con cierre de caja"/>
+                            <button type="button" class="xas_support_primary"
+                                    t-att-disabled="!state.subject.trim() || state.aiBusy"
+                                    t-on-click="nextFromSubject">Continuar <i class="fa fa-arrow-right"/></button>
+                            <t t-if="state.aiEnabled">
+                                <div class="xas_support_privacy_note">
+                                    <i class="fa fa-shield" aria-hidden="true"/>
+                                    <div><strong>Cuida tu información</strong><p>No compartas contraseñas, certificados ni datos de tarjetas. Tu consulta se enviará al proveedor de IA.</p></div>
+                                </div>
+                                <button type="button" class="xas_support_history_link" t-on-click="showTickets">
+                                    <span class="xas_support_history_icon"><i class="fa fa-comments-o" aria-hidden="true"/></span>
+                                    <span class="xas_support_history_text"><strong>Mis conversaciones <span t-if="unreadCount" class="xas_support_unread_badge" t-esc="unreadCount"/></strong><small>Consulta y retoma tus solicitudes de soporte</small></span>
+                                    <i class="fa fa-angle-right" aria-hidden="true"/>
+                                </button>
+                            </t>
+                        </div>
+
+                        <div t-elif="state.step === 'answer'" class="xas_support_step">
+                            <p t-if="state.aiBusy"><i class="fa fa-spinner fa-spin"/> Estoy revisando tu consulta...</p>
+                            <p t-if="state.aiError" t-esc="state.aiError"/>
+                            <p t-if="state.aiAnswer" style="white-space: pre-wrap" t-esc="state.aiAnswer"/>
+                            <a t-foreach="state.aiSources" t-as="source" t-key="source_index" t-att-href="source.url" target="_blank" rel="noopener noreferrer"><t t-esc="source.name"/></a>
+                            <div t-if="state.aiTours.length" class="xas_support_guided_tours">
+                                <span>¿Prefieres que te guiemos en pantalla?</span>
+                                <button t-foreach="state.aiTours" t-as="tour" t-key="tour.name" type="button" t-on-click="() => this.startGuidedTour(tour)"><i class="fa fa-map-signs"/> Iniciar recorrido guiado <i class="fa fa-angle-right"/></button>
+                                <small>Avanza realizando cada paso. Puedes salir del recorrido cuando quieras.</small>
+                            </div>
+                            <div t-if="!state.aiBusy &amp;&amp; state.aiError" class="xas_support_feedback">
+                                <strong>No pudimos completar tu consulta</strong>
+                                <div class="xas_support_feedback_choices">
+                                    <button type="button" class="xas_support_feedback_yes" t-on-click="askAgent"><i class="fa fa-refresh"/> Reintentar</button>
+                                    <button type="button" t-on-click="agentNotResolved"><i class="fa fa-comment-o"/> Solicitar ayuda</button>
+                                </div>
+                            </div>
+                            <t t-if="!state.aiBusy &amp;&amp; !state.aiError &amp;&amp; state.aiAnswer">
+                                <div class="xas_support_feedback">
+                                    <strong>¿Esto resolvió tu problema?</strong>
+                                    <div class="xas_support_feedback_choices">
+                                        <button type="button" class="xas_support_feedback_yes" t-on-click="agentResolved"><i class="fa fa-check"/> Sí, gracias</button>
+                                        <button type="button" t-on-click="agentNotResolved"><i class="fa fa-comment-o"/> No, necesito ayuda</button>
+                                    </div>
+                                    <button type="button" class="xas_support_feedback_more" t-on-click="agentMoreHelp"><i class="fa fa-compass"/> Necesito más orientación <i class="fa fa-angle-right"/></button>
+                                </div>
+                            </t>
+                        </div>
+                        <div t-elif="state.step === 'resolved'" class="xas_support_step">
+                            <h3>¡Es un placer ayudarte!</h3><p>Cuando lo necesites, aquí estaremos.</p>
+                            <button class="xas_support_primary" t-on-click="startNewRequest">Consultar otra duda</button>
+                        </div>
+                        <div t-elif="state.step === 'escalate'" class="xas_support_step">
+                            <p>Podemos ayudarte por mensajes con un consultor. La atención podría demorar según la disponibilidad de los técnicos.</p>
+                            <div class="xas_support_feedback">
+                                <strong>¿Cómo prefieres continuar?</strong>
+                                <button type="button" class="xas_support_feedback_yes" t-on-click="() => this.state.step = 'description'"><i class="fa fa-comment-o"/> Crear ticket de ayuda</button>
+                                <button type="button" class="xas_support_feedback_more" t-on-click="agentMoreHelp"><i class="fa fa-compass"/> Continuar con el agente <i class="fa fa-angle-right"/></button>
+                            </div>
+                        </div>
+                        <div t-elif="state.step === 'description'" class="xas_support_step">
+                            <label for="xas_support_description">Cuéntame qué está pasando</label>
+                            <textarea id="xas_support_description" rows="5" maxlength="2000"
+                                      t-model="state.description"
+                                      placeholder="Describe el problema, desde cuándo ocurre y qué necesitas que revisemos..."/>
+                            <div class="xas_support_buttons">
+                                <button type="button" class="xas_support_secondary" t-on-click="previousStep">Atrás</button>
+                                <button type="button" class="xas_support_primary"
+                                        t-att-disabled="!state.description.trim()"
+                                        t-on-click="nextFromDescription">Continuar <i class="fa fa-arrow-right"/></button>
+                            </div>
+                        </div>
+
+                        <div t-elif="state.step === 'technician'" class="xas_support_step">
+                            <label for="xas_support_technician">Escribe el usuario correcto del técnico</label>
+                            <p class="xas_support_hint">
+                                Captura su usuario de acceso, por ejemplo: tech.lex.
+                            </p>
+                            <input id="xas_support_technician" type="text" maxlength="120"
+                                   t-model="state.technicianLogin"
+                                   t-on-input="() => this.state.technicianError = ''"
+                                   t-on-keydown="onTechnicianKeydown"
+                                   placeholder="Ej. tech.lex"/>
+                            <div t-if="state.technicianError" class="xas_support_error" role="alert">
+                                <i class="fa fa-exclamation-circle"/> <t t-esc="state.technicianError"/>
+                            </div>
+                            <div class="xas_support_buttons">
+                                <button type="button" class="xas_support_secondary" t-on-click="previousStep">Atrás</button>
+                                <button type="button" class="xas_support_primary"
+                                        t-att-disabled="!state.technicianLogin.trim() || state.validatingTechnician"
+                                        t-on-click="nextFromTechnician">
+                                    <i t-att-class="state.validatingTechnician ? 'fa fa-circle-o-notch fa-spin' : 'fa fa-check'"/>
+                                    <t t-esc="state.validatingTechnician ? 'Verificando...' : 'Verificar técnico'"/>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div t-elif="state.step === 'confirm'" class="xas_support_step">
+                            <label>Confirma tu solicitud</label>
+                            <div class="xas_support_summary">
+                                <span>Asunto</span><strong t-esc="state.subject"/>
+                                <span>Descripción</span><p t-esc="state.description"/>
+                                <t t-if="!state.aiEnabled"><span>Técnico autorizado</span><strong t-esc="state.technicianName"/>
+                                <span>Usuario</span><strong t-esc="state.technicianLogin"/></t>
+                                <p t-else="">Un consultor te ayudará por mensajes. La atención podría demorar según la disponibilidad de los técnicos.</p>
+                            </div>
+                            <div class="xas_support_buttons">
+                                <button type="button" class="xas_support_secondary" t-on-click="previousStep">Atrás</button>
+                                <button type="button" class="xas_support_primary"
+                                        t-att-disabled="state.submitting" t-on-click="submitRequest">
+                                    <i t-att-class="state.submitting ? 'fa fa-circle-o-notch fa-spin' : 'fa fa-paper-plane'"/>
+                                    <t t-esc="state.submitting ? 'Enviando...' : 'Crear ticket'"/>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div t-elif="state.step === 'tickets'" class="xas_support_step">
+                            <t t-if="!state.selectedTicket">
+                                <div class="xas_conversation_tabs" role="group" aria-label="Lista de conversaciones">
+                                    <button type="button" t-att-aria-pressed="!state.showArchived" t-att-class="!state.showArchived ? 'active' : ''" t-on-click="() => this.showConversationList(false)">Mis conversaciones <span t-esc="state.tickets.length - archivedCount"/></button>
+                                    <button type="button" t-att-aria-pressed="state.showArchived" t-att-class="state.showArchived ? 'active' : ''" t-on-click="() => this.showConversationList(true)"><i class="fa fa-archive" aria-hidden="true"/> Archivadas <span t-esc="archivedCount"/></button>
+                                </div>
+                                <div class="xas_conversations_heading"><strong t-esc="state.showArchived ? 'Conversaciones archivadas' : 'Mis conversaciones'"/><small>Más recientes primero</small></div>
+                                <div class="xas_conversations_list" aria-label="Conversaciones de soporte">
+                                    <div t-foreach="visibleTickets" t-as="ticket" t-key="ticket.id" class="xas_conversation_row">
+                                    <button type="button" class="xas_conversation_card" t-on-click="() => this.selectTicket(ticket)">
+                                        <span class="xas_conversation_icon"><i class="fa fa-comment-o" aria-hidden="true"/></span>
+                                        <span class="xas_conversation_content">
+                                            <span class="xas_conversation_meta"><span>#<t t-esc="ticket.id"/></span><time t-esc="formatMessageDate(ticket.updated_at)"/></span>
+                                            <strong><t t-esc="ticket.subject"/> <span t-if="state.notices[ticket.id]?.unread_count" class="xas_support_unread_badge" t-esc="state.notices[ticket.id].unread_count" t-att-aria-label="state.notices[ticket.id].unread_count + ' mensajes sin leer'"/></strong>
+                                            <span class="xas_conversation_preview" t-esc="ticket.messages.length ? ticket.messages[ticket.messages.length - 1].body : ticket.description"/>
+                                            <span t-att-class="'xas_conversation_status ' + (ticket.state === 'done' ? 'closed' : '')" t-esc="ticket.state === 'done' ? 'Finalizada' : (ticket.consultant ? 'En atención · ' + ticket.consultant : 'Pendiente de atención')"/>
+                                        </span>
+                                        <i class="fa fa-angle-right" aria-hidden="true"/>
+                                    </button>
+                                    <button type="button" class="xas_conversation_archive" t-on-click="() => this.toggleTicketArchive(ticket)" t-att-disabled="state.archiveBusy || state.aiBusy" t-att-aria-label="(ticket.archived ? 'Desarchivar conversación #' : 'Archivar conversación #') + ticket.id" t-att-title="ticket.archived ? 'Desarchivar' : 'Archivar'"><i t-att-class="ticket.archived ? 'fa fa-undo' : 'fa fa-archive'" aria-hidden="true"/></button>
+                                    </div>
+                                </div>
+                                <p t-if="!visibleTickets.length" class="xas_support_empty" t-esc="state.showArchived ? 'No tienes conversaciones archivadas.' : 'No tienes conversaciones en esta lista. Puedes revisar Archivadas o crear una nueva solicitud.'"/>
+                            </t>
+                            <t t-else="">
+                                <div class="xas_conversation_toolbar">
+                                    <button type="button" class="xas_conversation_back" t-on-click="backToTickets"><i class="fa fa-arrow-left"/> <t t-esc="state.showArchived ? 'Archivadas' : 'Conversaciones'"/></button>
+                                    <button type="button" class="xas_conversation_archive_action" t-on-click="() => this.toggleTicketArchive(state.selectedTicket)" t-att-disabled="state.archiveBusy || state.aiBusy"><i t-att-class="state.selectedTicket.archived ? 'fa fa-undo' : 'fa fa-archive'" aria-hidden="true"/> <t t-esc="state.selectedTicket.archived ? 'Desarchivar' : 'Archivar'"/></button>
+                                </div>
+                                <small t-if="state.selectedTicket.archived" class="xas_conversation_archived_note"><i class="fa fa-archive" aria-hidden="true"/> Archivada en tu lista personal.</small>
+                                <div class="xas_conversations_heading"><strong t-esc="state.selectedTicket.subject"/><small>#<t t-esc="state.selectedTicket.id"/> · <t t-esc="state.selectedTicket.consultant || 'Pendiente de asignación'"/></small></div>
+                                <div class="xas_message_thread" t-ref="messages" t-on-scroll="markVisibleRead" role="log" aria-live="polite" aria-label="Mensajes de soporte">
+
+                                    <div t-foreach="state.selectedTicket.messages" t-as="message" t-key="message.id" t-att-class="'xas_message_bubble ' + (message.from_customer ? 'xas_message_customer' : 'xas_message_technician')">
+                                        <strong><t t-esc="message.from_customer ? 'Cliente' : 'Técnico'"/> · <t t-esc="message.author"/></strong>
+                                        <div t-esc="message.body"/><time t-esc="formatMessageDate(message.date)"/>
+                                    </div>
+                                    <div t-if="state.selectedTicket.can_authorize" class="xas_message_bubble xas_message_technician xas_access_request">
+                                        <div class="xas_access_request_heading"><span class="xas_access_request_icon"><i class="fa fa-lock" aria-hidden="true"/></span><span><strong>Solicitud de acceso</strong><small t-esc="state.selectedTicket.consultant"/></span></div>
+                                        <p>Para revisar tu caso directamente en tu sistema, el consultor solicita acceso temporal.</p>
+                                        <label class="xas_access_consent" for="xas_support_access_consent"><input id="xas_support_access_consent" type="checkbox" t-model="state.accessConsent" t-att-disabled="state.aiBusy"/><span>Autorizo el acceso temporal a mi sistema.</span></label>
+                                        <button type="button" class="xas_access_authorize" t-on-click="authorizeTicketAccess" t-att-disabled="!state.accessConsent || state.aiBusy || state.archiveBusy"><i t-att-class="state.aiBusy ? 'fa fa-circle-o-notch fa-spin' : 'fa fa-check'" aria-hidden="true"/> <t t-esc="state.aiBusy ? 'Autorizando…' : 'Autorizar acceso'"/></button>
+                                        <small class="xas_access_request_hint">El tiempo comienza cuando el consultor entra.</small>
+                                    </div>
+                                    <div t-elif="state.selectedTicket.access_authorized" class="xas_access_confirmation" role="status"><i class="fa fa-check-circle" aria-hidden="true"/> Acceso temporal autorizado</div>
+                                    <div t-if="technicianTyping" class="xas_support_typing" role="status"><span class="xas_typing_dots" aria-hidden="true"><i/><i/><i/></span><span>Escribiendo mensaje…</span></div>
+                                </div>
+                                <div t-if="state.selectedTicket.state !== 'done'" class="xas_message_composer">
+                                    <label class="visually-hidden" for="xas_ticket_message">Mensaje al consultor</label>
+                                    <textarea id="xas_ticket_message" rows="2" t-model="state.message" maxlength="4000" placeholder="Escribe un mensaje…"/>
+                                    <button type="button" class="xas_support_primary" t-on-click="sendTicketMessage" t-att-disabled="state.aiBusy || state.archiveBusy || !state.message.trim()"><i class="fa fa-paper-plane"/><t t-esc="state.aiBusy ? 'Enviando…' : 'Enviar'"/></button>
+                                </div>
+                                <p t-else="" class="xas_support_empty">Conversación finalizada.</p>
+
+                            </t>
+                            <button class="xas_support_secondary" t-on-click="startNewRequest">Volver a la ayuda</button>
+                        </div>
+                        <div t-else="" class="xas_support_done">
+                            <span class="xas_support_success"><i class="fa fa-check"/></span>
+                            <h3>¡Solicitud registrada!</h3>
+                            <p t-if="state.aiEnabled">Tu ticket quedó registrado. Podrás conversar con un consultor; la atención podría demorar según la disponibilidad de los técnicos.</p>
+                            <p t-else="">El técnico <strong t-esc="state.technicianName"/> ya puede atender tu solicitud.</p>
+                            <button t-if="state.aiEnabled" class="xas_support_secondary" t-on-click="showTickets">Ver conversación</button>
+                            <small t-if="state.resultId">Ticket #<t t-esc="state.resultId"/></small>
+                            <button type="button" class="xas_support_primary" t-on-click="startNewRequest">Crear otra solicitud</button>
+                        </div>
+                    </div>
+                    <footer class="xas_support_footer"><i class="fa fa-lock"/> Tu autorización se registra de forma segura.</footer>
+                </t>
+            </section>
+        </div>
+    </t>
+</templates>

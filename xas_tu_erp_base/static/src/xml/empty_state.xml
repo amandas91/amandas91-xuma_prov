@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="xas_tu_erp_base.EmptyState">
+        <div class="o_view_nocontent xas_tu_erp_empty_state">
+            <div class="o_nocontent_help xas_tu_erp_empty_card">
+                <div class="xas_tu_erp_empty_icon" aria-hidden="true">
+                    <i class="fa fa-file-text-o"/>
+                    <span class="xas_tu_erp_empty_plus"><i class="fa fa-plus"/></span>
+                </div>
+                <p class="xas_tu_erp_empty_message">Todavía no tienes elementos aquí</p>
+                <p class="xas_tu_erp_empty_hint">Los registros que crees aparecerán aquí.</p>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="web.NoContentHelper" t-inherit="web.NoContentHelper" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_nocontent_help')]" position="replace">
+            <div class="o_nocontent_help xas_tu_erp_empty_card">
+                <div class="xas_tu_erp_empty_icon" aria-hidden="true">
+                    <i class="fa fa-file-text-o"/>
+                    <span class="xas_tu_erp_empty_plus"><i class="fa fa-plus"/></span>
+                </div>
+                <p class="xas_tu_erp_empty_message">Todavía no tienes elementos aquí</p>
+                <p class="xas_tu_erp_empty_hint">Los registros que crees aparecerán aquí.</p>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="sale.SaleActionHelper" t-inherit="sale.SaleActionHelper" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_view_nocontent')]" position="replace">
+            <div class="o_view_nocontent xas_tu_erp_empty_state">
+                <div class="o_nocontent_help xas_tu_erp_empty_card">
+                    <div class="xas_tu_erp_empty_icon" aria-hidden="true">
+                        <i class="fa fa-file-text-o"/>
+                        <span class="xas_tu_erp_empty_plus"><i class="fa fa-plus"/></span>
+                    </div>
+                    <p class="xas_tu_erp_empty_message">Todavía no tienes cotizaciones</p>
+                    <p class="xas_tu_erp_empty_hint">Las cotizaciones que crees aparecerán aquí.</p>
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+    <t t-name="account.BillGuide" t-inherit="account.BillGuide" t-inherit-mode="extension">
+        <xpath expr="." position="replace">
+            <div class="xas_tu_erp_empty_state">
+                <div class="xas_tu_erp_empty_card">
+                    <div class="xas_tu_erp_empty_icon" aria-hidden="true">
+                        <i class="fa fa-file-text-o"/>
+                        <span class="xas_tu_erp_empty_plus"><i class="fa fa-plus"/></span>
+                    </div>
+                    <p class="xas_tu_erp_empty_message">Todavía no tienes elementos aquí</p>
+                    <p class="xas_tu_erp_empty_hint">Los registros que crees aparecerán aquí.</p>
+                </div>
+            </div>
+        </xpath>
+    </t>
+
+</templates>

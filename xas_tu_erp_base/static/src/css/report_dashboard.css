@@ -1,0 +1,123 @@
+.xas_report_dashboard {
+    --xas-ink: #1E0F53;
+    --xas-muted: #667085;
+    --xas-border: #e5e7eb;
+    --xas-surface: #ffffff;
+    --xas-bg: #FBF9FE;
+    --xas-accent: #401BA6;
+    height: 100%;
+    max-height: 100%;
+    min-height: 0;
+    padding: 28px 28px 180px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    box-sizing: border-box;
+    background: var(--xas-bg);
+    color: var(--xas-ink);
+}
+
+.xas_report_dashboard .xas_tu_erp_page_shell {
+    max-width: 1600px;
+}
+
+.xas_report_tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(150px, 1fr));
+    max-width: 1600px;
+    margin: 0 auto 20px;
+    padding: 5px;
+    border: 1px solid var(--xas-border);
+    border-radius: 14px;
+    background: var(--xas-surface);
+}
+
+.xas_report_tabs button {
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 10px;
+    color: var(--xas-muted);
+    background: transparent;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.xas_report_tabs button i { margin-right: 8px; }
+.xas_report_tabs button:hover { color: var(--xas-ink); background: #f2f4f7; }
+.xas_report_tabs button.active { color: #fff; background: var(--xas-accent); box-shadow: 0 5px 12px rgba(64, 27, 166, .22); }
+
+.xas_report_content { max-width: 1600px; margin: 0 auto; }
+.xas_metric_grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+
+.xas_metric_card,
+.xas_report_panel {
+    border: 1px solid var(--xas-border);
+    border-radius: 16px;
+    background: var(--xas-surface);
+    box-shadow: 0 10px 30px rgba(16, 24, 40, .045);
+}
+
+.xas_metric_card { display: grid; gap: 6px; padding: 22px; }
+.xas_metric_card span { color: var(--xas-muted); font-size: .82rem; font-weight: 700; }
+.xas_metric_card strong { overflow-wrap: anywhere; font-size: clamp(1.45rem, 2.4vw, 2.15rem); line-height: 1.1; }
+.xas_metric_card small { color: #98a2b3; }
+
+.xas_report_columns { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(340px, .65fr); gap: 16px; align-items: start; }
+.xas_report_columns.sales { grid-template-columns: minmax(380px, .8fr) minmax(520px, 1.2fr); }
+.xas_report_panel { overflow: hidden; }
+
+.xas_panel_heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px 22px 14px;
+}
+
+.xas_panel_heading h2 { margin: 2px 0 0; font-size: 1.15rem; font-weight: 750; }
+.xas_panel_heading small { color: var(--xas-muted); }
+
+.xas_report_table { margin: 0; font-size: .86rem; }
+.xas_report_table thead th { padding: 11px 16px; border-top: 1px solid var(--xas-border); border-bottom: 1px solid var(--xas-border); color: var(--xas-muted); background: #fafafa; font-size: .72rem; letter-spacing: .03em; text-transform: uppercase; white-space: nowrap; }
+.xas_report_table tbody td { padding: 12px 16px; border-color: #f0f1f3; vertical-align: middle; }
+
+.xas_status { display: inline-flex; padding: 4px 9px; border-radius: 99px; font-size: .72rem; font-weight: 750; }
+.xas_status.active { color: #401BA6; background: #F2F6FE; }
+.xas_status.archived { color: #667085; background: #eaecf0; }
+
+.xas_ranking { display: grid; gap: 0; margin: 0; padding: 0 20px 16px; list-style: none; }
+.xas_ranking li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 13px 2px; border-bottom: 1px solid #f0f1f3; }
+.xas_rank { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: var(--xas-accent); background: #F2F6FE; font-weight: 800; }
+.xas_ranking div { display: grid; min-width: 0; }
+.xas_ranking strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.xas_ranking small { color: var(--xas-muted); }
+
+.xas_sales_bars { display: grid; gap: 14px; padding: 0 22px 24px; }
+.xas_sales_bar_row { display: grid; grid-template-columns: 95px minmax(100px, 1fr) auto; gap: 12px; align-items: center; }
+.xas_sales_bar_row > span { color: var(--xas-muted); font-size: .78rem; }
+.xas_sales_bar_row > div { height: 10px; overflow: hidden; border-radius: 99px; background: #edf0f2; }
+.xas_sales_bar_row i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--xas-accent), #6B3FD4); }
+.xas_sales_bar_row strong { font-size: .8rem; }
+
+.xas_report_loading,
+.xas_report_empty,
+.xas_no_rows { padding: 48px 24px; color: var(--xas-muted); text-align: center; }
+.xas_report_loading { display: flex; justify-content: center; gap: 10px; }
+.xas_report_empty { max-width: 1600px; margin: auto; border: 1px dashed #d0d5dd; border-radius: 16px; background: #fff; }
+.xas_report_empty i { display: block; margin-bottom: 8px; font-size: 1.6rem; }
+
+@media (max-width: 992px) {
+    .xas_report_dashboard { padding: 18px; }
+    .xas_report_columns,
+    .xas_report_columns.sales { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 680px) {
+    .xas_report_dashboard { padding-inline: 12px; }
+    .xas_report_tabs { display: flex; overflow-x: auto; scroll-snap-type: x proximity; }
+    .xas_report_tabs button { min-width: 145px; flex: 1 0 145px; scroll-snap-align: start; }
+    .xas_metric_grid { grid-template-columns: 1fr; }
+    .xas_panel_heading { align-items: flex-start; padding: 16px; }
+    .xas_panel_heading small { text-align: right; }
+    .xas_report_table { min-width: 620px; }
+    .xas_sales_bar_row { grid-template-columns: 72px minmax(80px, 1fr) auto; gap: 8px; }
+}

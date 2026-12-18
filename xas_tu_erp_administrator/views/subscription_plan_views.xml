@@ -1,0 +1,55 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+<data>
+    <!-- La vista de lista facilita comparar planes y límites desde la administración central. -->
+    <record id="view_xas_tuerp_subscription_plan_list" model="ir.ui.view">
+        <field name="name">xas.tuerp.subscription.plan.list</field>
+        <field name="model">xas.tuerp.subscription.plan</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="xas_sequence" widget="handle"/>
+                <field name="xas_level"/>
+                <field name="name" help="Nombre comercial del plan mostrado a los clientes."/>
+                <field name="xas_code" help="Identificador único utilizado por las integraciones. Cambiarlo puede afectar referencias que usan este código."/>
+                <field name="xas_monthly_price" help="Precio configurado para contratar el periodo mensual, en la moneda del plan."/>
+                <field name="xas_yearly_price" help="Precio total configurado para el periodo anual, en la moneda del plan. No es una mensualidad."/>
+                <field name="xas_card_color" optional="show"/>
+                <field name="xas_currency_id" optional="hide" help="Moneda utilizada para los importes del plan."/>
+                <field name="xas_trial_days" help="Cantidad de días configurada para el periodo de prueba de este plan."/>
+                <field name="xas_user_limit" help="Límite de usuarios configurado para las instancias con este plan."/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_xas_tuerp_subscription_plan_form" model="ir.ui.view">
+        <field name="name">xas.tuerp.subscription.plan.form</field>
+        <field name="model">xas.tuerp.subscription.plan</field>
+        <field name="arch" type="xml">
+            <form string="Plan de suscripción" class="xas_premium_use_form xas_subscription_plan_form">
+                <sheet>
+<widget name="web_ribbon" title="Archivado" bg_color="text-bg-danger" invisible="active"/>
+<field name="active" invisible="1"/>
+<div class="xas_use_hero"><div class="xas_use_intro"><span class="xas_use_eyebrow"><i class="fa fa-diamond" aria-hidden="true"/> TU ERP · CATÁLOGO DE PLANES</span><label for="name" string="Nombre del plan"/><h1><field name="name" placeholder="Nombre de tu plan" help="Nombre comercial del plan mostrado a los clientes."/></h1><p>Define una propuesta clara: precio, alcance y beneficios.</p></div></div>
+<div class="xas_use_metrics">
+<div class="xas_use_metric xas_use_remaining"><i class="fa fa-calendar-o" aria-hidden="true"/><label for="xas_monthly_price"/><field name="xas_monthly_price" nolabel="1" help="Precio configurado para contratar el periodo mensual, en la moneda del plan."/><span>Tarifa del periodo mensual</span></div>
+<div class="xas_use_metric"><i class="fa fa-calendar" aria-hidden="true"/><label for="xas_yearly_price"/><field name="xas_yearly_price" nolabel="1" help="Precio total configurado para el periodo anual, en la moneda del plan. No es una mensualidad."/><span>Tarifa del periodo anual</span></div>
+<div class="xas_use_metric"><i class="fa fa-money" aria-hidden="true"/><label for="xas_currency_id"/><field name="xas_currency_id" nolabel="1" help="Moneda utilizada para los importes del plan."/><span>Moneda de las tarifas del plan</span></div>
+</div>
+<div class="xas_use_details">
+<div class="xas_use_card"><h3><i class="fa fa-sliders" aria-hidden="true"/> Identidad y jerarquía</h3><p>Referencias que identifican y ordenan el plan.</p><group><field name="xas_code" help="Identificador único utilizado por las integraciones. Cambiarlo puede afectar referencias que usan este código."/><field name="xas_level"/><field name="xas_card_color" placeholder="#20C8AD"/></group></div>
+<div class="xas_use_card"><h3><i class="fa fa-users" aria-hidden="true"/> Acceso y límites</h3><p>Configura el periodo de prueba y la capacidad del plan.</p><group><field name="xas_trial_days" help="Cantidad de días configurada para el periodo de prueba de este plan."/><field name="xas_user_limit" help="Límite de usuarios configurado para las instancias con este plan."/></group></div>
+</div>
+<div class="xas_use_card xas_plan_description"><h3><i class="fa fa-align-left" aria-hidden="true"/> Presentación del plan</h3><p>Explica su alcance con un texto breve y claro.</p><label for="xas_description"/><field name="xas_description" nolabel="1" placeholder="Describe el alcance y las condiciones del plan..." help="Descripción del alcance y las condiciones comerciales del plan."/></div>
+<div class="xas_use_history"><h3><i class="fa fa-check-circle-o" aria-hidden="true"/> Beneficios incluidos</h3><p>Utiliza listas con viñetas para facilitar la lectura de las características.</p><label for="xas_features"/><field name="xas_features" widget="html" nolabel="1" placeholder="Agrega las características incluidas en este plan..." help="Características incluidas en el plan. El editor permite organizar el contenido con listas y formato."/></div>
+</sheet></form>
+        </field>
+    </record>
+
+    <record id="action_xas_tuerp_subscription_plan" model="ir.actions.act_window">
+        <field name="name">Planes</field>
+        <field name="res_model">xas.tuerp.subscription.plan</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</data>
+</odoo>

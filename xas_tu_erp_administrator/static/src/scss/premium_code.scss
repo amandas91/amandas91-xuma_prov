@@ -1,0 +1,92 @@
+.xas_premium_code_form {
+    .xas_code_hero {padding:1.75rem;border-radius:1.25rem;background:linear-gradient(120deg,#113e32,#087d66);color:#fff;margin-block-end:1.5rem;}
+    .xas_code_eyebrow {font-size:0.75rem;letter-spacing:0.12em;font-weight:700;color:#b6f3de;}
+    .xas_code_hero h1 {font-weight:750;font-size:1.9rem;margin-block:0.75rem;color:#fff;}
+    .xas_code_hero p {color:#e0f7ee;margin-block-end:0;line-height:1.6;}
+    .xas_code_share {padding:1.25rem;margin-block-end:1.5rem;border:1px solid #c8dfd5;background:#f1faf6;border-radius:1rem;}
+    .xas_code_share > label {display:block;color:#214c3e;font-weight:700;margin-block-end:0.6rem;}
+    .xas_code_copy {inline-size:100%;}
+    .xas_code_copy > div {grid-template-columns:minmax(0,1fr) auto;border:1px solid #8db6a7;background:white;border-radius:0.75rem!important;min-block-size:3.5rem;align-items:center;}
+    .xas_code_copy input,.xas_code_copy .o_field_char,.xas_code_copy > div > span {font-family:monospace;font-size:1.4rem;font-weight:700;letter-spacing:0.06em;min-inline-size:0;color:#174c3a;padding:0.65rem;text-align:center;}
+    .xas_code_copy .o_clipboard_button {opacity:1!important;min-block-size:3.5rem;min-inline-size:3rem;background:#087d66;color:white;border-radius:0;padding-inline:1rem;}
+    .xas_code_copy .o_clipboard_button:hover {background:#075f4f;}
+    .xas_code_copy .o_clipboard_button:focus-visible {outline:3px solid #143e33;outline-offset:-4px;}
+    .xas_code_share .text-muted {font-size:0.85rem;margin-block:0.6rem 0;}
+}
+
+.xas_premium_code_form {
+    .xas_code_cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(#{'min(100%, 28rem)'},1fr));gap:1.25rem;margin-block:1.5rem;inline-size:100%;}
+    .xas_code_card {min-inline-size:0;padding:1.5rem;border:1px solid #d9e6e0;border-radius:1rem;background:#fff;box-shadow:0 4px 14px rgba(17,62,50,0.04);}
+    .xas_code_card_title {display:flex;align-items:center;gap:0.8rem;margin-block-end:0.6rem;}
+    .xas_code_card_title > i {display:grid;place-items:center;flex:0 0 2.5rem;block-size:2.5rem;background:#e8f6ef;color:#08745c;border-radius:0.75rem;font-size:1.1rem;}
+    .xas_code_card_title h2 {font-size:1.1rem;font-weight:700;color:#183f32;margin:0;}
+    .xas_code_card_hint {color:#60766b;font-size:0.88rem;line-height:1.6;margin-block:0.5rem 1rem;}
+    .xas_code_metrics {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0.75rem;}
+    .xas_code_metrics > div {background:#f0f8f4;border-radius:0.75rem;padding:1rem;min-inline-size:0;}
+    .xas_code_metrics span {display:block;font-size:0.8rem;color:#4d6c5e;}
+    .xas_code_metrics .o_field_widget {display:block;font-size:1.8rem;font-weight:700;color:#10684f;margin-block-start:0.3rem;}
+    .xas_code_notice,.xas_code_policy {display:flex;align-items:flex-start;gap:0.9rem;padding:1rem 1.25rem;border-radius:0.9rem;background:#eaf6f0;border:1px solid #c5e3d5;color:#205442;margin-block:1rem;}
+    .xas_code_notice > i,.xas_code_policy > i {font-size:1.25rem;margin-block-start:0.2rem;}
+    .xas_code_notice p,.xas_code_policy p {margin-block:0.35rem 0;line-height:1.65;font-size:0.88rem;}
+    .xas_code_notice_draft {background:#fff7e7;border-color:#efdfb5;color:#75531d;}
+    .xas_code_notice_cancelled {background:#fff0f0;border-color:#eecbcb;color:#8a3434;}
+    .xas_code_policy {background:#f5f8f7;border-color:#dce7e1;color:#395c4b;margin-block-end:1.5rem;}
+}
+
+// Read-only redemption detail. Keep Odoo relational links and field formatting.
+.xas_premium_use_form {
+    .xas_use_hero {display:flex;flex-wrap:wrap;align-items:center;gap:1.5rem;padding:2rem;border-radius:1.25rem;background:linear-gradient(125deg,#123d35,#087c67);color:#fff;margin-block-end:1.25rem;}
+    .xas_use_intro {flex:1 1 20rem;min-inline-size:0;}
+    .xas_use_eyebrow {color:#bcebdc;font-size:.75rem;font-weight:700;letter-spacing:.12em;}
+    .xas_use_eyebrow i {margin-inline-end:.4rem;}
+    .xas_use_hero h1 {font-size:clamp(1.5rem,3vw,2.2rem);font-weight:700;margin-block:.7rem;overflow-wrap:anywhere;}
+    .xas_use_hero h1 .o_field_widget,.xas_use_hero h1 a {color:#fff;}
+    .xas_use_hero p {color:#d8f1e9;margin:0;line-height:1.6;}
+    .xas_use_state .badge {font-size:.9rem;padding:.65rem 1rem;border:1px solid currentColor;}
+    .xas_use_plan {display:flex;flex-wrap:wrap;align-items:center;gap:1rem;padding:1.5rem;border:1px solid #d6e6df;border-radius:1rem;background:#f4faf7;}
+    .xas_use_plan_icon {display:grid;place-items:center;inline-size:3rem;block-size:3rem;border-radius:1rem;background:#dfefe7;color:#0e7059;font-size:1.4rem;}
+    .xas_use_label {font-size:.7rem;letter-spacing:.1em;font-weight:700;color:#587567;}
+    .xas_use_plan h2 {margin:.3rem 0 0;font-size:1.4rem;font-weight:700;}
+    .xas_use_plan h2 a {color:#174a3b;}
+    .xas_use_code {margin-inline-start:auto;min-inline-size:0;overflow-wrap:anywhere;}
+    .xas_use_code label {display:block;color:#587567;font-size:.8rem;margin-block-end:.35rem;}
+    .xas_use_code .o_field_widget {font-family:monospace;font-weight:700;font-size:1.1rem;letter-spacing:.04em;}
+    .xas_use_metrics {display:grid;inline-size:100%;grid-template-columns:repeat(auto-fit,minmax(#{'min(100%, 16rem)'},1fr));gap:1rem;margin-block:1.25rem;}
+    .xas_use_metric {min-inline-size:0;border:1px solid #e0e7e3;border-radius:1rem;padding:1.5rem;background:#fff;box-shadow:0 4px 16px rgba(18,61,53,.04);}
+    .xas_use_metric > i {float:inline-end;color:#4a7c68;font-size:1.25rem;}
+    .xas_use_metric label {display:block;font-size:.85rem;font-weight:600;color:#587064;}
+    .xas_use_metric > .o_field_widget {display:block;inline-size:100%;font-size:1.65rem;font-weight:700;color:#1a4536;margin-block:.7rem .4rem;overflow-wrap:anywhere;}
+    .xas_use_metric > span {color:#657b70;font-size:.8rem;}
+    .xas_use_remaining {background:#eaf7f0;border-color:#b9dfcc;}
+    .xas_use_remaining > .o_field_widget {font-size:2.5rem;line-height:1.2;color:#09694f;}
+    .xas_use_details {display:grid;inline-size:100%;grid-template-columns:repeat(auto-fit,minmax(#{'min(100%, 24rem)'},1fr));gap:1.25rem;margin-block-end:1.5rem;}
+    .xas_use_card {min-inline-size:0;padding:1.5rem;border:1px solid #e0e7e3;border-radius:1rem;}
+    h3 {color:#254b3b;font-weight:700;font-size:1.05rem;margin-block:0 .6rem;}
+    h3 i {color:#19775e;margin-inline-end:.4rem;}
+    .xas_use_card > p,.xas_use_history > p {font-size:.85rem;color:#657b70;line-height:1.6;margin-block-end:1rem;}
+    .xas_use_card .o_group {margin-block-end:0;}
+    .xas_use_history {padding:1.5rem;border:1px solid #e0e7e3;border-radius:1rem;min-inline-size:0;}
+    .xas_use_history .o_field_x2many {inline-size:100%;}
+    .xas_use_empty {display:grid;place-items:center;gap:.6rem;padding:2rem 1rem;text-align:center;background:#f7faf8;border:1px dashed #d6e3da;border-radius:.75rem;color:#5c7567;}
+    .xas_use_empty i {font-size:1.6rem;color:#6d9b84;}
+    .xas_use_empty span {font-size:.85rem;}
+}
+
+.xas_subscription_transaction_form {
+    .xas_use_code .o_field_widget {font-family:inherit;letter-spacing:normal;font-size:1rem;}
+    .xas_subscription_placeholder {display:block;font-size:1.5rem;color:#526f61;margin-block:.7rem .4rem;}
+    .xas_subscription_note {display:flex;align-items:flex-start;gap:.75rem;padding:1rem 1.25rem;margin-block-end:1.25rem;border:1px solid #d5e5dc;border-radius:.85rem;background:#f5faf7;color:#466454;}
+    .xas_subscription_note i {margin-block-start:.2rem;}
+    .xas_subscription_note p {margin:0;font-size:.85rem;line-height:1.65;}
+    .xas_use_card .o_field_widget,.xas_use_history .o_field_widget {overflow-wrap:anywhere;min-inline-size:0;}
+}
+
+.xas_subscription_plan_form {
+    .xas_use_intro > label {display:block;margin-block-start:1rem;color:#c9e8dc;font-size:.85rem;}
+    .xas_use_intro h1 .o_input {color:#fff;background:transparent;}
+    .xas_use_metrics .o_input {font-weight:700;}
+    .xas_plan_description {margin-block-end:1.25rem;}
+    .xas_plan_description > .o_field_widget {display:block;inline-size:100%;min-block-size:5rem;}
+    .xas_use_history > .o_field_widget {display:block;inline-size:100%;}
+    .xas_plan_description > label,.xas_use_history > label {color:#587064;font-size:.85rem;margin-block-end:.6rem;}
+}

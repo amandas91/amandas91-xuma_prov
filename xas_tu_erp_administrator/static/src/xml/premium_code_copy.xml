@@ -1,0 +1,3 @@
+<templates xml:space="preserve">
+ <t t-name="xas_tu_erp_administrator.PremiumCodeCopy" t-inherit="web.CopyClipboardField" t-inherit-mode="primary"><xpath expr="//CopyButton" position="attributes"><attribute name="copyText">copyText</attribute></xpath></t>
+</templates>

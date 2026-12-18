@@ -1,0 +1,15 @@
+{
+    'name': 'TU ERP · Timbres SW · Cliente',
+    'version': '19.0.1.3.4',
+    'summary': 'CSD, timbrado, compra de bolsas y pruebas desde bases cliente',
+    'author': 'Analytica Space',
+    'license': 'LGPL-3',
+    'depends': ['xas_sw_cfdi', 'xas_tu_erp_base'],
+    'data': ['security/ir.model.access.csv', 'security/rules.xml', 'views/client.xml', 'views/demo.xml', 'views/preferences.xml'],
+    'assets': {'web.assets_backend': ['xas_sw_cfdi_client/static/src/scss/purchase.scss', 'xas_sw_cfdi_client/static/src/js/purchase_progress.js', 'xas_sw_cfdi_client/static/src/js/stamp_progress.js', 'xas_sw_cfdi_client/static/src/scss/stamp_progress.scss']},
+    'auto_install': ['xas_tu_erp_base'],
+    'pre_init_hook': 'pre_init_hook',
+    'post_init_hook': 'post_init_hook',
+    'installable': True,
+    'application': False,
+}

@@ -1,0 +1,15 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+
+access_ir_module_module_restricted,ir.module.module restricted,base.model_ir_module_module,base.group_user,0,0,0,0
+access_initial_config_wizard,initial.config.wizard,xas_tu_erp_base.model_initial_config_wizard,base.group_user,1,1,1,1
+access_certificate_setup_wizard,certificate.setup.wizard,model_xas_tuerp_certificate_setup_wizard,base.group_user,1,1,1,1
+access_xas_user_connection,xas.user.connection,xas_tu_erp_base.model_xas_user_connection,base.group_system,1,1,1,1
+access_xas_user_connection_user,xas.user.connection.user,xas_tu_erp_base.model_xas_user_connection,base.group_user,1,0,0,0
+access_support_request_wizard_user,Solicitar soporte usuario,model_xas_tuerp_support_request_wizard,base.group_user,1,1,1,1
+access_support_user_option_user,Técnicos disponibles usuario,model_xas_tuerp_support_user_option,base.group_user,1,1,1,1
+access_plan_update_wizard_user,Actualizar plan usuario,model_xas_tuerp_plan_update_wizard,base.group_user,1,1,1,1
+access_plan_update_option_user,Opciones de plan usuario,model_xas_tuerp_plan_update_option,base.group_user,1,1,1,1
+access_subscription_cancel_wizard_user,Desactivar renovación usuario,model_xas_tuerp_subscription_cancel_wizard,base.group_user,1,1,1,1
+access_subscription_confirm_wizard_user,Confirmar suscripcion pendiente usuario,model_xas_tuerp_subscription_confirm_wizard,base.group_user,1,1,1,1
+
+access_premium_access,Premium redemption,model_xas_tuerp_premium_access,base.group_system,1,1,1,1

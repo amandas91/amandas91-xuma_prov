@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="xas_tu_erp_base.PageHeader">
+        <div class="xas_tu_erp_page_shell">
+            <nav t-if="showBreadcrumb" class="xas_tu_erp_breadcrumb" aria-label="Ruta de navegación">
+                <button type="button"
+                        class="xas_tu_erp_breadcrumb_home"
+                        t-on-click="goToInicio"
+                        title="Ir a Inicio">
+                    <i class="fa fa-arrow-left" aria-hidden="true"/>
+                    <span>Inicio</span>
+                </button>
+                <i class="fa fa-angle-right" aria-hidden="true"/>
+                <span class="xas_tu_erp_breadcrumb_current" aria-current="page" t-esc="currentLabel"/>
+            </nav>
+
+            <header class="xas_tu_erp_page_header">
+                <div class="xas_tu_erp_page_header_brand">
+                    <span class="xas_tu_erp_eyebrow" t-esc="brandName"/>
+                    <h1 t-esc="props.title"/>
+                    <p t-if="props.subtitle"><t t-esc="props.subtitle"/></p>
+                </div>
+                <div t-if="props.slots and props.slots.actions"
+                     class="xas_tu_erp_page_header_actions xas_report_filters">
+                    <t t-slot="actions"/>
+                </div>
+            </header>
+        </div>
+    </t>
+
+</templates>

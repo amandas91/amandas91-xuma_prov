@@ -1,0 +1,36 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mail
+# 	* mail_bot
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: es_419\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#. module: mail
+#: model:ir.model.fields.selection,name:mail.selection__res_users__notification_type__inbox
+msgid "In Odoo"
+msgstr "TU ERP"
+
+#. module: mail
+#: model:ir.model.fields,help:mail.field_res_users__notification_type
+msgid ""
+"Policy on how to handle Chatter notifications:\n"
+"- By Emails: notifications are sent to your email address\n"
+"- In Odoo: notifications appear in your Odoo Inbox"
+msgstr ""
+"Cómo recibir notificaciones del chatter:\n"
+"- Por correos: se envían a tu correo electrónico\n"
+"- TU ERP: aparecen en la bandeja de entrada"
+
+#. module: mail_bot
+msgid "Odoo's chat helps employees collaborate efficiently. I'm here to help you discover its features."
+msgstr "Los chats de ChatBoot ayudan a que los empleados colaboren con eficiencia. Estoy aquí para ayudarte a descubrir sus funciones."
+
+#. module: mail_bot
+msgid "ChatBoot helps employees collaborate efficiently. I'm here to help you discover its features."
+msgstr "Los chats de ChatBoot ayudan a que los empleados colaboren con eficiencia. Estoy aquí para ayudarte a descubrir sus funciones."

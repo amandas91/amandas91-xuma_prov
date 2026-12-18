@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+    <record id="seq_helpdesk_ticket" model="ir.sequence">
+        <field name="name">Helpdesk Ticket</field>
+        <field name="code">xas.helpdesk.ticket</field>
+        <field name="prefix">HD-</field>
+        <field name="padding">5</field>
+        <field name="company_id" eval="False"/>
+    </record>
+
+    <record id="stage_new" model="xas.helpdesk.stage">
+        <field name="name">New</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="stage_in_progress" model="xas.helpdesk.stage">
+        <field name="name">In Progress</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="stage_waiting" model="xas.helpdesk.stage">
+        <field name="name">Waiting on Customer</field>
+        <field name="sequence">3</field>
+    </record>
+    <record id="stage_solved" model="xas.helpdesk.stage">
+        <field name="name">Solved</field>
+        <field name="sequence">4</field>
+        <field name="fold" eval="True"/>
+        <field name="is_closed" eval="True"/>
+    </record>
+    <record id="stage_cancelled" model="xas.helpdesk.stage">
+        <field name="name">Cancelled</field>
+        <field name="sequence">5</field>
+        <field name="fold" eval="True"/>
+        <field name="is_closed" eval="True"/>
+    </record>
+
+    <record id="team_support" model="xas.helpdesk.team">
+        <field name="name">Support</field>
+        <field name="sequence">1</field>
+    </record>
+
+    <record id="category_general" model="xas.helpdesk.category">
+        <field name="name">General</field>
+        <field name="sequence">1</field>
+        <field name="team_id" ref="team_support"/>
+    </record>
+    <record id="category_technical" model="xas.helpdesk.category">
+        <field name="name">Technical</field>
+        <field name="sequence">2</field>
+        <field name="team_id" ref="team_support"/>
+    </record>
+    <record id="category_billing" model="xas.helpdesk.category">
+        <field name="name">Billing</field>
+        <field name="sequence">3</field>
+        <field name="team_id" ref="team_support"/>
+    </record>
+    </data>
+</odoo>

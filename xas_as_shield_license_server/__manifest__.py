@@ -1,0 +1,4 @@
+# Manifiesto que lee Odoo 19 al instalar el servidor de licencias.
+# La lista data carga primero los permisos y luego las vistas y los registros iniciales.
+
+{'name': 'AS Shield · Administración de licencias', 'version': '19.0.3.52.0', 'category': 'Administration', 'author': 'Analytica Space', 'license': 'LGPL-3', 'depends': ['base', 'mail'], 'external_dependencies': {'python': ['cryptography', 'requests']}, 'data': ['security/xas_catalog_groups.xml', 'security/ir.model.access.csv', 'views/license_views.xml', 'views/xas_package_views.xml', 'views/xas_development_views.xml', 'views/xas_project_views.xml', 'views/xas_sftp_views.xml', 'data/xas_projects.xml'], 'assets': {'web.assets_backend': ['xas_as_shield_license_server/static/src/scss/xas_license.scss']}, 'application': True, 'installable': True, 'post_init_hook': 'xas_post_init_hook'}

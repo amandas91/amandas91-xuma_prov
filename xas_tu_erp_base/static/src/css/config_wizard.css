@@ -1,0 +1,46 @@
+.xas_initial_config_wizard .o_form_sheet_bg { background: #f6f7f9; }
+.xas_initial_config_wizard .o_form_sheet { width: 100%; max-width: none; min-height: 460px; margin: 0; padding: 0; border: 0; background: transparent; box-shadow: none; }
+.xas_initial_step { padding: 32px; }
+.xas_initial_step_heading { margin-bottom: 24px; }
+.xas_initial_step_heading h2 { margin: 8px 0 6px; color: #111827; font-size: 1.65rem; font-weight: 750; }
+.xas_initial_step_heading p, .xas_initial_upload_card p, .xas_initial_guide_card p { margin: 0; color: #667085; }
+.xas_initial_step_badge, .xas_initial_guide_label { display: inline-flex; color: #401BA6; font-size: .74rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.xas_initial_import_grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 20px; }
+.xas_initial_upload_card, .xas_initial_guide_card, .xas_initial_company_card { border: 1px solid #e5e7eb; border-radius: 16px; background: #fff; box-shadow: 0 10px 30px rgba(16, 24, 40, .05); }
+.xas_initial_upload_card { display: flex; min-height: 255px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 14px; padding: 28px; }
+.xas_initial_card_icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 14px; color: #401BA6; background: #F2F6FE; font-size: 1.25rem; }
+.xas_initial_upload_card h3, .xas_initial_guide_card h3 { margin: 0 0 5px; color: #172033; font-size: 1.08rem; font-weight: 750; }
+.xas_initial_upload_card .o_field_binary_file { width: 100%; }
+.xas_initial_upload_card .o_field_binary_file .btn { min-height: 42px; border-radius: 10px; }
+.xas_initial_guide_card { display: flex; min-height: 255px; flex-direction: column; align-items: flex-start; gap: 10px; padding: 28px; border-left: 4px solid #401BA6; }
+.xas_initial_template_button { min-height: 42px; margin-top: auto; padding: 9px 14px; border-radius: 10px; font-weight: 700; }
+.xas_initial_result { display: block; width: 100%; margin-top: 18px; padding: 12px 14px; border-radius: 10px; color: #401BA6; background: #F2F6FE; font-weight: 700; }
+.xas_initial_confirm_card { display: flex; align-items: center; gap: 12px; margin: 0 32px 24px; padding: 16px 18px; border: 1px solid #9ce8d6; border-radius: 12px; color: #086b52; background: #e9faf5; font-weight: 700; }
+.xas_initial_confirm_card .fa { font-size: 1.25rem; }
+.xas_initial_company_card { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding: 28px; }
+.xas_initial_field { display: grid; gap: 8px; }
+.xas_initial_field label { color: #344054; font-weight: 700; }
+.xas_initial_field small { color: #98a2b3; }
+.xas_initial_config_wizard footer { display: flex; justify-content: flex-end; gap: 8px; padding: 16px 24px; }
+
+.xas_initial_config_preference {
+    min-width: 0;
+}
+
+.xas_initial_config_preference .btn {
+    max-width: 100%;
+    white-space: normal;
+}
+
+@media (max-width: 767.98px) {
+    .xas_initial_config_wizard .o_form_sheet { min-height: 0; }
+    .xas_initial_step { padding: 20px 16px; }
+    .xas_initial_step_heading h2 { font-size: 1.4rem; }
+    .xas_initial_import_grid, .xas_initial_company_card { grid-template-columns: 1fr; }
+    .xas_initial_upload_card, .xas_initial_guide_card { min-height: auto; padding: 22px; }
+    .xas_initial_template_button { width: 100%; margin-top: 8px; white-space: normal; }
+    .xas_initial_config_wizard footer { flex-wrap: wrap; padding: 12px; }
+    .xas_initial_config_wizard footer .btn { flex: 1 1 120px; }
+    .xas_initial_config_preference { padding: 16px !important; }
+    .xas_initial_config_preference .btn { width: 100%; }
+}

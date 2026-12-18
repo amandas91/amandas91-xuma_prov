@@ -1,0 +1,7 @@
+<odoo>
+  <record id="xas_demo_tree" model="ir.ui.view"><field name="name">xas.shield.demo.tree</field><field name="model">xas.shield.demo</field><field name="arch" type="xml"><tree><field name="xas_name"/><field name="xas_quantity"/><field name="xas_unit_price"/><field name="xas_total"/></tree></field></record>
+  <record id="xas_demo_form" model="ir.ui.view"><field name="name">xas.shield.demo.form</field><field name="model">xas.shield.demo</field><field name="arch" type="xml"><form string="Prueba de cálculo"><header><button name="xas_action_calculate" type="object" string="Calcular total" class="oe_highlight"/></header><sheet><group string="Prueba inicial: 2 por 150 debe dar 300"><field name="xas_name"/><field name="xas_quantity"/><field name="xas_unit_price"/><field name="xas_total"/></group></sheet></form></field></record>
+  <record id="xas_demo_action" model="ir.actions.act_window"><field name="name">Prueba de cálculo</field><field name="res_model">xas.shield.demo</field><field name="view_mode">tree,form</field></record>
+  <menuitem id="xas_demo_root" name="Pruebas AS Shield" sequence="95"/>
+  <menuitem id="xas_demo_menu" name="Prueba de cálculo" parent="xas_demo_root" action="xas_demo_action" sequence="10"/>
+</odoo>

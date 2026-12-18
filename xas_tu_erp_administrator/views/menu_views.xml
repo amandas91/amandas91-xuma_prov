@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+    <menuitem id="menu_xas_tuerp_administration_root" name="Administración TU ERP" sequence="10"
+              groups="base.group_system,xas_tu_erp_administrator.group_xas_tuerp_support"/>
+    <menuitem id="menu_xas_tuerp_history" name="Historial" parent="menu_xas_tuerp_administration_root" sequence="20" groups="base.group_system,xas_tu_erp_administrator.group_xas_tuerp_support"/>
+    <menuitem id="menu_xas_tuerp_payments" name="Pagos" parent="menu_xas_tuerp_administration_root" sequence="30" groups="base.group_system"/>
+    <menuitem id="menu_xas_tuerp_promotions" name="Promociones" parent="menu_xas_tuerp_administration_root" sequence="40" groups="base.group_system"/>
+    <menuitem id="menu_xas_tuerp_customer_instance" name="Cuentas e instancias"
+              parent="menu_xas_tuerp_administration_root" action="action_xas_tuerp_customer_instance"
+              sequence="10" groups="base.group_system,xas_tu_erp_administrator.group_xas_tuerp_support"/>
+    <menuitem id="menu_xas_tuerp_support_request" name="Historial de soportes"
+              parent="menu_xas_tuerp_history" action="action_xas_tuerp_support_request"
+              sequence="15" groups="base.group_system,xas_tu_erp_administrator.group_xas_tuerp_support"/>
+    <menuitem id="menu_xas_tuerp_database_deletion_history" name="Historial de eliminaciones" parent="menu_xas_tuerp_history" action="action_xas_tuerp_database_deletion_history" sequence="20" groups="base.group_system"/>
+    <menuitem id="menu_xas_tuerp_mercado_pago_transaction" name="Suscripciones · Mercado Pago"
+              parent="menu_xas_tuerp_payments" action="action_xas_tuerp_mercado_pago_transaction"
+              sequence="25" groups="base.group_system"/>
+    <menuitem id="menu_xas_tuerp_configuration" name="Configuración" parent="menu_xas_tuerp_administration_root" sequence="90" groups="base.group_system"/>
+    <menuitem id="menu_xas_tuerp_support_settings" name="Ajustes" parent="menu_xas_tuerp_configuration" action="action_xas_tuerp_settings" sequence="5" groups="base.group_system"/>
+    <menuitem id="menu_xas_tuerp_subscription_plan" name="Planes" parent="menu_xas_tuerp_configuration" action="action_xas_tuerp_subscription_plan" sequence="10" groups="base.group_system"/>
+    <menuitem id="menu_xas_tuerp_database_deletion_reason" name="Motivos de eliminación" parent="menu_xas_tuerp_configuration" action="action_xas_tuerp_database_deletion_reason" sequence="20" groups="base.group_system"/>
+</data>
+</odoo>

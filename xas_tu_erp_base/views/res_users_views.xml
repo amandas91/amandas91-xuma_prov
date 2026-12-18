@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_users_form_preferences_tu_erp" model="ir.ui.view">
+        <field name="name">res.users.preferences.form.tu.erp</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='other_preferences']" position="inside">
+                <field name="xas_auto_renewal_active" invisible="1"/>
+                <div colspan="2" class="xas_initial_config_preference d-flex flex-column align-items-start gap-3 p-3 mt-3 border rounded w-100">
+                    <span class="o_form_label">Configuración inicial de TU ERP</span>
+                    <span class="text-muted">
+                        Vuelve al asistente para actualizar la empresa o cargar clientes, productos y proveedores.
+                    </span>
+                    <button name="action_open_initial_config_wizard"
+                            type="object"
+                            string="Abrir asistente de configuración"
+                            icon="fa-magic"
+                            class="btn btn-secondary"/>
+                </div>
+                <div colspan="2" class="xas_subscription_preference d-flex flex-column align-items-start gap-3 p-3 mt-3 border rounded w-100">
+                    <span class="o_form_label">Suscripción de TU ERP</span>
+                    <div invisible="not xas_auto_renewal_active">
+                        La renovación automática está activa. Tu plan seguirá vigente hasta el
+                        <field name="xas_subscription_end" readonly="1"/> aunque la desactives.
+                    </div>
+                    <span class="text-muted" invisible="xas_auto_renewal_active">
+                        No tienes una renovación automática activa.
+                    </span>
+                    <button name="action_open_subscription_cancel_wizard"
+                            type="object"
+                            string="Desactivar renovación automática"
+                            class="btn btn-outline-danger"
+                            invisible="not xas_auto_renewal_active"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

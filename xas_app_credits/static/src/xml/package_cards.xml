@@ -1,0 +1,18 @@
+<templates xml:space="preserve">
+ <t t-name="xas_app_credits.PackageCards">
+  <div t-ref="packages" role="radiogroup" aria-label="Paquetes de créditos" class="xas_credit_packages">
+   <t t-foreach="items" t-as="item" t-key="item[0]">
+    <t t-set="pack" t-value="this.info(item)"/>
+    <label t-att-for="`${id}_${item[0]}`" t-on-click="scrollToCheckout" t-att-class="'xas_credit_package' + (item[0] === value ? ' xas_selected' : '')">
+     <input type="radio" t-att-id="`${id}_${item[0]}`" t-att-name="id" t-att-checked="item[0] === value" t-att-disabled="props.readonly" t-on-change="() => this.onChange(item)"/>
+     <span t-if="pack.saving" class="xas_credit_offer">AHORRA <t t-esc="pack.saving"/>%</span><span t-else="" class="xas_credit_offer xas_credit_offer_base">TU PRÓXIMO IMPULSO</span>
+     <strong class="xas_credit_package_name" t-esc="pack.name"/>
+     <span class="xas_credit_package_units"><t t-esc="pack.units"/><small>créditos</small></span>
+     <span class="xas_credit_package_price"><t t-esc="this.money(pack.price)"/><small> MXN</small></span>
+     <span class="xas_credit_unit_price"><t t-esc="this.money(pack.per_credit)"/> por crédito</span>
+     <span class="xas_credit_choose"><i t-att-class="item[0] === value ? 'fa fa-check-circle' : 'fa fa-plus-circle'" aria-hidden="true"/> <t t-esc="item[0] === value ? 'Paquete seleccionado' : 'Elegir este paquete'"/></span>
+    </label>
+   </t>
+  </div>
+ </t>
+</templates>

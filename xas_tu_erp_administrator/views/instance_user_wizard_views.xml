@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+    <!-- El asistente obliga a elegir explícitamente la identidad antes de entrar a una instancia. -->
+    <record id="view_xas_tuerp_instance_user_wizard_form" model="ir.ui.view">
+        <field name="name">xas.tuerp.instance.user.wizard.form</field>
+        <field name="model">xas.tuerp.instance.user.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Seleccionar usuario">
+                <group col="2">
+                    <field name="xas_instance_id"/>
+                    <field name="xas_support_request_id"/>
+                    <field name="xas_user_option_id" options="{'no_create': True, 'no_open': True}"
+                           invisible="xas_confirm_superuser"/>
+                </group>
+                <div class="mt-4 mb-3 px-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <field name="xas_confirm_superuser" nolabel="1"/>
+                        <label for="xas_confirm_superuser" string="Acceder temporalmente como superusuario" class="mb-0"/>
+                    </div>
+                    <div class="alert alert-warning mt-3 mb-0" role="alert" invisible="not xas_confirm_superuser">
+                        El superusuario puede consultar y modificar toda la configuración de Odoo.
+                        Usa este acceso solo para atender la solicitud; se cerrará cuando venza.
+                    </div>
+                </div>
+                <footer>
+                    <button name="action_connect" string="Conectar" type="object" class="btn-primary"/>
+                    <button string="Cancelar" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</data>
+</odoo>

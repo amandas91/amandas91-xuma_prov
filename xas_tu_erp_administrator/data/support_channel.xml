@@ -1,0 +1,9 @@
+<odoo noupdate="1">
+    <record id="channel_general_support" model="discuss.channel">
+        <field name="name">Soporte TU ERP</field>
+        <field name="description">Avisos de nuevos tickets y coordinación interna del equipo de soporte.</field>
+        <field name="channel_type">channel</field>
+        <field name="group_public_id" ref="xas_tu_erp_administrator.group_xas_tuerp_support"/>
+        <field name="group_ids" eval="[(6, 0, [ref('xas_tu_erp_administrator.group_xas_tuerp_support'), ref('base.group_system')])]"/>
+    </record>
+</odoo>

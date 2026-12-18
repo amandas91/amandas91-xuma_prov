@@ -1,0 +1,101 @@
+/* Coder: Giovany Villarreal (giv@analytica.space) */
+.xas_message_thread { display: flex; flex-direction: column; gap: 10px; max-height: 310px; overflow-y: auto; padding: 14px 10px; border-radius: 12px; background: #f1f4f2; }
+.xas_message_bubble { flex-shrink: 0; max-width: 88%; padding: 10px 12px; color: #172033; box-shadow: 0 1px 3px #10282812; overflow-wrap: anywhere; }
+.xas_message_bubble strong { display: block; margin-bottom: 4px; font-size: 11px; color: #475467; }
+.xas_message_bubble div { white-space: pre-wrap; font-size: 14px; line-height: 1.5; }
+.xas_message_bubble time { display: block; margin-top: 5px; text-align: right; font-size: 10px; color: #667085; }
+.xas_message_technician { align-self: flex-start; border-radius: 0 12px 12px; background: #fff; }
+.xas_message_customer { align-self: flex-end; border-radius: 12px 0 12px 12px; background: #d9fdd3; }
+
+// Identificación destacada del estado y responsable en el aviso nativo de Discuss.
+.o-mail-Message .xas_support_notice {
+    .xas_support_highlights {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0 16px;
+    }
+    .xas_support_status, .xas_support_owner {
+        display: inline-flex;
+        align-items: center;
+        padding: 8px 12px;
+        border-radius: 8px;
+        font-weight: 700;
+        line-height: 1.4;
+        white-space: normal;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, .08);
+    }
+    .xas_support_owner { background: #65558f; color: #fff; }
+    .xas_support_status { background: #334155; color: #fff; }
+    .xas_support_status_open, .xas_support_status_waiting_access {
+        background: #fef3c7; color: #713f12; border: 1px solid #d6a537;
+    }
+    .xas_support_status_assigned, .xas_support_status_in_progress, .xas_support_status_authorized {
+        background: #087f64; color: #fff;
+    }
+    .xas_support_status_done { background: #1d4ed8; color: #fff; }
+    .xas_support_status_cancelled, .xas_support_status_expired { background: #991b1b; color: #fff; }
+}
+
+// Ficha compacta y legible dentro del mensaje nativo, adaptable a ventanas pequeñas.
+.o-mail-Message .xas_support_notice {
+    width: 560px;
+    max-width: 100%;
+    padding: 16px;
+    border: 1px solid #dce4ee;
+    border-radius: 12px;
+    background: #fff;
+    color: #243247;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+    .xas_support_heading {
+        margin: 0 0 6px;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+    }
+    .xas_support_title {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.4;
+        a { color: #514075; text-decoration: none; }
+        a:hover { text-decoration: underline; }
+    }
+    .xas_support_details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 20px;
+        padding: 14px 0;
+        border-top: 1px solid #e5eaf1;
+    }
+    .xas_support_label {
+        display: block;
+        margin-bottom: 3px;
+        color: #66758a;
+        font-size: 11px;
+        font-weight: 600;
+    }
+    .xas_support_value { display: block; font-weight: 600; line-height: 1.5; }
+    .xas_support_login { display: block; color: #66758a; font-size: 12px; line-height: 1.5; }
+    .xas_support_problem {
+        padding: 12px 14px;
+        background: #f5f7fa;
+        border-left: 3px solid #8c7bad;
+        border-radius: 8px;
+        p { margin: 0; line-height: 1.6; }
+    }
+    .o-mail-Message-edited { display: block; margin-top: 8px; }
+}
+.o-mail-ChatWindow .xas_support_notice .xas_support_details {
+    grid-template-columns: minmax(0, 1fr);
+}
+@media (max-width: 575px) {
+    .o-mail-Message .xas_support_notice {
+        width: 100%;
+        padding: 12px;
+        .xas_support_details { grid-template-columns: minmax(0, 1fr); }
+    }
+}

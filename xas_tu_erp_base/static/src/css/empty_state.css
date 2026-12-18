@@ -1,0 +1,74 @@
+/* Estado vacío estilo mockup */
+
+.xas_tu_erp_empty_state {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    min-height: 360px;
+    padding: 56px 24px 140px !important;
+    background: transparent !important;
+}
+
+.xas_tu_erp_empty_card,
+.xas_tu_erp_empty_state .o_nocontent_help,
+.o_view_nocontent .o_nocontent_help:has(.xas_tu_erp_empty_message) {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0 !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    text-align: center;
+}
+
+.xas_tu_erp_empty_icon {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 88px;
+    height: 88px;
+    margin-bottom: 18px;
+    border-radius: 24px;
+    background: radial-gradient(circle at 50% 45%, #F2F6FE 0%, #f3f4f6 70%);
+    color: #98a2b3;
+    font-size: 34px;
+}
+
+.xas_tu_erp_empty_plus {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #401BA6;
+    color: #fff;
+    font-size: 12px;
+    box-shadow: 0 4px 10px rgba(64, 27, 166, 0.35);
+}
+
+.xas_tu_erp_empty_message {
+    margin: 0 0 8px !important;
+    color: #111827 !important;
+    font-size: 1.2rem !important;
+    font-weight: 750 !important;
+    line-height: 1.35;
+}
+
+.xas_tu_erp_empty_hint {
+    margin: 0 !important;
+    color: #667085 !important;
+    font-size: 0.95rem !important;
+    font-weight: 500 !important;
+    line-height: 1.45;
+}
+
+.o_view_sample_data .o_list_table,
+.o_view_sample_data .o_kanban_renderer {
+    opacity: 0.12;
+}

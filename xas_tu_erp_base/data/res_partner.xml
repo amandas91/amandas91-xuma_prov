@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- Cliente PUBLICO GENERAL -->
+        <record id="xas_partner_publico_general" model="res.partner">
+            <field name="name">PUBLICO GENERAL</field>
+            <field name="company_type">person</field>
+            <field name="customer_rank">1</field>
+            <field name="supplier_rank">1</field>
+            <field name="active">True</field>
+            <field name="vat">XAXX010101000</field>
+        </record>
+
+    </data>
+</odoo>

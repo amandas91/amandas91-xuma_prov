@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_xas_tuerp_support_request_list" model="ir.ui.view">
+        <field name="name">xas.tuerp.support.request.list</field>
+        <field name="model">xas.tuerp.support.request</field>
+        <field name="arch" type="xml">
+            <list decoration-success="xas_state == 'done'" decoration-info="xas_state == 'in_progress'"
+                  decoration-muted="xas_state in ('cancelled', 'expired')">
+                <field name="xas_requested_at"/>
+                <field name="xas_instance_id"/>
+                <field name="xas_subject"/>
+                <field name="xas_requested_by_name"/>
+                <field name="xas_support_user_id"/>
+                <field name="xas_support_kind"/><field name="xas_priority"/><field name="xas_plan" optional="hide"/>
+                <field name="xas_connected_at"/>
+                <field name="xas_access_expires_at" optional="show"/>
+                <field name="xas_closed_at" optional="show"/>
+                <field name="xas_state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_xas_tuerp_support_request_form" model="ir.ui.view">
+        <field name="name">xas.tuerp.support.request.form</field>
+        <field name="model">xas.tuerp.support.request</field>
+        <field name="arch" type="xml">
+            <form string="Soporte TU ERP" class="xas_support_request_form">
+                <header>
+                    <button name="action_take_ticket" type="object" string="Tomar ticket" class="btn-primary"
+                            invisible="xas_support_user_id or xas_state != 'open'"
+                            groups="xas_tu_erp_administrator.group_xas_tuerp_support"/>
+                    <button name="action_request_customer_access" type="object" string="Solicitar acceso al cliente"
+                            invisible="xas_support_kind != 'conversation' or xas_state != 'open' or not xas_is_assigned_technician"
+                            groups="xas_tu_erp_administrator.group_xas_tuerp_support"/>
+                    <button name="action_open_instance" type="object" string="Abrir"
+                            class="btn-primary" icon="fa-external-link"
+                            groups="xas_tu_erp_administrator.group_xas_tuerp_support"
+                            invisible="not xas_can_open_instance or not xas_is_assigned_technician"/>
+                    <button name="action_done" type="object" string="Finalizar soporte"
+                            icon="fa-check"
+                            groups="xas_tu_erp_administrator.group_xas_tuerp_support"
+                            invisible="not xas_is_assigned_technician or xas_state not in ('open', 'waiting_access', 'authorized', 'in_progress', 'expired')"/>
+                    <button name="action_cancel" type="object" string="Cancelar"
+                            icon="fa-ban" invisible="xas_state in ('done', 'cancelled')"/>
+                    <button name="action_open_support_channel" type="object" string="Canal de soporte" icon="fa-comments"/>
+                    <field name="xas_is_assigned_technician" invisible="1"/>
+                    <field name="xas_state" widget="statusbar"
+                           statusbar_visible="open,waiting_access,authorized,in_progress,done,cancelled,expired"/>
+                </header>
+                <sheet>
+                    <field name="xas_can_open_instance" invisible="1"/>
+                    <field name="xas_countdown_server_now" invisible="1"/>
+                    <div class="xas_support_title">
+                        <span class="xas_support_title_icon"><i class="fa fa-comment-o" aria-hidden="true"/></span>
+                        <div class="xas_support_title_content">
+                            <label for="xas_subject" string="Solicitud de soporte"/>
+                            <h1><field name="xas_subject" placeholder="Asunto de la solicitud…"/></h1>
+                        </div>
+                    </div>
+                    <field name="xas_countdown_deadline" widget="xas_support_countdown"
+                           readonly="1" nolabel="1"/>
+                    <div class="xas_support_details">
+                        <div class="xas_support_detail_card">
+                            <div class="xas_support_detail_heading"><span class="xas_support_detail_icon"><i class="fa fa-user-o" aria-hidden="true"/></span><div><h3>Solicitud</h3><p>Cliente y sistema</p></div></div>
+                            <group class="xas_support_detail_fields" col="2">
+                                <field name="xas_instance_id" string="Instancia" readonly="1"/>
+                                <field name="xas_requested_by_name" string="Solicitante" readonly="1"/>
+                                <field name="xas_requested_by_login" string="Usuario" readonly="1"/>
+                                <field name="xas_deletion_history_ids" widget="many2many_tags" readonly="1" invisible="not xas_deletion_history_ids" groups="base.group_system"/>
+                            </group>
+                        </div>
+                        <div class="xas_support_detail_card">
+                            <div class="xas_support_detail_heading"><span class="xas_support_detail_icon"><i class="fa fa-life-ring" aria-hidden="true"/></span><div><h3>Atención</h3><p>Asignación y servicio</p></div></div>
+                            <group class="xas_support_detail_fields" col="2">
+                                <field name="xas_support_user_id" string="Técnico" readonly="xas_state != 'open'"/>
+                                <field name="xas_support_kind" string="Tipo de soporte" widget="badge" readonly="1"/>
+                                <field name="xas_plan" string="Plan" readonly="1"/>
+                                <field name="xas_priority" string="Prioridad" readonly="1"/>
+                                <field name="xas_target_login" string="Usuario atendido"/>
+                            </group>
+                        </div>
+                        <div class="xas_support_detail_card">
+                            <div class="xas_support_detail_heading"><span class="xas_support_detail_icon"><i class="fa fa-clock-o" aria-hidden="true"/></span><div><h3>Tiempos</h3><p>Duración y seguimiento</p></div></div>
+                            <group class="xas_support_detail_fields" col="2">
+                                <field name="xas_requested_at" string="Solicitud"/>
+                                <field name="xas_connected_at" string="Conexión"/>
+                                <field name="xas_access_duration_minutes" string="Duración (min)"/>
+                                <field name="xas_access_expires_at" string="Vencimiento"/>
+                                <field name="xas_closed_at" string="Cierre"/>
+                            </group>
+                        </div>
+                    </div>
+                    <group string="Conversación" col="1">
+                        <field name="xas_description" widget="xas_support_conversation" readonly="1" nolabel="1"/>
+                    </group>
+                    <div class="alert alert-info" invisible="xas_support_kind != 'conversation'">Usa Enviar mensaje para conversar con el cliente. Registrar una nota es interno y no se muestra en su asistente.</div>
+                    <group string="Atención y resultado">
+                        <field name="xas_work_summary" placeholder="Describe las revisiones y cambios realizados..."/>
+                        <field name="xas_resolution" placeholder="Indica el resultado y las recomendaciones para el cliente..."/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_xas_tuerp_support_request" model="ir.actions.act_window">
+        <field name="name">Historial de soportes</field>
+        <field name="res_model">xas.tuerp.support.request</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

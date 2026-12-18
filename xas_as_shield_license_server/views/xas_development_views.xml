@@ -1,0 +1,105 @@
+<odoo>
+  <record id="xas_development_list" model="ir.ui.view">
+    <field name="name">xas.as.shield.development.list</field>
+    <field name="model">xas.as.shield.development</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="xas_code"/>
+        <field name="xas_project_id"/>
+        <field name="xas_name"/>
+        <field name="xas_delivery"/>
+        <field name="xas_repository_url" widget="url"/>
+        <field name="active"/>
+      </list>
+    </field>
+  </record>
+  <record id="xas_development_search" model="ir.ui.view">
+    <field name="name">xas.as.shield.development.search</field>
+    <field name="model">xas.as.shield.development</field>
+    <field name="arch" type="xml">
+      <search>
+        <field name="xas_code"/>
+        <field name="xas_name"/>
+        <filter name="xas_archived" string="Archivados" domain="[('active', '=', False)]"/>
+      </search>
+    </field>
+  </record>
+  <record id="xas_development_form" model="ir.ui.view">
+    <field name="name">xas.as.shield.development.form</field>
+    <field name="model">xas.as.shield.development</field>
+    <field name="arch" type="xml">
+      <form class="xas_development_form">
+        <header>
+          <button name="xas_action_generate_description" type="object" string="Generar descripción con IA"
+                  class="btn-primary" groups="base.group_system" invisible="not id or (not xas_project_id and not xas_ai_zip)"/>
+        </header>
+        <sheet>
+          <widget name="web_ribbon" title="Archivado" bg_color="text-bg-danger" invisible="active"/>
+          <div class="xas_development_heading">
+            <div class="oe_title xas_development_title">
+              <label for="xas_name" string="Módulo"/>
+              <h1><field name="xas_name" placeholder="Nombre del módulo"/></h1>
+            </div>
+            <field name="xas_display_icon" widget="image" class="xas_development_icon"
+                   invisible="not xas_display_icon" options="{'size': [64, 64]}"/>
+          </div>
+          <group>
+            <group string="Origen del desarrollo">
+              <field name="xas_code"/>
+              <field name="xas_project_id"/>
+              <field name="active" widget="boolean_toggle"/>
+              <field name="xas_repository_url" widget="url" placeholder="https://github.com/organizacion/repositorio"/>
+            </group>
+            <group string="Entrega">
+              <field name="xas_delivery"/>
+              <field name="xas_paid" invisible="xas_delivery != 'sale'"/>
+              <field name="xas_accepted" invisible="xas_delivery != 'sale'"/>
+              <field name="xas_source_eligible" invisible="xas_delivery != 'sale'"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Descripción" name="xas_description_page">
+              <label for="xas_description"/>
+              <field name="xas_description" class="xas_development_description"
+                     placeholder="Qué hace el módulo y dónde se utiliza"/>
+              <section class="xas_development_draft" invisible="not xas_ai_draft">
+                <h2>Borrador de IA</h2>
+                <field name="xas_ai_draft" class="xas_development_draft_text" nolabel="1"/>
+                <div class="xas_development_draft_footer">
+                  <dl class="xas_development_provenance"
+                      invisible="not xas_ai_source and not xas_ai_revision">
+                    <dt invisible="not xas_ai_source">Origen analizado</dt>
+                    <dd invisible="not xas_ai_source"><field name="xas_ai_source"/></dd>
+                    <dt invisible="not xas_ai_revision">Commit analizado</dt>
+                    <dd invisible="not xas_ai_revision"><field name="xas_ai_revision"/></dd>
+                  </dl>
+                  <button name="xas_action_apply_description" type="object" string="Usar borrador"
+                          class="btn-secondary" groups="base.group_system"
+                          confirm="¿Quieres sustituir la descripción actual por este borrador?"/>
+                </div>
+              </section>
+              <group string="Analizar un módulo desde ZIP" groups="base.group_system">
+                <field name="xas_ai_zip" filename="xas_ai_zip_name"
+                       options="{'accepted_file_extensions': '.zip'}"/>
+                <field name="xas_ai_zip_name" invisible="1"/>
+              </group>
+            </page>
+            <page string="Notas de soporte" name="xas_support_page">
+              <label for="xas_documentation"/>
+              <field name="xas_documentation" placeholder="Versión, ruta y notas para dar soporte"/>
+            </page>
+          </notebook>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="xas_action_developments" model="ir.actions.act_window">
+    <field name="name">Desarrollos</field>
+    <field name="res_model">xas.as.shield.development</field>
+    <field name="view_mode">list,form</field>
+    <field name="search_view_id" ref="xas_development_search"/>
+  </record>
+  <menuitem id="xas_menu_developments" name="Desarrollos" parent="xas_menu_shield_root"
+            action="xas_action_developments" groups="base.group_system" sequence="15"/>
+</odoo>

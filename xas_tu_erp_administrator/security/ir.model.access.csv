@@ -1,0 +1,22 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_xas_tuerp_subscription_plan_system,Planes TU ERP administradores,model_xas_tuerp_subscription_plan,base.group_system,1,1,1,1
+access_xas_tuerp_mercado_pago_transaction_system,Pagos Mercado Pago administradores,model_xas_tuerp_mercado_pago_transaction,base.group_system,1,1,1,0
+access_xas_tuerp_customer_instance_system,Cuentas TU ERP administradores,model_xas_tuerp_customer_instance,base.group_system,1,1,1,1
+access_xas_tuerp_instance_user_wizard_system,Selector de usuarios administradores,model_xas_tuerp_instance_user_wizard,base.group_system,1,1,1,1
+access_xas_tuerp_instance_user_option_system,Opciones de usuarios administradores,model_xas_tuerp_instance_user_option,base.group_system,1,1,1,1
+access_xas_tuerp_database_delete_wizard_system,Eliminar bases TU ERP administradores,model_xas_tuerp_database_delete_wizard,base.group_system,1,1,1,1
+access_xas_tuerp_database_deletion_history_system,Historial de bases eliminadas administradores,model_xas_tuerp_database_deletion_history,base.group_system,1,0,0,0
+access_xas_tuerp_customer_instance_support,Cuentas TU ERP soporte,model_xas_tuerp_customer_instance,xas_tu_erp_administrator.group_xas_tuerp_support,1,0,0,0
+access_xas_tuerp_instance_user_wizard_support,Selector de usuarios soporte,model_xas_tuerp_instance_user_wizard,xas_tu_erp_administrator.group_xas_tuerp_support,1,1,1,1
+access_xas_tuerp_instance_user_option_support,Opciones de usuarios soporte,model_xas_tuerp_instance_user_option,xas_tu_erp_administrator.group_xas_tuerp_support,1,1,1,1
+access_xas_tuerp_support_request_system,Solicitudes de soporte administradores,model_xas_tuerp_support_request,base.group_system,1,1,1,1
+access_xas_tuerp_support_request_support,Solicitudes de soporte técnicos,model_xas_tuerp_support_request,xas_tu_erp_administrator.group_xas_tuerp_support,1,1,0,0
+access_xas_tuerp_database_deletion_reason_system,Motivos de eliminación administradores,model_xas_tuerp_database_deletion_reason,base.group_system,1,1,1,1
+
+access_premium_code,Premium code,model_xas_tuerp_premium_code,base.group_system,1,1,1,1
+
+access_premium_use,Premium use,model_xas_tuerp_premium_use,base.group_system,1,0,0,0
+
+access_premium_check,Premium check,model_xas_tuerp_premium_check,base.group_system,1,0,0,0
+
+access_plan_period,Plan period,model_xas_tuerp_plan_period,base.group_system,1,0,0,0

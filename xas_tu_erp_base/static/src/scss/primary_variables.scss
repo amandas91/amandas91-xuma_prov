@@ -1,0 +1,17 @@
+// TU ERP — Índigo, Violeta, Lima, Lavanda, Gris
+$o-system-fonts: ("Sora", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Ubuntu, "Noto Sans", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji") !default;
+$o-headings-font-family: ("Sora", sans-serif) !default;
+
+$o-community-color: #401BA6;
+$o-enterprise-color: #401BA6;
+$o-brand-odoo: #401BA6;
+$o-brand-primary: #401BA6;
+$o-action: #401BA6;
+
+// .text-success: el verde #008818 pasa a lima.
+$o-theme-text-colors: (
+    "success": #C6E54B,
+    "info": #0180a5,
+    "warning": #9a6b01,
+    "danger": #d23f3a,
+);

@@ -1,0 +1,176 @@
+/* ==========================================================================
+   TEMA NEGRO - Reemplazar todos los morados por negro
+   ========================================================================== */
+
+:root {
+    /* Botones primarios - Negro en lugar de morado */
+    --btn-primary-color: #1E0F53;
+    --btn-primary-bg: #C6E54B;
+    --btn-primary-border-color: #C6E54B;
+    --btn-primary-hover-color: #1E0F53;
+    --btn-primary-hover-bg: #B3D23A;
+    --btn-primary-hover-border-color: #B3D23A;
+    --btn-primary-focus-shadow-rgb: 198, 229, 75;
+    --btn-primary-active-color: #1E0F53;
+    --btn-primary-active-bg: #B3D23A;
+    --btn-primary-active-border-color: #B3D23A;
+    --btn-primary-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+    --btn-primary-disabled-color: #FFFFFF;
+    --btn-primary-disabled-bg: #6C757D;
+    --btn-primary-disabled-border-color: #6C757D;
+}
+
+/* Sobrescribir clase .btn-primary directamente */
+.btn-primary {
+    --btn-color: #1E0F53 !important;
+    --btn-bg: #C6E54B !important;
+    --btn-border-color: #C6E54B !important;
+    --btn-hover-color: #1E0F53 !important;
+    --btn-hover-bg: #B3D23A !important;
+    --btn-hover-border-color: #B3D23A !important;
+    --btn-focus-shadow-rgb: 198, 229, 75 !important;
+    --btn-active-color: #1E0F53 !important;
+    --btn-active-bg: #B3D23A !important;
+    --btn-active-border-color: #B3D23A !important;
+    --btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125) !important;
+    --btn-disabled-color: #FFFFFF !important;
+    --btn-disabled-bg: #6C757D !important;
+    --btn-disabled-border-color: #6C757D !important;
+    
+    background-color: #C6E54B !important;
+    border-color: #C6E54B !important;
+    color: #1E0F53 !important;
+}
+
+.btn-primary:hover {
+    background-color: #B3D23A !important;
+    border-color: #B3D23A !important;
+    color: #1E0F53 !important;
+}
+
+.btn-primary:active,
+.btn-primary.active {
+    background-color: #B3D23A !important;
+    border-color: #B3D23A !important;
+    color: #1E0F53 !important;
+}
+
+/* Enlaces primarios */
+a.btn-primary,
+.btn-link.text-primary {
+    color: #401BA6 !important;
+}
+
+a.btn-primary:hover {
+    color: #343A40 !important;
+}
+
+/* Badges morados a negros */
+.badge-primary {
+    background-color: #401BA6 !important;
+    color: #FFFFFF !important;
+}
+
+/* Alerts primarias */
+.alert-primary {
+    background-color: #E9ECEF !important;
+    border-color: #DEE2E6 !important;
+    color: #401BA6 !important;
+}
+
+/* Texto primario */
+.text-primary {
+    color: #401BA6 !important;
+}
+
+/* Fondos primarios */
+.bg-primary {
+    background-color: #401BA6 !important;
+}
+
+/* Bordes primarios */
+.border-primary {
+    border-color: #401BA6 !important;
+}
+
+/* Checkbox y radio buttons */
+.form-check-input:checked {
+    background-color: #401BA6 !important;
+    border-color: #401BA6 !important;
+}
+
+/* Switch toggle */
+.form-switch .form-check-input:checked {
+    background-color: #401BA6 !important;
+}
+
+/* Progress bar */
+.progress-bar {
+    background-color: #C6E54B !important;
+}
+
+/* Tabs activas */
+.nav-tabs .nav-link.active,
+.nav-pills .nav-link.active {
+    background-color: #401BA6 !important;
+    color: #FFFFFF !important;
+}
+
+/* Dropdown items activos */
+.dropdown-item.active,
+.dropdown-item:active {
+    background-color: #401BA6 !important;
+    color: #FFFFFF !important;
+}
+
+/* List group items activos */
+.list-group-item.active {
+    background-color: #401BA6 !important;
+    border-color: #401BA6 !important;
+}
+
+/* Pagination activa */
+.pagination .page-item.active .page-link {
+    background-color: #401BA6 !important;
+    border-color: #401BA6 !important;
+}
+
+/* Botones de acción en Odoo */
+.o_form_button_save,
+.o_form_button_edit,
+.o_form_button_create {
+    background-color: #C6E54B !important;
+    border-color: #C6E54B !important;
+    color: #1E0F53 !important;
+}
+
+.o_form_button_save:hover,
+.o_form_button_edit:hover,
+.o_form_button_create:hover {
+    background-color: #B3D23A !important;
+    border-color: #B3D23A !important;
+    color: #1E0F53 !important;
+}
+
+/* Botones de statusbar */
+.o_statusbar_buttons button.btn-primary {
+    background-color: #C6E54B !important;
+    border-color: #C6E54B !important;
+    color: #1E0F53 !important;
+}
+
+/* Kanban cards en estado seleccionado */
+.o_kanban_record.o_kanban_record_selected {
+    border-color: #401BA6 !important;
+}
+
+/* Filtros activos */
+.o_searchview .o_searchview_facet {
+    background-color: #401BA6 !important;
+    color: #FFFFFF !important;
+}
+
+/* Activo del menú de app: lo controla global_theme (header TU ERP) */
+html body .o_menu_brand {
+    background-color: transparent !important;
+}

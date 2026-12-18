@@ -1,0 +1,228 @@
+<odoo>
+  <record id="xas_view_sftp_client_list" model="ir.ui.view">
+    <field name="name">xas.as.shield.sftp.client.list</field>
+    <field name="model">xas.as.shield.sftp.client</field>
+    <field name="arch" type="xml">
+      <list>
+        <field name="xas_activation_id"/>
+        <field name="xas_project_id"/>
+        <field name="xas_hostname"/>
+        <field name="xas_state"/>
+        <field name="xas_license_state"/>
+        <field name="xas_last_version"/>
+        <field name="xas_last_download"/>
+        <field name="xas_request_state"/>
+      </list>
+    </field>
+  </record>
+  <record id="xas_view_sftp_client_form" model="ir.ui.view">
+    <field name="name">xas.as.shield.sftp.client.form</field>
+    <field name="model">xas.as.shield.sftp.client</field>
+    <field name="arch" type="xml">
+      <form>
+        <sheet>
+          <group>
+            <group>
+              <field name="xas_activation_id" domain="context.get('xas_sftp_contract_id') and [('xas_contract_id', '=', context['xas_sftp_contract_id'])] or []"/>
+              <field name="xas_project_id"/>
+              <field name="xas_contract_id"/>
+              <field name="xas_hostname"/>
+              <field name="xas_license_state"/>
+            </group>
+            <group>
+              <field name="xas_user"/>
+              <field name="xas_fingerprint"/>
+              <field name="xas_state"/>
+              <field name="active" invisible="1"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Descarga confirmada">
+              <group>
+                <field name="xas_last_version"/>
+                <field name="xas_last_download"/>
+              </group>
+            </page>
+            <page string="Solicitud de empaquetado">
+              <group>
+                <field name="xas_request_state"/>
+                <field name="xas_request"/>
+              </group>
+            </page>
+          </notebook>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="xas_action_sftp_clients" model="ir.actions.act_window">
+    <field name="name">Clientes SFTP</field>
+    <field name="res_model">xas.as.shield.sftp.client</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="xas_view_sftp_file_list" model="ir.ui.view">
+    <field name="name">xas.as.shield.sftp.file.list</field>
+    <field name="model">xas.as.shield.sftp.file</field>
+    <field name="arch" type="xml">
+      <list string="Historial de entregas SFTP" create="0" edit="0" delete="0" default_order="xas_modified desc, id desc">
+        <field name="xas_project"/>
+        <field name="xas_filename"/>
+        <field name="xas_version"/>
+        <field name="xas_modified"/>
+        <field name="xas_size"/>
+        <field name="xas_current"/>
+        <field name="xas_signed_index"/>
+        <button name="xas_action_download_zip" type="object" string="Descargar ZIP protegido"
+                icon="fa-download" groups="base.group_system"/>
+      </list>
+    </field>
+  </record>
+  <record id="xas_view_sftp_file_search" model="ir.ui.view">
+    <field name="name">xas.as.shield.sftp.file.search</field>
+    <field name="model">xas.as.shield.sftp.file</field>
+    <field name="arch" type="xml">
+      <search string="Buscar entregas SFTP">
+        <field name="xas_project"/>
+        <field name="xas_filename"/>
+        <field name="xas_version"/>
+        <separator/>
+        <filter name="current" string="Vigentes" domain="[('xas_current', '=', True)]"/>
+        <filter name="historical" string="Históricas" domain="[('xas_current', '=', False)]"/>
+        <separator/>
+        <filter name="signed" string="Índice firmado" domain="[('xas_signed_index', '=', True)]"/>
+        <filter name="unsigned" string="Índice sin verificar" domain="[('xas_signed_index', '=', False)]"/>
+        <separator/>
+        <filter name="modified" string="Fecha del archivo" date="xas_modified"/>
+        <group>
+          <filter name="group_project" string="Proyecto" context="{'group_by': 'xas_project'}"/>
+          <filter name="group_date" string="Fecha del archivo" context="{'group_by': 'xas_modified:day'}"/>
+          <filter name="group_current" string="Vigencia" context="{'group_by': 'xas_current'}"/>
+          <filter name="group_signed" string="Índice firmado" context="{'group_by': 'xas_signed_index'}"/>
+        </group>
+      </search>
+    </field>
+  </record>
+  <record id="xas_view_sftp_file_form" model="ir.ui.view">
+    <field name="name">xas.as.shield.sftp.file.form</field>
+    <field name="model">xas.as.shield.sftp.file</field>
+    <field name="arch" type="xml">
+      <form string="Entrega SFTP" create="0" edit="0" delete="0">
+        <header>
+          <button name="xas_action_download_zip" type="object" string="Descargar ZIP protegido"
+                  class="oe_highlight" groups="base.group_system"/>
+        </header>
+        <sheet>
+          <div class="oe_title w-100">
+            <label for="xas_project" string="Proyecto" class="text-muted mb-1"/>
+            <h1 class="text-break"><field name="xas_project" readonly="1"/></h1>
+            <field name="xas_current" invisible="1"/>
+            <field name="xas_signed_index" invisible="1"/>
+            <div class="d-flex flex-wrap gap-2 mb-3">
+              <span class="badge text-bg-success" invisible="not xas_current" title="El índice latest.json apunta a esta entrega.">Vigente</span>
+              <span class="badge text-bg-secondary" invisible="xas_current" title="El índice vigente apunta a otra entrega o no está disponible.">Histórica</span>
+              <span class="badge text-bg-info" invisible="not xas_signed_index" title="Se verificó la firma del índice y el tamaño declarado del ZIP.">Índice firmado</span>
+              <span class="badge text-bg-warning" invisible="xas_signed_index" title="No se pudo confirmar un índice firmado que coincida con este ZIP.">Índice sin verificar</span>
+            </div>
+          </div>
+          <group>
+            <group string="Paquete">
+              <field name="xas_filename" readonly="1" class="text-break"/>
+              <field name="xas_version" readonly="1" class="text-break"/>
+            </group>
+            <group string="Archivo">
+              <field name="xas_modified" readonly="1"/>
+              <field name="xas_size" readonly="1"/>
+            </group>
+          </group>
+          <notebook>
+            <page string="Ubicación de la entrega" name="delivery_location">
+              <group>
+                <field name="xas_server_path" widget="CopyClipboardChar" class="text-break" invisible="not xas_server_path"/>
+                <field name="xas_sftp_path" widget="CopyClipboardChar" class="text-break" invisible="not xas_sftp_path"/>
+                <field name="xas_version_index_path" widget="CopyClipboardChar" class="text-break" invisible="not xas_version_index_path"/>
+                <field name="xas_latest_index_path" widget="CopyClipboardChar" class="text-break" invisible="not xas_latest_index_path"/>
+                <field name="xas_zip_sha256" widget="CopyClipboardChar" class="text-break"/>
+                <field name="xas_zip_md5" widget="CopyClipboardChar" class="text-break"/>
+              </group>
+            </page>
+            <page string="Contenido del ZIP" name="zip_contents">
+              <group>
+                <label for="xas_zip_folders"/>
+                <field name="xas_zip_folders" nolabel="1" readonly="1" class="text-break"/>
+              </group>
+            </page>
+            <page string="Módulos" name="zip_modules">
+              <group>
+                <label for="xas_zip_modules"/>
+                <field name="xas_zip_modules" nolabel="1" readonly="1" class="text-break"/>
+              </group>
+            </page>
+          </notebook>
+        </sheet>
+        <chatter/>
+      </form>
+    </field>
+  </record>
+  <record id="xas_view_sftp_inventory_form" model="ir.ui.view">
+    <field name="name">xas.as.shield.sftp.inventory.form</field>
+    <field name="model">xas.as.shield.sftp.inventory</field>
+    <field name="arch" type="xml">
+      <form create="0" edit="0">
+        <sheet>
+          <field name="xas_line_ids" readonly="1"
+                 context="{'form_view_ref': 'xas_as_shield_license_server.xas_view_sftp_file_form'}">
+            <list create="0" edit="0" delete="0">
+              <field name="xas_project"/>
+              <field name="xas_filename"/>
+              <field name="xas_version"/>
+              <field name="xas_modified"/>
+              <field name="xas_size"/>
+              <field name="xas_current"/>
+              <field name="xas_signed_index"/>
+              <button name="xas_action_open_delivery" type="object" string="Ver ficha" icon="fa-external-link"/>
+            </list>
+          </field>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="xas_action_sftp_inventory" model="ir.actions.server">
+    <field name="name">Historial de entregas SFTP</field>
+    <field name="model_id" ref="model_xas_as_shield_sftp_inventory"/>
+    <field name="state">code</field>
+    <field name="code">action = model.xas_action_open()</field>
+  </record>
+  <record id="xas_menu_sftp_clients" model="ir.ui.menu">
+    <field name="name">Clientes SFTP</field>
+    <field name="active" eval="False"/>
+  </record>
+  <record id="xas_view_contract_sftp_form" model="ir.ui.view">
+    <field name="name">xas.as.shield.license.contract.sftp.form</field>
+    <field name="model">xas.as.shield.license.contract</field>
+    <field name="inherit_id" ref="xas_view_contract_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//page[@name='xas_installations']" position="after">
+        <page string="Clientes SFTP" name="xas_sftp_clients">
+          <group>
+            <field name="xas_sftp_authorized_count"/>
+            <field name="xas_sftp_using_count"/>
+          </group>
+          <button name="xas_action_manage_sftp_clients" type="object" string="Gestionar clientes SFTP" class="btn-secondary" invisible="not id"/>
+          <field name="xas_sftp_client_ids" readonly="1">
+            <list>
+              <field name="xas_activation_id"/>
+              <field name="xas_project_id"/>
+              <field name="xas_hostname"/>
+              <field name="xas_state"/>
+              <field name="xas_license_state"/>
+              <field name="xas_last_version"/>
+              <field name="xas_last_download"/>
+              <field name="xas_request_state"/>
+            </list>
+          </field>
+        </page>
+      </xpath>
+    </field>
+  </record>
+  <menuitem id="xas_menu_sftp_inventory" name="Historial de entregas SFTP" parent="xas_menu_shield_root"
+            action="xas_action_sftp_inventory" groups="base.group_system" sequence="31"/>
+</odoo>

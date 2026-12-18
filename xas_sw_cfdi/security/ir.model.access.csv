@@ -1,0 +1,10 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_sw_plan_admin,Bolsas administración,model_xas_sw_plan,base.group_system,1,1,1,0
+access_sw_stock_admin,Inventario administración,model_xas_sw_stock,base.group_system,1,0,0,0
+access_sw_receipt_admin,Compras SW administración,model_xas_sw_receipt,base.group_system,1,1,1,1
+access_sw_wallet_admin,Saldos administración,model_xas_sw_wallet,base.group_system,1,0,0,0
+access_sw_ledger_admin,Movimientos administración,model_xas_sw_ledger,base.group_system,1,0,0,0
+access_sw_order_admin,Pagos administración,model_xas_sw_order,base.group_system,1,0,0,0
+access_sw_stamp_admin,Timbrados administración,model_xas_sw_stamp,base.group_system,1,0,0,0
+access_sw_reconcile,Conciliación SW,model_xas_sw_reconcile_wizard,base.group_system,1,1,1,1
+access_sw_child_admin,Cuentas hijas SW administración,model_xas_sw_child_account,base.group_system,1,0,0,0

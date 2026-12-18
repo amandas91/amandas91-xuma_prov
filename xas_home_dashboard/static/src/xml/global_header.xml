@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <!-- Heredar el WebClient para inyectar sidebar + header global -->
+    <t t-name="web.WebClient" t-inherit="web.WebClient" t-inherit-mode="extension">
+        <xpath expr="//NavBar" position="before">
+            <t t-if="!tuerpNativeSupport" t-call="home_dashboard.GlobalSidebar"/>
+        </xpath>
+        <xpath expr="//NavBar" position="after">
+            <t t-if="!tuerpNativeSupport" t-call="home_dashboard.GlobalHeader"/>
+        </xpath>
+    </t>
+
+    <!-- Sidebar referencia: colapsable, labels + iconos actuales -->
+    <t t-name="home_dashboard.GlobalSidebar">
+        <button t-if="mobileNavigation.open" class="xas_mobile_menu_backdrop" type="button" aria-label="Cerrar menú" t-on-click="closeMobileNavigation"/>
+        <aside class="modern_sidebar" t-att-class="{'xas_mobile_menu_open': mobileNavigation.open}" aria-label="Navegación principal" t-on-keydown="onMobileNavigationKeydown">
+            <div class="modern_sidebar_rail">
+                <button type="button"
+                        class="modern_header_logo modern_sidebar_logo_btn"
+                        title="Aplicaciones"
+                        aria-label="Aplicaciones"
+                        t-on-click="closeMobileNavigation"/>
+
+                <nav class="modern_sidebar_menu" t-on-click="closeMobileNavigation">
+                    <button type="button" class="modern_sidebar_item active" data-tooltip="Home"
+                            data-action="xas_home_dashboard.action_home_dashboard">
+                        <img class="modern_sidebar_icon" src="/xas_home_dashboard/static/src/img/sidebar/inicio.png" alt="" aria-hidden="true"/>
+                        <span class="modern_sidebar_label">Inicio</span>
+                    </button>
+                    <div class="modern_sidebar_group" data-menu="sale.sale_menu_root">
+                        <button type="button" class="modern_sidebar_item" data-tooltip="Ventas"
+                                aria-expanded="false"
+                                data-action="sale.action_quotations_with_onboarding,sale.action_quotations,sale.action_orders"
+                                data-menu="sale.sale_menu_root">
+                            <img class="modern_sidebar_icon" src="/xas_home_dashboard/static/src/img/sidebar/ventas.png" alt="" aria-hidden="true"/>
+                            <span class="modern_sidebar_label">Ventas</span>
+                        </button>
+                    </div>
+                    <div class="modern_sidebar_group" data-menu="purchase.menu_purchase_root">
+                        <button type="button" class="modern_sidebar_item" data-tooltip="Compras"
+                                aria-expanded="false"
+                                data-action="purchase.purchase_rfq,purchase.purchase_form_action"
+                                data-menu="purchase.menu_purchase_root">
+                            <img class="modern_sidebar_icon" src="/xas_home_dashboard/static/src/img/sidebar/compras.png" alt="" aria-hidden="true"/>
+                            <span class="modern_sidebar_label">Compras</span>
+                        </button>
+                    </div>
+                    <div class="modern_sidebar_group" data-menu="point_of_sale.menu_point_root">
+                        <button type="button" class="modern_sidebar_item" data-tooltip="Punto de Venta"
+                                aria-expanded="false"
+                                data-action="point_of_sale.action_pos_config_kanban"
+                                data-menu="point_of_sale.menu_point_root">
+                            <img class="modern_sidebar_icon" src="/xas_home_dashboard/static/src/img/sidebar/pos.png" alt="" aria-hidden="true"/>
+                            <span class="modern_sidebar_label">Punto de venta</span>
+                        </button>
+                    </div>
+                    <div class="modern_sidebar_group" data-menu="account.menu_finance">
+                        <button type="button" class="modern_sidebar_item" data-tooltip="Facturación"
+                                aria-expanded="false"
+                                data-action="account.action_move_out_invoice"
+                                data-menu="account.menu_finance">
+                            <img class="modern_sidebar_icon" src="/xas_home_dashboard/static/src/img/sidebar/facturacion.png" alt="" aria-hidden="true"/>
+                            <span class="modern_sidebar_label">Facturación</span>
+                        </button>
+                    </div>
+                    <div class="modern_sidebar_group" data-menu="stock.menu_stock_root">
+                        <button type="button" class="modern_sidebar_item" data-tooltip="Inventario"
+                                aria-expanded="false"
+                                data-action="stock.action_picking_tree_all,stock.stock_picking_action_picking_type"
+                                data-menu="stock.menu_stock_root">
+                            <img class="modern_sidebar_icon" src="/xas_home_dashboard/static/src/img/sidebar/inventario.png" alt="" aria-hidden="true"/>
+                            <span class="modern_sidebar_label">Inventario</span>
+                        </button>
+                    </div>
+                    <button type="button" class="modern_sidebar_item modern_sidebar_item--settings" data-tooltip="Ajustes"
+                            data-action="base_setup.action_general_configuration,base.action_res_config_settings">
+                        <i class="fa fa-cog" aria-hidden="true"/>
+                        <span class="modern_sidebar_label">Ajustes</span>
+                    </button>
+                </nav>
+
+                <button type="button"
+                        class="modern_sidebar_toggle"
+                        title="Ocultar secciones"
+                        aria-label="Ocultar secciones"
+                        aria-expanded="true">
+                    <i class="fa fa-angle-double-left" aria-hidden="true"/>
+                    <span class="modern_sidebar_toggle_label">Ocultar</span>
+                </button>
+            </div>
+            <section class="modern_sidebar_panel" hidden="hidden" aria-label="Secciones del módulo">
+                <header class="modern_sidebar_panel_head">
+                    <span class="modern_sidebar_panel_title"/>
+                </header>
+                <div class="modern_sidebar_panel_body"/>
+            </section>
+        </aside>
+    </t>
+
+    <!-- Barra superior: menú de app + búsqueda + notificaciones + perfil -->
+    <t t-name="home_dashboard.GlobalHeader">
+        <div class="modern_header_global">
+            <button type="button" class="modern_icon_button xas_mobile_menu_button" aria-label="Abrir menú principal" t-att-aria-expanded="mobileNavigation.open ? 'true' : 'false'" t-on-click="toggleMobileNavigation"><i class="fa fa-bars" aria-hidden="true"/></button>
+            <button type="button" class="btn btn-link text-decoration-none flex-shrink-0" t-on-click="() => this.homeNavigation.goHome()" aria-label="Volver a Inicio"><i class="fa fa-home me-1"/>Inicio</button>
+
+            <div class="modern_header_actions">
+                <div class="modern_search">
+                    <i class="fa fa-search modern_search_icon" aria-hidden="true"/>
+                    <input type="text" placeholder="Buscar app, SO o factura..." class="modern_search_input"/>
+                </div>
+
+                <SupportNotifications/>
+
+                <CertificateAlert/>
+                <button type="button" class="modern_user_profile_trigger" title="Abrir menú de usuario" aria-label="Abrir menú de usuario" aria-haspopup="menu"/>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="home_dashboard.SupportNotifications">
+        <Dropdown>
+            <button type="button" class="modern_icon_button modern_notifications_btn position-relative" title="Notificaciones" t-att-aria-label="'Notificaciones: ' + count + ' mensajes de soporte sin leer'">
+                <i class="fa fa-bell" aria-hidden="true"/>
+                <span t-if="count" class="badge rounded-pill bg-danger position-absolute top-0 end-0" t-esc="count"/>
+            </button>
+            <t t-set-slot="content">
+                <div class="px-3 py-2 fw-bold border-bottom">Notificaciones de soporte</div>
+                <DropdownItem t-foreach="state.notices" t-as="notice" t-key="notice.id" onSelected="() => this.openConversation(notice.id)">
+                    <div class="d-flex gap-3 align-items-center py-1">
+                        <i class="fa fa-comment-o text-success" aria-hidden="true"/>
+                        <div><div class="fw-semibold">Nuevo mensaje · Conversación #<t t-esc="notice.id"/></div><small class="text-muted"><t t-esc="notice.unread_count"/> sin leer · Abrir conversación</small></div>
+                    </div>
+                </DropdownItem>
+                <div t-if="!count" class="px-3 py-3 text-muted">No tienes mensajes de soporte pendientes.</div>
+                <DropdownItem onSelected="() => this.openMessaging()">Ver otros mensajes</DropdownItem>
+            </t>
+        </Dropdown>
+    </t>
+</templates>

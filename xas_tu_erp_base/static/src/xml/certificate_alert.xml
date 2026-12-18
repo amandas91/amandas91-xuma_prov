@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="xas_tu_erp_base.CertificateAlert">
+        <button t-if="state.loaded and state.missing"
+                type="button"
+                class="xas_certificate_alert_button"
+                title="Configura el timbrado CFDI"
+                aria-label="Configura el timbrado CFDI"
+                t-on-click="openWizard">
+            <i class="fa fa-certificate"/>
+            <span class="xas_certificate_alert_dot"/>
+        </button>
+    </t>
+</templates>

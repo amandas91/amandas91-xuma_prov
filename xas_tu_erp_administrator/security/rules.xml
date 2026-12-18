@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_xas_tuerp_support_request_assigned" model="ir.rule">
+        <field name="name">Soporte TU ERP: solamente solicitudes asignadas</field>
+        <field name="model_id" ref="model_xas_tuerp_support_request"/>
+        <field name="groups" eval="[(4, ref('xas_tu_erp_administrator.group_xas_tuerp_support'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="domain_force">['|', ('xas_support_user_id', '=', user.id), '&amp;', ('xas_support_user_id', '=', False), ('xas_state', '=', 'open')]</field>
+    </record>
+    <record id="rule_xas_tuerp_support_request_system" model="ir.rule">
+        <field name="name">Soporte TU ERP: administradores</field>
+        <field name="model_id" ref="model_xas_tuerp_support_request"/>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_xas_tuerp_customer_instance_support_active" model="ir.rule">
+        <field name="name">Instancias TU ERP: soportes vigentes del técnico</field>
+        <field name="model_id" ref="model_xas_tuerp_customer_instance"/>
+        <field name="groups" eval="[(4, ref('xas_tu_erp_administrator.group_xas_tuerp_support'))]"/>
+        <field name="domain_force">[('xas_support_request_ids', '!=', False)]</field>
+    </record>
+    <record id="rule_xas_tuerp_customer_instance_system" model="ir.rule">
+        <field name="name">Instancias TU ERP: administradores</field>
+        <field name="model_id" ref="model_xas_tuerp_customer_instance"/>
+        <field name="groups" eval="[(4, ref('base.group_system'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_xas_tuerp_support_request_team_read" model="ir.rule">
+        <field name="name">Soporte TU ERP: lectura compartida del equipo</field>
+        <field name="model_id" ref="model_xas_tuerp_support_request"/>
+        <field name="groups" eval="[(4, ref('xas_tu_erp_administrator.group_xas_tuerp_support'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+</odoo>

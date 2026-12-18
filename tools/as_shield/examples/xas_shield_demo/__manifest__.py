@@ -1,0 +1,1 @@
+{'name': 'Prueba AS Shield', 'version': '17.0.1.0.0', 'summary': 'Demostración aislada de cálculo y licencias', 'author': 'Analytica Space', 'license': 'LGPL-3', 'depends': ['base'], 'data': ['security/ir.model.access.csv', 'views/demo_views.xml'], 'application': True, 'installable': True}

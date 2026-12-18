@@ -1,0 +1,20 @@
+<templates xml:space="preserve">
+    <t t-name="xas_sw_cfdi.NativeDashboardBranding" t-inherit="spreadsheet_dashboard.DashboardAction" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('o_spreadsheet_dashboard_action')]" position="attributes">
+            <attribute name="t-att-class">{'xas-sw-native-dashboard': loader.getActiveDashboard()?.model?.getters.getSheetIds().includes('sw_summary')}</attribute>
+        </xpath>
+    </t>
+    <t t-name="xas_sw_cfdi.NativeFigureHelp" t-inherit="o-spreadsheet-FigureComponent" t-inherit-mode="extension">
+        <xpath expr="//div[@t-ref='figure']" position="inside">
+            <button t-if="swKpiHelp" type="button" class="xas-sw-kpi-help" t-att-title="swKpiHelp" t-att-data-tooltip="swKpiHelp" data-tooltip-position="top" t-att-aria-label="'Ayuda del indicador: ' + swKpiHelp" t-on-pointerdown.stop="() => {}" t-on-click="showSwKpiHelp"><i class="fa fa-info" aria-hidden="true"/></button>
+        </xpath>
+    </t>
+    <t t-name="xas_sw_cfdi.NativeGaugeBands" t-inherit="o-spreadsheet-GaugeChartComponent" t-inherit-mode="extension">
+        <xpath expr="//canvas[@t-ref='chartContainer']" position="after">
+            <svg t-if="swGaugeFace" class="xas-sw-gauge-bands" t-att-viewBox="'0 0 ' + swGaugeFace.width + ' ' + swGaugeFace.height" aria-hidden="true">
+                <path t-foreach="swGaugeFace.segments" t-as="segment" t-key="segment.color" t-att-d="segment.d" t-att-stroke="segment.color" t-att-stroke-width="swGaugeFace.stroke" fill="none"/>
+                <circle t-att-cx="swGaugeFace.marker.x" t-att-cy="swGaugeFace.marker.y" r="8" fill="white" stroke="#164c39" stroke-width="3"/>
+            </svg>
+        </xpath>
+    </t>
+</templates>

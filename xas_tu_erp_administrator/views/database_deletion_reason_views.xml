@@ -1,0 +1,16 @@
+<?xml version='1.0' encoding='utf-8'?>
+<odoo>
+    <record id="view_xas_tuerp_database_deletion_reason_list" model="ir.ui.view">
+        <field name="name">xas.tuerp.database.deletion.reason.list</field>
+        <field name="model">xas.tuerp.database.deletion.reason</field>
+        <field name="arch" type="xml"><list><field name="sequence" widget="handle"/><field name="name"/><field name="xas_code"/><field name="active"/></list></field>
+    </record>
+    <record id="view_xas_tuerp_database_deletion_reason_form" model="ir.ui.view">
+        <field name="name">xas.tuerp.database.deletion.reason.form</field>
+        <field name="model">xas.tuerp.database.deletion.reason</field>
+        <field name="arch" type="xml"><form string="Motivo de eliminación" class="xas_premium_use_form xas_subscription_plan_form"><sheet><div class="xas_use_hero"><div class="xas_use_intro"><span class="xas_use_eyebrow">TU ERP · CONFIGURACIÓN</span><h1><field name="name" placeholder="Nombre del motivo"/></h1><p>Organiza los motivos que documentan la eliminación de una base.</p></div></div><div class="xas_use_details"><div class="xas_use_card"><h3>Identificación</h3><group><field name="xas_code" help="Código único que identifica este motivo en los registros de eliminación."/><field name="sequence" string="Orden de presentación" help="Los valores menores se muestran primero."/><field name="active" string="Disponible" help="Permite seleccionar este motivo para nuevos registros."/></group></div><div class="xas_use_card"><h3>Descripción del motivo</h3><p>Explica cuándo debe utilizarse.</p><label for="xas_description"/><field name="xas_description" nolabel="1" placeholder="Describe el alcance de este motivo..." help="Texto que orienta a quien registra una eliminación."/></div></div></sheet></form></field>
+    </record>
+    <record id="action_xas_tuerp_database_deletion_reason" model="ir.actions.act_window">
+        <field name="name">Motivos de eliminación</field><field name="res_model">xas.tuerp.database.deletion.reason</field><field name="view_mode">list,form</field>
+    </record>
+</odoo>

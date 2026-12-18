@@ -1,0 +1,179 @@
+<odoo>
+    <record id="help_tour_step_model" model="ir.ui.view">
+        <field name="name">web.tour.help.target.model</field>
+        <field name="model">web_tour.tour</field>
+        <field name="inherit_id" ref="web_tour.tour_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet//h1/field[@name='name']" position="before">
+                <field name="xas_is_help_tour" invisible="1"/>
+                <field name="xas_help_title" class="text-break" placeholder="Describe qué permite hacer este recorrido" invisible="not xas_is_help_tour and not xas_help_title"/>
+            </xpath>
+            <xpath expr="//sheet//h1/field[@name='name']" position="attributes">
+                <attribute name="invisible">xas_is_help_tour or xas_help_title</attribute>
+            </xpath>
+            <xpath expr="//sheet/div[hasclass('oe_title')]" position="after">
+                <div class="text-muted mb-3" invisible="not xas_is_help_tour and not xas_help_title">
+                    <span>Identificador técnico: </span><field name="name" readonly="1" class="oe_inline"/>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='step_ids']/list/field[@name='trigger']" position="after">
+                <field name="xas_target_model" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="help_tour_descriptive_title_list" model="ir.ui.view">
+        <field name="name">web.tour.help.descriptive.title.list</field>
+        <field name="model">web_tour.tour</field>
+        <field name="inherit_id" ref="web_tour.tour_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='name'][not(@widget)]" position="replace">
+                <field name="display_name" string="Nombre"/>
+                <field name="xas_help_title" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="help_tour_descriptive_title_search" model="ir.ui.view">
+        <field name="name">web.tour.help.descriptive.title.search</field>
+        <field name="model">web_tour.tour</field>
+        <field name="inherit_id" ref="web_tour.tour_search"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after"><field name="xas_help_title"/></field>
+        </field>
+    </record>
+    <record id="source_guided_tour_form" model="ir.ui.view">
+        <field name="name">xas.ai.source.guided.tour</field>
+        <field name="model">xas.ai.source</field>
+        <field name="inherit_id" ref="source_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('xas_knowledge_layout')]" position="after">
+                <div class="xas_knowledge_card xas_knowledge_guided_tour" name="guided_tour">
+                    <div class="xas_knowledge_card_heading">
+                        <i class="fa fa-map-signs" aria-hidden="true"/>
+                        <div><h2>Recorrido guiado</h2><p>Guía paso a paso con revisión y aprobación independiente</p></div>
+                    </div>
+                    <div class="xas_knowledge_notice" role="status"><i class="fa fa-shield" aria-hidden="true"/><div><strong>Revisa antes de publicar</strong><span>Comprueba los selectores y cada paso en una copia del ambiente del cliente. El recorrido orienta al usuario; no ejecuta operaciones por él.</span></div></div>
+                    <div class="xas_tour_summary">
+                        <section class="xas_tour_summary_card">
+                            <h3><i class="fa fa-map-signs me-2"/>Recorrido</h3>
+                            <group col="2">
+                                <field name="xas_tour_id" string="Definición" options="{'no_create': True}"/>
+                                <field name="xas_tour_state" string="Revisión" widget="badge" decoration-success="xas_tour_state == 'approved'" decoration-warning="xas_tour_state == 'pending'" decoration-danger="xas_tour_state == 'rejected'"/>
+                                <field name="xas_tour_generation" string="Preparación" widget="badge" decoration-success="xas_tour_generation == 'done'" decoration-warning="xas_tour_generation in ('waiting', 'checking')" decoration-danger="xas_tour_generation == 'failed'"/>
+                            </group>
+                        </section>
+                        <section class="xas_tour_summary_card">
+                            <h3><i class="fa fa-check-circle-o me-2"/>Comprobación en demo</h3>
+                            <group col="2">
+                                <field name="xas_tour_browser_state" string="Resultado" widget="badge" decoration-success="xas_tour_browser_state == 'passed'" decoration-warning="xas_tour_browser_state in ('queued', 'running', 'obsolete')" decoration-danger="xas_tour_browser_state == 'failed'"/>
+                                <field name="xas_tour_browser_started" string="Inicio" invisible="not xas_tour_browser_started"/>
+                                <field name="xas_tour_browser_finished" string="Fin" invisible="not xas_tour_browser_finished"/>
+                            </group>
+                            <p class="text-muted mb-0" invisible="xas_tour_browser_started">Todavía no se ha iniciado una comprobación.</p>
+                        </section>
+                        <section class="xas_tour_summary_card">
+                            <h3><i class="fa fa-user-o me-2"/>Revisión y aprobación</h3>
+                            <group col="2">
+                                <field name="xas_tour_tested" string="Prueba manual realizada" invisible="not xas_tour_id"/>
+                                <field name="xas_tour_approved_by" string="Aprobado por" invisible="not xas_tour_approved_by"/>
+                                <field name="xas_tour_approved_at" string="Fecha" invisible="not xas_tour_approved_at"/>
+                            </group>
+                            <p class="text-muted mb-0" invisible="xas_tour_approved_by">Pendiente de aprobación humana.</p>
+                        </section>
+                    </div>
+                    <div class="xas_tour_summary_activity mt-3" invisible="not xas_tour_wait_message">
+                        <strong>Actividad del recorrido</strong>
+                        <field name="xas_tour_wait_message" nolabel="1" class="w-100 text-break"/>
+                    </div>
+                    <div class="my-4">
+                        <h3>Revisión de pasos</h3>
+                        <p class="text-muted">Última comprobación de cada paso: verde, correcto en la demo; rojo, requiere corrección; gris, aún sin comprobar. Una persona debe revisar y validar cada paso; modificarlo retira su validación humana. Las marcas no omiten la comprobación segura ni publican el recorrido.</p>
+                        <field name="xas_tour_proposal_title" placeholder="Título del recorrido propuesto" class="w-100 mb-3"/>
+                        <field name="xas_tour_proposal_step_ids" nolabel="1">
+                            <list editable="bottom" decoration-success="xas_auto_state == 'passed'" decoration-danger="xas_auto_state == 'failed'" decoration-muted="xas_auto_state == 'pending'">
+                                <field name="xas_sequence" widget="handle"/>
+                                <field name="xas_content"/>
+                                <button name="action_record_correction" type="object" string="Corregir en demo" icon="fa-video-camera" groups="base.group_system"/>
+                                <button name="action_apply_correction" type="object" string="Aplicar corrección" icon="fa-download" groups="base.group_system" confirm="Se reemplazará sólo este paso con el control grabado en la demo. Perderá su validación humana y requerirá nueva comprobación. Los demás pasos se conservarán."/>
+                                <field name="xas_auto_state" widget="badge" decoration-success="xas_auto_state == 'passed'" decoration-danger="xas_auto_state == 'failed'"/>
+                                <field name="xas_auto_message" optional="show"/>
+                                <field name="xas_human_validated"/>
+                                <field name="xas_checked_by" optional="show"/>
+                                <field name="xas_checked_at" optional="hide"/>
+                                <field name="xas_auto_checked_at" optional="hide"/>
+                                <field name="xas_trigger" optional="hide"/>
+                                <field name="xas_model" optional="hide"/>
+                                <field name="xas_run" optional="hide"/>
+                                <field name="xas_position" optional="hide"/>
+                            </list>
+                        </field>
+                    </div>
+                    <div class="xas_tour_action_groups my-3">
+                        <section class="xas_tour_action_group">
+                            <h3>Crear o editar</h3>
+                            <div class="d-flex gap-2 flex-wrap">
+                        <button name="action_generate_tour" type="object" string="Generar borrador con IA" icon="fa-magic" class="btn btn-primary"/>
+                        <button name="action_record_tour" type="object" string="Crear recorrido visualmente" icon="fa-video-camera" class="btn btn-outline-primary" confirm="Abrirás una nueva grabación en la base de pruebas. Se reemplazará la grabación de prueba anterior de esta pregunta; el recorrido de administración se conservará hasta importar. Usa sólo datos ficticios."/>
+                        <field name="xas_full_recording_ready" invisible="1" groups="base.group_system"/>
+                        <button name="action_import_recorded_tour" type="object" string="Importar recorrido completo" icon="fa-download" class="btn btn-outline-primary" groups="base.group_system" invisible="not xas_full_recording_ready" confirm="Se importará el recorrido completo grabado en la demo. Reemplazará todos los pasos anteriores de esta pregunta y requerirá una nueva revisión y aprobación. Para cambiar sólo una fila, utiliza Aplicar corrección en esa fila."/>
+                            </div>
+                            <p class="text-muted mt-2 mb-0">Al guardar un recorrido completo en la demo, recarga esta página para mostrar la opción de importarlo. Las correcciones individuales se aplican desde su fila.</p>
+                        </section>
+                        <section class="xas_tour_action_group" invisible="not xas_tour_proposal_step_ids">
+                            <h3>Probar</h3>
+                            <p class="text-muted">Ninguna prueba aprueba ni publica el recorrido.</p>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <button name="action_check_reviewed_tour" type="object" string="Validar pasos automáticamente" icon="fa-check-circle" class="btn btn-outline-primary"/>
+                                <button name="action_preview_proposed_steps" type="object" string="Abrir prueba manual" icon="fa-map-signs" class="btn btn-outline-primary" groups="base.group_system"/>
+                            </div>
+                        </section>
+                        <section class="xas_tour_action_group" invisible="not xas_tour_id">
+                            <h3>Publicar</h3>
+                            <p class="text-muted">Requiere las comprobaciones y la validación humana de los pasos.</p>
+                            <div class="d-flex gap-2 flex-wrap">
+                        <button name="action_approve_tour" type="object" string="Aprobar recorrido" icon="fa-check" class="btn btn-success" invisible="not xas_tour_id or xas_tour_state == 'approved'"/>
+                        <button name="action_reject_tour" type="object" string="Dejar de ofrecer al cliente" class="btn btn-outline-danger" invisible="not xas_tour_id or xas_tour_state == 'rejected'"/>
+                            </div>
+                        </section>
+                    </div>
+                    <details class="xas_tour_more_actions my-3">
+                        <summary>Más acciones</summary>
+                        <div class="d-flex gap-2 flex-wrap p-3">
+                            <button name="action_open_tour" type="object" string="Abrir definición técnica" icon="fa-code" class="btn btn-outline-secondary" invisible="not xas_tour_id"/>
+                            <button name="action_delete_tour" type="object" string="Borrar recorrido y sus datos" icon="fa-trash" class="btn btn-outline-danger" groups="base.group_system" confirm="Se eliminarán el recorrido de esta pregunta, sus pasos, validaciones, aprobaciones, informes JSON y reintentos pendientes. La pregunta y su solución se conservarán. Las grabaciones anteriores de la demo quedarán invalidadas para importar. Esta acción no se puede deshacer. ¿Deseas continuar?"/>
+                        </div>
+                    </details>
+                    <notebook class="xas_tour_diagnostics" invisible="not xas_tour_browser_report">
+                        <page name="tour_check_summary" string="Comprobación">
+                            <p class="text-muted my-3">Consulta el resultado de cada paso en la tabla de revisión. El informe completo está disponible en la pestaña Detalle técnico (JSON).</p>
+                        </page>
+                        <page name="tour_check_json" string="Detalle técnico (JSON)">
+                            <field name="xas_tour_browser_report" nolabel="1" readonly="1" class="text-break w-100 xas_tour_json_report"/>
+                        </page>
+                    </notebook>
+                </div>
+            </xpath>
+        </field>
+    </record>
+    <record id="tour_preview_settings" model="ir.ui.view">
+        <field name="name">xas.ai.tour.preview.settings</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="agent_settings"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='xas_as_ai_agent']" position="inside">
+                <block title="Pruebas de recorridos">
+                    <setting string="Ambiente aislado"><field name="xas_tour_preview_database"/><div class="text-muted">Sólo bases reservadas xas-tour-preview, marcadas como sandbox y sin tareas programadas. No utiliza bases productivas.</div></setting>
+                    <setting string="URL del ambiente de pruebas"><field name="xas_tour_preview_url"/></setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+    <record id="cron_guided_tour_generation" model="ir.cron">
+        <field name="name">TU ERP: preparar recorridos sugeridos</field>
+        <field name="model_id" ref="model_xas_ai_source"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_generate_tour()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">minutes</field>
+        <field name="user_id" ref="base.user_root"/>
+    </record>
+</odoo>

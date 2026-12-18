@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="group_xas_tuerp_support" model="res.groups">
+        <field name="name">Soporte TU ERP</field>
+        <field name="implied_ids" eval="[(4, ref('base.group_user')), (4, ref('xas_as_ai_agent.group_consultant'))]"/>
+    </record>
+</odoo>

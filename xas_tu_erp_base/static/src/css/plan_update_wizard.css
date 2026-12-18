@@ -1,0 +1,406 @@
+.xas_plan_update_wizard .o_field_radio[name="xas_payment_method"] .o_radio_item {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding-left: 0;
+}
+
+.xas_plan_update_wizard .o_field_radio[name="xas_payment_method"] .o_radio_input {
+    float: none;
+    flex-shrink: 0;
+    margin: 0;
+    align-self: center;
+}
+
+.xas_plan_update_wizard .o_field_radio[name="xas_payment_method"] .o_radio_input[data-value="mercado_pago_checkout"] + label,
+.xas_plan_update_wizard .o_field_radio[name="xas_payment_method"] .o_radio_input[data-value="mercado_pago_subscription"] + label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0;
+}
+
+.xas_plan_update_wizard .o_field_radio[name="xas_payment_method"] .o_radio_input[data-value="mercado_pago_checkout"] + label::before,
+.xas_plan_update_wizard .o_field_radio[name="xas_payment_method"] .o_radio_input[data-value="mercado_pago_subscription"] + label::before {
+    content: "";
+    flex: 0 0 2.5rem;
+    width: 2.5rem;
+    height: 2.15rem;
+    background: url("/point_of_sale/static/img/providers/mercado_pago.png") center / contain no-repeat;
+}
+
+.xas_plan_update_wizard .xas_plan_step {
+    padding: 0.75rem 0.5rem 1.5rem;
+}
+
+.xas_plan_update_wizard .xas_plan_step_title {
+    margin-bottom: 1.5rem;
+    color: #172033;
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-align: center;
+}
+
+.xas_plan_update_wizard .xas_billing_period_toggle {
+    display: flex;
+    justify-content: center;
+    margin: 0 auto 0.5rem;
+}
+
+.xas_plan_update_wizard .xas_odoo_pricing_switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 24px;
+    border: 1px solid #b7eadf;
+    border-radius: 14px;
+    background: #effbf8;
+    color: #172033;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+}
+
+.xas_plan_update_wizard .xas_odoo_pricing_switch input {
+    appearance: none;
+    flex: 0 0 56px;
+    width: 56px;
+    height: 28px;
+    margin: 0;
+    padding: 0;
+    border: 1.75px solid #401BA6;
+    border-radius: 56px;
+    background-color: #fff;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='%237B61D6'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-size: contain;
+    background-position: left center;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.xas_plan_update_wizard .xas_odoo_pricing_switch input:checked {
+    border-color: #401BA6;
+    background-position: right center;
+}
+
+.xas_plan_update_wizard .xas_odoo_pricing_switch input:focus-visible {
+    outline: 2px solid #401BA6;
+    outline-offset: 3px;
+}
+
+.xas_plan_update_wizard .xas_recurring_authorization {
+    display: flex;
+    max-width: 760px;
+    align-items: flex-start;
+    gap: 0.85rem;
+    margin: 0 auto 0.75rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid #b7eadf;
+    border-radius: 12px;
+    background: #effbf8;
+    box-shadow: 0 8px 18px rgba(20, 31, 51, 0.08);
+}
+
+.xas_plan_update_wizard .xas_recurring_authorization .o_field_boolean {
+    flex: 0 0 auto;
+    margin-top: 0.2rem;
+}
+
+.xas_plan_update_wizard .xas_recurring_copy label {
+    margin: 0;
+    color: #172033;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.xas_plan_update_wizard .xas_recurring_copy p {
+    margin: 0.25rem 0 0;
+    color: #5f6b7a;
+    line-height: 1.45;
+}
+
+.xas_plan_update_wizard .xas_plan_grid {
+    width: 100%;
+}
+
+/* The global kanban scroll padding is only for full-page views, not this wizard. */
+html body .xas_plan_update_wizard .xas_plan_grid .o_kanban_renderer {
+    min-height: 0;
+    padding-bottom: 1.25rem !important;
+    box-sizing: border-box;
+}
+
+.xas_plan_update_wizard .o_kanban_renderer.xas_plan_grid {
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: stretch;
+    gap: 1.5rem;
+    justify-content: flex-start;
+    padding: 0.5rem 0.25rem 1.25rem;
+    overflow-x: hidden;
+    overflow-y: hidden;
+    background: transparent;
+}
+
+/* Odoo adds ghost records to fill a kanban row; they must not create a blank row here. */
+.xas_plan_update_wizard .xas_plan_grid .o_kanban_ghost {
+    display: none;
+}
+
+.xas_plan_update_wizard .o_kanban_record {
+    display: flex;
+    flex: 0 0 calc((100% - 3rem) / 3);
+    min-width: 300px;
+    max-width: 440px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+}
+
+.xas_plan_update_wizard .xas_plan_card {
+    position: relative;
+    display: flex;
+    width: 100%;
+    height: 100%;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e6e9ee;
+    border-radius: 0 0 14px 14px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(20, 31, 51, 0.12);
+}
+
+.xas_plan_update_wizard .xas_plan_discount_ribbon {
+    position: absolute;
+    top: 1.25rem;
+    right: -2.8rem;
+    z-index: 1;
+    width: 11rem;
+    padding: 0.4rem 0;
+    transform: rotate(35deg);
+    background: #d9ad31;
+    box-shadow: 0 3px 8px rgba(20, 31, 51, 0.2);
+    color: #172033;
+    font-size: 0.9rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.xas_plan_update_wizard .xas_plan_discount_ribbon:has(.xas_no_discount) {
+    background: #e1e6ee;
+    color: #526071;
+}
+
+.xas_plan_update_wizard .xas_plan_card_accent {
+    height: 10px;
+    background: var(--xas-plan-color, #20c8ad);
+}
+
+.xas_plan_update_wizard .xas_plan_card_body {
+    display: grid;
+    min-width: 0;
+    height: 100%;
+    min-height: 720px;
+    grid-template-rows: 5rem 7rem 3.5rem 6rem minmax(10rem, 1fr) auto;
+    padding: 2rem 2.25rem 2.25rem;
+    container-type: inline-size;
+}
+
+.xas_plan_update_wizard .xas_plan_card_body:has(.xas_plan_annual_value) {
+    grid-template-rows: 5rem 7rem 3.5rem 8rem 6rem minmax(10rem, 1fr) auto;
+}
+
+.xas_plan_update_wizard .xas_plan_annual_value {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 0.25rem;
+    height: 8rem;
+    margin: 0;
+    padding: 0.8rem;
+    border: 1px solid color-mix(in srgb, var(--xas-plan-color, #20c8ad) 35%, white);
+    border-radius: 12px;
+    background: color-mix(in srgb, var(--xas-plan-color, #20c8ad) 10%, white);
+    color: #172033;
+    text-align: center;
+}
+
+.xas_plan_update_wizard .xas_plan_annual_value strong {
+    color: var(--xas-plan-color, #20c8ad);
+    font-size: 1.3rem;
+}
+
+.xas_plan_update_wizard .xas_plan_annual_value strong .o_field_widget,
+.xas_plan_update_wizard .xas_plan_annual_value strong span {
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.xas_plan_update_wizard .xas_plan_annual_value > span {
+    font-size: 0.85rem;
+    line-height: 1.35;
+}
+
+.xas_plan_update_wizard .xas_plan_name {
+    display: flex;
+    align-items: flex-start;
+    margin: 0;
+    color: #172033;
+    font-size: 2rem;
+    font-weight: 750;
+}
+
+.xas_plan_update_wizard .xas_plan_price {
+    display: grid;
+    min-width: 0;
+    grid-template-columns: 1fr;
+    color: var(--xas-plan-color, #20c8ad);
+    line-height: 1;
+    align-content: center;
+}
+
+.xas_plan_update_wizard .xas_plan_currency {
+    display: block;
+    margin-bottom: 0.15rem;
+    font-size: 1.15rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.xas_plan_update_wizard .xas_plan_amount {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    font-size: clamp(2.55rem, 16cqw, 4.75rem);
+    font-weight: 700;
+    letter-spacing: -0.08em;
+    line-height: 1.05;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.xas_plan_update_wizard .xas_plan_decimals {
+    margin-top: 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.xas_plan_update_wizard .xas_plan_price_note {
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    margin: 0;
+    color: #6b7280;
+    text-align: center;
+}
+
+.xas_plan_update_wizard .xas_plan_features {
+    min-width: 0;
+    color: #273043;
+    font-size: 1.05rem;
+}
+
+.xas_plan_update_wizard .xas_plan_description {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.xas_plan_update_wizard .xas_plan_features ul,
+.xas_plan_update_wizard .xas_plan_features ol {
+    margin: 0;
+    padding-left: 1.35rem;
+}
+
+.xas_plan_update_wizard .xas_plan_features li {
+    margin-bottom: 0.65rem;
+}
+
+.xas_plan_update_wizard .xas_plan_features p {
+    margin-bottom: 0.8rem;
+}
+
+.xas_plan_update_wizard .xas_plan_features .fa {
+    margin-right: 0.4rem;
+    color: var(--xas-plan-color, #20c8ad);
+}
+
+.xas_plan_update_wizard .xas_plan_select_button {
+    width: 100%;
+    min-height: 58px;
+    align-self: end;
+    margin-top: 1.5rem;
+    border-color: #76506f;
+    background: #76506f;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.xas_plan_update_wizard .xas_plan_select_button:hover,
+.xas_plan_update_wizard .xas_plan_select_button:focus {
+    border-color: #61415b;
+    background: #61415b;
+}
+
+.xas_plan_update_wizard .xas_plan_unavailable {
+    align-self: end;
+    margin: 1.5rem 0 0;
+    padding: 0.85rem;
+    border-radius: 10px;
+    background: #f3f4f6;
+    color: #6b7280;
+    font-weight: 650;
+    text-align: center;
+}
+
+@media (max-width: 575.98px) {
+    .xas_plan_update_wizard .xas_plan_step { padding-inline: 0; }
+    .xas_plan_update_wizard .xas_recurring_authorization {
+        gap: 0.65rem;
+        margin-bottom: 1rem;
+        padding: 0.8rem 0.9rem;
+    }
+
+    .xas_plan_update_wizard .xas_recurring_copy p {
+        font-size: 0.85rem;
+        line-height: 1.35;
+    }
+
+    .xas_plan_update_wizard .o_kanban_renderer.xas_plan_grid {
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+    }
+    .xas_plan_update_wizard .o_kanban_record {
+        flex-basis: 88%;
+        min-width: 270px;
+        scroll-snap-align: center;
+    }
+
+    .xas_plan_update_wizard .xas_plan_card_body {
+        min-height: 580px;
+        grid-template-rows: 4.5rem 6rem 3.5rem 6rem minmax(9rem, 1fr) auto;
+        padding: 1.5rem;
+    }
+
+    .xas_plan_update_wizard .xas_plan_name {
+        font-size: 1.65rem;
+    }
+
+    .xas_plan_update_wizard .xas_plan_amount {
+        font-size: clamp(2.75rem, 18vw, 4.5rem);
+    }
+}
+
+@media (min-width: 576px) and (max-width: 1100px) {
+    .xas_plan_update_wizard .o_kanban_renderer.xas_plan_grid {
+        flex-wrap: wrap;
+        overflow-x: visible;
+    }
+
+    .xas_plan_update_wizard .o_kanban_record {
+        flex: 1 1 320px;
+        max-width: none;
+    }
+}

@@ -1,0 +1,63 @@
+<odoo>
+    <record id="provider_limits_settings" model="ir.ui.view">
+        <field name="name">xas.ai.provider.limits.settings</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="agent_settings"/>
+        <field name="arch" type="xml">
+            <xpath expr="//setting[field[@name='xas_ai_limit']]" position="attributes">
+                <attribute name="string">Cuota interna de TU ERP</attribute>
+            </xpath>
+            <xpath expr="//setting[field[@name='xas_ai_limit']]" position="inside">
+                <div class="text-muted">Consultas por usuario en 24 horas. Es independiente de los límites de Groq.</div>
+            </xpath>
+            <xpath expr="//block[@name='xas_provider_configuration']" position="after">
+                <block title="Consumo y disponibilidad de Groq">
+                    <div class="col-12 px-4 py-3 xas_provider_settings">
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            <button name="action_refresh_provider_metrics" type="object" string="Actualizar indicadores" icon="fa-refresh" class="btn btn-outline-primary"/>
+                            <button name="action_probe_provider_limits" type="object" string="Consultar disponibilidad" icon="fa-signal" class="btn btn-primary" confirm="Se enviará una prueba breve a Groq y consumirá cuota. Con cambio automático activo puede intentar el principal y hasta dos alternativas autorizadas. Guarda primero los ajustes."/>
+                            <button name="action_open_provider_events" type="object" string="Ver historial técnico" icon="fa-history" class="btn btn-outline-secondary"/>
+                        </div>
+                        <p class="text-muted">Guarda los ajustes antes de consultar. Actualizar indicadores no consume cuota; consultar disponibilidad sí envía una prueba breve. Los datos anteriores a esta actualización no están registrados.</p>
+                        <field name="xas_ai_provider_dashboard" nolabel="1" widget="html" readonly="1" class="w-100"/>
+                    </div>
+                </block>
+                <block title="Alternativas por falta de cuota">
+                    <setting string="Cambio automático opcional" help="Sólo ante cuota agotada; nunca para errores de clave, permisos, configuración o límites globales de cuenta.">
+                        <field name="xas_ai_auto_fallback"/>
+                        <div class="text-muted">El modelo principal guardado no cambia. Se vuelve a intentar cuando termine su espera. Máximo dos alternativas por consulta, con la misma clave y organización; no se habilita facturación ni se rotan cuentas.</div>
+                    </setting>
+                    <div class="col-12 px-4 pb-4">
+                        <p>Confirma chat/JSON y la cuota gratuita de cada modelo antes de autorizarlo. Un número menor se intenta primero. Sólo se utilizan alternativas activas, confirmadas y autorizadas.</p>
+                        <field name="xas_ai_fallback_catalog_ids" nolabel="1" class="w-100" options="{'link': False, 'unlink': False, 'create': False, 'delete': False, 'no_open': True}">
+                            <list editable="bottom" create="0" delete="0" default_order="xas_fallback_sequence,name">
+                                <field name="xas_fallback_sequence"/>
+                                <field name="name" readonly="1"/>
+                                <field name="xas_chat_confirmed"/>
+                                <field name="xas_fallback_allowed"/>
+                            </list>
+                        </field>
+                    </div>
+                </block>
+            </xpath>
+        </field>
+    </record>
+    <record id="provider_event_list" model="ir.ui.view">
+        <field name="name">xas.ai.provider.event.list</field>
+        <field name="model">xas.ai.provider.event</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0" decoration-warning="xas_kind in ('quota','organization')">
+                <field name="create_date" string="Fecha de lectura"/>
+                <field name="xas_primary"/>
+                <field name="xas_model"/>
+                <field name="xas_fallback"/>
+                <field name="xas_status"/>
+                <field name="xas_kind" widget="badge"/>
+                <field name="xas_usage_reported"/>
+                <field name="xas_input_tokens" sum="Tokens de entrada"/>
+                <field name="xas_output_tokens" sum="Tokens de salida"/>
+                <field name="xas_blocked_until"/>
+            </list>
+        </field>
+    </record>
+</odoo>

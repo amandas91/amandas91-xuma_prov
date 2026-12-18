@@ -1,0 +1,33 @@
+<odoo>
+  <data noupdate="1">
+  <record id="xas_cron_refresh_license" model="ir.cron">
+    <field name="name">AS Shield: renovar permisos</field>
+    <field name="model_id" ref="model_xas_as_shield_license_client" />
+    <field name="state">code</field>
+    <field name="code">model._xas_cron_refresh()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">hours</field>
+    <field name="active" eval="True" />
+  </record>
+  </data>
+  <record id="xas_cron_download_release" model="ir.cron">
+    <field name="name">AS Shield: descargar entregas SFTP</field>
+    <field name="model_id" ref="model_xas_as_shield_license_client"/>
+    <field name="state">code</field>
+    <field name="code">model._xas_cron_download()</field>
+    <field name="interval_number">1</field>
+    <field name="interval_type">days</field>
+    <field name="numbercall">-1</field>
+    <field name="active" eval="True"/>
+  </record>
+  <record id="xas_cron_ensure_worker" model="ir.cron">
+    <field name="name">AS Shield: worker</field>
+    <field name="model_id" ref="model_xas_as_shield_license_client"/>
+    <field name="state">code</field>
+    <field name="code">model._xas_ensure_worker()</field>
+    <field name="interval_number">5</field>
+    <field name="interval_type">minutes</field>
+    <field name="numbercall">-1</field>
+    <field name="active" eval="True"/>
+  </record>
+</odoo>

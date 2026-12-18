@@ -1,0 +1,852 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* l10n_mx_cfdi_account
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: es_MX\n"
+"PO-Revision-Date: 2026-09-28 19:00-0600\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=n != 1;\n"
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_move.py:0
+msgid "- The product code has not been defined for the product %s\n"
+msgstr "- No se ha definido la clave de producto para %s\n"
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_move.py:0
+msgid "- The unit of measure has not been defined for the product %s\n"
+msgstr "- No se ha definido la clave de unidad de medida para %s\n"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.external_layout_bold
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.external_layout_standard
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.external_layout_striped
+msgid "<b>Folio:</b>"
+msgstr "<b>Folio:</b>"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.report_payment_receipt_document_cfdi
+msgid "<strong>Fecha de Factura:</strong>"
+msgstr "<strong>Fecha de Factura:</strong>"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.report_payment_receipt_document_cfdi
+msgid "<strong>Fecha de Nota de Crédito:</strong>"
+msgstr "<strong>Fecha de Nota de Crédito:</strong>"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.report_payment_receipt_document_cfdi
+msgid "<strong>Fecha de Recibo:</strong>"
+msgstr "<strong>Fecha de Recibo:</strong>"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.report_payment_receipt_document_cfdi
+msgid "<strong>Fecha:</strong>"
+msgstr "<strong>Fecha:</strong>"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.report_payment_receipt_document_cfdi
+msgid "<strong>Forma de Pago:</strong>"
+msgstr "<strong>Forma de Pago:</strong>"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.report_payment_receipt_document_cfdi
+msgid "<strong>Plazo de Pago:</strong>"
+msgstr "<strong>Plazo de Pago:</strong>"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_l10n_mx_cfdi_issuer__l10n_mx_edi_addenda
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_res_partner__l10n_mx_edi_addenda
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_res_users__l10n_mx_edi_addenda
+msgid "A view representing the addenda"
+msgstr "Vista que representa la addenda"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model,name:l10n_mx_cfdi_account.model_account_move_reversal
+msgid "Account Move Reversal"
+msgstr "Reversión de movimiento de cuenta"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.certificate_cancel_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.cfdi_invoice_generic_create_form
+msgid "Aceptar"
+msgstr "Aceptar"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_issuer__l10n_mx_edi_addenda
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_res_partner__l10n_mx_edi_addenda
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_res_users__l10n_mx_edi_addenda
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.view_partner_form_addenda
+msgid "Addenda"
+msgstr "Adenda"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_issuer__l10n_mx_edi_addenda_doc
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_res_partner__l10n_mx_edi_addenda_doc
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_res_users__l10n_mx_edi_addenda_doc
+msgid "Addenda Documentation"
+msgstr "Documentación de addenda"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_generic_invoice_create__year
+msgid "Año"
+msgstr "Año"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_bank_statement_line__cfdi_document_id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move__cfdi_document_id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_payment__cfdi_document_id
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.res_config_settings_view_form
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.view_account_payment_form_inherit
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.view_move_form
+msgid "CFDI"
+msgstr "CFDI"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_bank_statement_line__l10n_mx_cfdi_auto
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move__l10n_mx_cfdi_auto
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_payment__l10n_mx_cfdi_auto
+msgid "CFDI Automatico"
+msgstr "CFDI automático"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_dl_cfdi_files_wizard__cfdi_document_ids
+msgid "CFDI Documents"
+msgstr "Documentos CFDI"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_bank_statement_line__l10n_mx_cfdi_enabled
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move__l10n_mx_cfdi_enabled
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_payment__l10n_mx_cfdi_enabled
+msgid "CFDI Habilitado"
+msgstr "CFDI habilitado"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_bank_statement_line__cfdi_posted
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move__cfdi_posted
+msgid "CFDI Posted"
+msgstr "CFDI contabilizado"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_bank_statement_line__cfdi_document_state
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move__cfdi_document_state
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_payment__cfdi_document_state
+msgid "CFDI Status"
+msgstr "Estado del CFDI"
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/wizards/document_cancel.py:0
+msgid "CFDI cancellation"
+msgstr "Cancelación de CFDI"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_bank_statement_line__cfdi_data_in_attachments
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move__cfdi_data_in_attachments
+msgid "CFDI data in attachments"
+msgstr "Datos del CFDI en archivos adjuntos"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model,name:l10n_mx_cfdi_account.model_l10n_mx_cfdi_document
+msgid "CFDI document"
+msgstr "Documento CFDI"
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_move.py:0
+msgid "CFDI published"
+msgstr "CFDI publicado"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.download_cfdi_files_wizard_form
+msgid "CFDIs Encontrados"
+msgstr "CFDIs Encontrados"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.certificate_cancel_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.cfdi_invoice_generic_create_form
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.download_cfdi_files_wizard_form
+msgid "Cancelar"
+msgstr "Cancelar"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.actions.act_window,name:l10n_mx_cfdi_account.document_cancel_action
+msgid "Cancelar CFDI"
+msgstr "Cancelar CFDI"
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_move.py:0
+msgid "Cannot find the partner who emitted the certificate. RFC: %s"
+msgstr "No se encontró al emisor del comprobante. RFC: %s"
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_move.py:0
+msgid "Cannot find the receptor of the certificate. RFC: %s"
+msgstr "No se encontró al receptor del comprobante. RFC: %s"
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_move.py:0
+msgid ""
+"Cannot generate a credit note CFDI without related income CFDIs. Reconcile "
+"the credit note with the original invoice, or set Relation Type and Related "
+"CFDIs on the CFDI tab."
+msgstr "No se puede generar el CFDI de una nota de crédito sin relacionar CFDI de ingreso. Concilia la nota de crédito con la factura original o indica el tipo de relación y los CFDI relacionados en la pestaña CFDI."
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_move.py:0
+msgid "Cannot generate the CFDI:\n"
+msgstr "No se puede generar el CFDI:\n"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.view_move_form
+msgid "Cargar desde adjuntos"
+msgstr "Cargar desde adjuntos"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_document_cancel__certificate_ids
+msgid "Certificados"
+msgstr "Certificados"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model,name:l10n_mx_cfdi_account.model_l10n_mx_cfdi_account_document_cancel
+msgid "Certificate Cancel"
+msgstr "Cancelar certificado"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move_line__cfdi_discount
+msgid "Cfdi Discount"
+msgstr "Descuento del CFDI"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move_line__cfdi_price_unit
+msgid "Cfdi Price Unit"
+msgstr "Precio unitario del CFDI"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move_line__cfdi_subtotal
+msgid "Cfdi Subtotal"
+msgstr "Subtotal del CFDI"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.report_invoice_document
+msgid "Clave Prod. Serv."
+msgstr "Clave Prod. Serv."
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.report_invoice_document
+msgid "Clave Unidad"
+msgstr "Clave Unidad"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.report_payment_receipt_document_cfdi
+msgid "Comprobante de Pago"
+msgstr "Comprobante de Pago"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model,name:l10n_mx_cfdi_account.model_res_config_settings
+msgid "Config Settings"
+msgstr "Ajustes de configuración"
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_move.py:0
+msgid "Confirm the credit note before generating its CFDI."
+msgstr "Confirma la nota de crédito antes de generar su CFDI."
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model,name:l10n_mx_cfdi_account.model_res_partner
+msgid "Contact"
+msgstr "Contacto"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.actions.act_window,name:l10n_mx_cfdi_account.cfdi_invoice_generic_create_form_action
+msgid "Crear CFDI al Público en General"
+msgstr "Crear CFDI al Público en General"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_res_config_settings__l10n_mx_cfdi_auto
+msgid "Create CFDI on post"
+msgstr "Crear CFDI al contabilizar"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model,name:l10n_mx_cfdi_account.model_l10n_mx_cfdi_account_dl_cfdi_files_wizard
+msgid "Create ZIP file containing selected invoices CFDI"
+msgstr "Crear un archivo ZIP con los CFDI de las facturas seleccionadas"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model,name:l10n_mx_cfdi_account.model_l10n_mx_cfdi_account_generic_invoice_create
+msgid "Create a generic CFDI invoice"
+msgstr "Crear una factura CFDI genérica"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_dl_cfdi_files_wizard__create_uid
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_document_cancel__create_uid
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_generic_invoice_create__create_uid
+msgid "Created by"
+msgstr "Creado por"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_dl_cfdi_files_wizard__create_date
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_document_cancel__create_date
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_generic_invoice_create__create_date
+msgid "Created on"
+msgstr "Creado el"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.download_cfdi_files_wizard_form
+msgid "Descargar"
+msgstr "Descargar"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.actions.act_window,name:l10n_mx_cfdi_account.download_cfdi_files_wizard
+msgid "Descargar CFDIs"
+msgstr "Descargar CFDIs"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move__display_name
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move_line__display_name
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move_reversal__display_name
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_partial_reconcile__display_name
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_payment__display_name
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_payment_register__display_name
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_tax__display_name
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_ir_ui_view__display_name
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_dl_cfdi_files_wizard__display_name
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_document_cancel__display_name
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_generic_invoice_create__display_name
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_document__display_name
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_res_partner__display_name
+msgid "Display Name"
+msgstr "Nombre en pantalla"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_bank_statement_line__related_cert_ids
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move__related_cert_ids
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_payment__related_cert_ids
+msgid "Documentos"
+msgstr "Documentos"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_bank_statement_line__issuer_id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move__issuer_id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_generic_invoice_create__issuer_id
+msgid "Emisor"
+msgstr "Emisor"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.res_config_settings_view_form
+msgid "Enable Auto CFDI"
+msgstr "Activar CFDI automático"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_account_bank_statement_line__l10n_mx_cfdi_enabled
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_account_move__l10n_mx_cfdi_enabled
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_account_payment__l10n_mx_cfdi_enabled
+msgid "Enable CFDI for this company."
+msgstr "Activa CFDI para esta compañía."
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.res_config_settings_view_form
+msgid ""
+"Enable to automatically create CFDI invoices when validating an invoice."
+msgstr "Actívalo para crear automáticamente el CFDI al validar una factura."
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_account_bank_statement_line__l10n_mx_cfdi_auto
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_account_move__l10n_mx_cfdi_auto
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_account_payment__l10n_mx_cfdi_auto
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_res_config_settings__l10n_mx_cfdi_auto
+msgid "Enable to automatically sign CFDI when validating invoices."
+msgstr "Actívalo para timbrar automáticamente el CFDI al validar facturas."
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_payment.py:0
+msgid ""
+"Error al emitir CFDI tipo Comprobante de Pago. La factura %s no tiene CFDI"
+msgstr "Error al emitir CFDI tipo Comprobante de Pago. La factura %s no tiene CFDI"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.external_layout_bold
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.external_layout_standard
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.external_layout_striped
+msgid "Este documento es una representación impresa de un CFDI"
+msgstr "Este documento es una representación impresa de un CFDI"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_account_bank_statement_line__cfdi_document_relations
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_account_move__cfdi_document_relations
+msgid ""
+"Existing CFDIs to relate when issuing this invoice CFDI (e.g. substitution "
+"after cancellation)."
+msgstr "CFDI existentes que se relacionarán al emitir esta factura (por ejemplo, al sustituir un CFDI cancelado)."
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.download_cfdi_files_wizard_form
+msgid "Factura"
+msgstr "Factura"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_document__related_invoice_id
+msgid "Factura relacionada"
+msgstr "Factura relacionada"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_dl_cfdi_files_wizard__invoice_ids
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_generic_invoice_create__move_ids
+msgid "Facturas"
+msgstr "Facturas"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_document_cancel__related_invoices
+msgid "Facturas Relacionadas"
+msgstr "Facturas Relacionadas"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_generic_invoice_create__date
+msgid "Fecha"
+msgstr "Fecha"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.certificate_cancel_wizard_form
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.report_payment_receipt_document_cfdi
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.view_move_form
+msgid "Folio"
+msgstr "Folio"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_bank_statement_line__cfdi_document_name
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move__cfdi_document_name
+msgid "Folio CFDI"
+msgstr "Folio CFDI"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_payment_register__payment_form_id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_generic_invoice_create__payment_form_id
+msgid "Forma de Pago"
+msgstr "Forma de Pago"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_bank_statement_line__payment_form_id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move__payment_form_id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_payment__payment_form_id
+msgid "Forma de pago"
+msgstr "Forma de pago"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.view_account_payment_form_inherit
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.view_move_form
+msgid "Generar CFDI"
+msgstr "Generar CFDI"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_l10n_mx_cfdi_issuer__l10n_mx_edi_addenda_doc
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_res_partner__l10n_mx_edi_addenda_doc
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_res_users__l10n_mx_edi_addenda_doc
+msgid ""
+"How should be done the addenda for this customer (try to put human readable "
+"information here to help the invoice people to fill properly the fields in "
+"the invoice)"
+msgstr "Indica cómo debe elaborarse la addenda de este cliente, con instrucciones claras para que el personal de facturación complete sus campos."
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move__id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move_line__id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move_reversal__id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_partial_reconcile__id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_payment__id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_payment_register__id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_tax__id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_ir_ui_view__id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_dl_cfdi_files_wizard__id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_document_cancel__id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_generic_invoice_create__id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_document__id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_res_config_settings__id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_res_partner__id
+msgid "ID"
+msgstr "ID"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_ir_ui_view__l10n_mx_edi_addenda_flag
+msgid "If True, the view is an addenda for the Mexican EDI invoicing."
+msgstr "Si se activa, esta vista representa una addenda para la facturación electrónica mexicana."
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.report_payment_receipt_document_cfdi
+msgid "Importe Pagado"
+msgstr "Importe Pagado"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.report_payment_receipt_document_cfdi
+msgid "Impuestos"
+msgstr "Impuestos"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.cfdi_invoice_generic_create_form
+msgid "Impuestos no incluidos"
+msgstr "Impuestos no incluidos"
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/wizards/create_cfdi_publico_en_general.py:0
+msgid "Invoice %s already has a published CFDI."
+msgstr "La factura %s ya tiene un CFDI publicado."
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/wizards/create_cfdi_publico_en_general.py:0
+msgid "Invoice %s is not posted."
+msgstr "La factura %s no está contabilizada."
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/cfdi_document.py:0
+msgid "Invoice name does not contain a numeric postfix."
+msgstr "El nombre de la factura no contiene un número al final."
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_ir_ui_view__l10n_mx_edi_addenda_flag
+msgid "Is an addenda?"
+msgstr "¿Es una addenda?"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model,name:l10n_mx_cfdi_account.model_account_move
+msgid "Journal Entry"
+msgstr "Asiento contable"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model,name:l10n_mx_cfdi_account.model_account_move_line
+msgid "Journal Item"
+msgstr "Apunte contable"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_issuer__l10n_mx_edi_addenda_is_readonly
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_res_partner__l10n_mx_edi_addenda_is_readonly
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_res_users__l10n_mx_edi_addenda_is_readonly
+msgid "L10N Mx Edi Addenda Is Readonly"
+msgstr "La addenda EDI mexicana es de solo lectura"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_dl_cfdi_files_wizard__write_uid
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_document_cancel__write_uid
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_generic_invoice_create__write_uid
+msgid "Last Updated by"
+msgstr "Última actualización por"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_dl_cfdi_files_wizard__write_date
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_document_cancel__write_date
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_generic_invoice_create__write_date
+msgid "Last Updated on"
+msgstr "Última actualización el"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.view_l10n_mx_edi_ir_ui_view_form_inherit
+msgid "MX parameters"
+msgstr "Parámetros de México"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_generic_invoice_create__meses_id
+msgid "Mes"
+msgstr "Mes"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_generic_invoice_create__payment_method_id
+msgid "Metodo de Pago"
+msgstr "Metodo de Pago"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_bank_statement_line__payment_method_id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move__payment_method_id
+msgid "Método de pago"
+msgstr "Método de pago"
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_move.py:0
+msgid "No XML attachment found for this invoice."
+msgstr "No se encontró un XML adjunto para esta factura."
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/wizards/document_cancel.py:0
+msgid "No published CFDI was cancelled."
+msgstr "No se canceló ningún CFDI publicado."
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_document__related_payment_id
+msgid "Pago relacionado"
+msgstr "Pago relacionado"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.report_payment_receipt_document_cfdi
+msgid "Parcialidad"
+msgstr "Parcialidad"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model,name:l10n_mx_cfdi_account.model_account_partial_reconcile
+msgid "Partial Reconcile"
+msgstr "Conciliación parcial"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model,name:l10n_mx_cfdi_account.model_account_payment_register
+msgid "Pay"
+msgstr "Pagar"
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_payment.py:0
+msgid ""
+"Payment form (Forma de pago) is required to generate a payment CFDI "
+"(complemento de pago)."
+msgstr "Se requiere la forma de pago para generar el CFDI de pago (complemento de pago)."
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model,name:l10n_mx_cfdi_account.model_account_payment
+msgid "Payments"
+msgstr "Pagos"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_generic_invoice_create__periodicity_id
+msgid "Periodicity"
+msgstr "Periodicidad"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.report_invoice_document
+msgid "Precio Unitario"
+msgstr "Precio Unitario"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.report_invoice_document
+msgid "RFC"
+msgstr "RFC"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_document_cancel__cancel_reason_id
+msgid "Razón"
+msgstr "Razón"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_bank_statement_line__receiver_id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move__receiver_id
+msgid "Receptor"
+msgstr "Receptor"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_document_cancel__replacement_certificate_id
+msgid "Reemplazo"
+msgstr "Reemplazo"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_bank_statement_line__cfdi_document_relations
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move__cfdi_document_relations
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.view_move_form
+msgid "Related CFDIs"
+msgstr "CFDI relacionados"
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_move.py:0
+msgid "Related CFDIs must be published and have a UUID: %s"
+msgstr "Los CFDI relacionados deben estar publicados y tener UUID: %s"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_bank_statement_line__cfdi_document_relation_type
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move__cfdi_document_relation_type
+msgid "Relation Type"
+msgstr "Tipo de relación"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.view_move_form
+msgid "Requerido"
+msgstr "Requerido"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_bank_statement_line__cfdi_required
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move__cfdi_required
+msgid "Requiere CFDI"
+msgstr "Requiere CFDI"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_document_cancel__requires_replacement
+msgid "Requires Replacement"
+msgstr "Requiere sustitución"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_generic_invoice_create__fiscal_regime_id
+msgid "Régimen Fiscal"
+msgstr "Régimen Fiscal"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_account_bank_statement_line__cfdi_document_relation_type
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_account_move__cfdi_document_relation_type
+msgid "SAT catalog c_TipoRelacion for CfdiRelacionados."
+msgstr "Catálogo c_TipoRelacion del SAT para CFDI relacionados."
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.report_payment_receipt_document_cfdi
+msgid "Saldo Anterior"
+msgstr "Saldo Anterior"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.report_payment_receipt_document_cfdi
+msgid "Saldo Insoluto"
+msgstr "Saldo Insoluto"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.view_move_form
+msgid "Send"
+msgstr "Enviar"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.certificate_cancel_wizard_form
+msgid "Simular operación"
+msgstr "Simular operación"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_document_cancel__simulate_operation
+msgid "Simulate Operation"
+msgstr "Simular operación"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,help:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_document_cancel__simulate_operation
+msgid "Simulate the cancel operation without sending the request to the SAT"
+msgstr "Simula la cancelación sin enviar la solicitud al SAT."
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.account_view_account_invoice_filter_cfdi
+msgid "Sin CFDI"
+msgstr "Sin CFDI"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_document_cancel__single_cancel
+msgid "Single Cancel"
+msgstr "Cancelación individual"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model,name:l10n_mx_cfdi_account.model_account_tax
+msgid "Tax"
+msgstr "Impuesto"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.external_layout_bold
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.external_layout_boxed
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.external_layout_standard
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.external_layout_striped
+msgid "Tel:"
+msgstr "Tel.:"
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_move.py:0
+msgid "The CFDI has been published."
+msgstr "El CFDI se publicó."
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_payment.py:0
+msgid "The payment already has a related CFDI."
+msgstr "El pago ya tiene un CFDI relacionado."
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_payment.py:0
+msgid "The payment is not fully reconciled."
+msgstr "El pago no está conciliado por completo."
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_move.py:0
+msgid "The tax code for tax %s is not defined."
+msgstr "No se ha definido la clave del impuesto %s."
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.cfdi_invoice_generic_create_form
+msgid "Total"
+msgstr "Total"
+
+#. module: l10n_mx_cfdi_account
+#: model_terms:ir.ui.view,arch_db:l10n_mx_cfdi_account.report_payment_receipt_document_cfdi
+msgid "UUID"
+msgstr "UUID"
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/cfdi_document.py:0
+msgid "Unable to determine the origin document name."
+msgstr "No se pudo determinar el nombre del documento de origen."
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_bank_statement_line__cfdi_use_id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_move__cfdi_use_id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_account_payment__cfdi_use_id
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_generic_invoice_create__cfdi_use_id
+msgid "Uso de CFDI"
+msgstr "Uso de CFDI"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model,name:l10n_mx_cfdi_account.model_ir_ui_view
+msgid "View"
+msgstr "Vista"
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_issuer__l10n_mx_edi_addenda_name
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_res_partner__l10n_mx_edi_addenda_name
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_res_users__l10n_mx_edi_addenda_name
+msgid "View Name"
+msgstr "Ver nombre"
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_payment.py:0
+msgid "You can only create customer payments."
+msgstr "Sólo se pueden crear pagos de clientes."
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_move.py:0
+msgid "You cannot generate a CFDI for a credit note with a pending amount."
+msgstr "No se puede generar un CFDI para una nota de crédito con un importe pendiente."
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/wizards/account_payment_register.py:0
+msgid ""
+"You cannot register a partial payment against an invoice with a CFDI and PUE"
+" as the payment method."
+msgstr "No se puede registrar un pago parcial de una factura con CFDI y método de pago PUE."
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_move.py:0
+msgid "You must add at least one related CFDI when a relation type is set."
+msgstr "Debes agregar al menos un CFDI relacionado cuando se indique un tipo de relación."
+
+#. module: l10n_mx_cfdi_account
+#. odoo-python
+#: code:addons/l10n_mx_cfdi_account/models/account_move.py:0
+msgid "You must set a relation type when related CFDIs are selected."
+msgstr "Debes indicar un tipo de relación cuando se seleccionen CFDI relacionados."
+
+#. module: l10n_mx_cfdi_account
+#: model:ir.model.fields,field_description:l10n_mx_cfdi_account.field_l10n_mx_cfdi_account_dl_cfdi_files_wizard__zip_file
+msgid "Zip File"
+msgstr "Archivo ZIP"

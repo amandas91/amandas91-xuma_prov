@@ -1,0 +1,64 @@
+<odoo>
+  <record id="xas_view_package_form" model="ir.ui.view">
+    <field name="name">xas.as.shield.package.form</field>
+    <field name="model">xas.as.shield.package</field>
+    <field name="arch" type="xml">
+      <form string="Ofuscar módulos para Odoo 17">
+        <header>
+          <button name="xas_action_build" type="object" string="Ofuscar y preparar descarga" class="oe_highlight" invisible="xas_output"/>
+          <button name="xas_action_publish" type="object" string="Publicar por SFTP" class="oe_highlight" invisible="not xas_output or not xas_project_id or xas_published_filename"/>
+        </header>
+        <sheet>
+          <div invisible="xas_output" class="mb-4">
+            <h2 class="mb-2">Prepara tu entrega</h2>
+            <p class="text-muted mb-0">Selecciona el proyecto y carga un ZIP con los módulos completos.</p>
+          </div>
+          <group invisible="xas_output">
+            <field name="xas_project_id" required="1" options="{'no_create': True}"/>
+            <field name="xas_upload" filename="xas_filename"/>
+            <field name="xas_filename" invisible="1"/>
+          </group>
+          <p invisible="xas_output" class="text-muted mb-0">ZIP de hasta 50 MB, 100 módulos y 250 MB descomprimidos.</p>
+          <div invisible="not xas_output" class="xas_package_result">
+            <div class="xas_package_intro">
+              <span class="fa fa-check-circle" aria-hidden="true"/>
+              <div>
+                <h2 class="mb-1">Entrega protegida lista</h2>
+                <p class="text-muted mb-0">Odoo 17 · CPython 3.11</p>
+              </div>
+            </div>
+            <div class="xas_package_details">
+              <div class="xas_package_panel">
+                <h3 class="h6 mb-2">Descargar ZIP protegido</h3>
+                <field name="xas_output" filename="xas_output_filename" readonly="1"/>
+                <field name="xas_output_filename" invisible="1"/>
+              </div>
+              <div class="xas_package_panel">
+                <h3 class="h6 mb-2">Publicación SFTP</h3>
+                <p invisible="xas_published_filename or not xas_project_id" class="text-muted mb-0">
+                  Pulsa Publicar por SFTP para agregar esta entrega al historial.
+                </p>
+                <p invisible="xas_published_filename or xas_project_id" class="text-muted mb-0">
+                  Selecciona un proyecto para publicar la entrega.
+                </p>
+                <p invisible="not xas_published_filename" class="mb-1">Entrega publicada</p>
+                <field name="xas_published_filename" readonly="1" invisible="not xas_published_filename"/>
+              </div>
+            </div>
+            <div class="xas_package_summary" invisible="not xas_summary">
+              <h3 class="h6 mb-2">Contenido de la entrega</h3>
+              <field name="xas_summary" readonly="1"/>
+            </div>
+          </div>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="xas_action_package" model="ir.actions.act_window">
+    <field name="name">Ofuscar módulos · Odoo 17</field>
+    <field name="res_model">xas.as.shield.package</field>
+    <field name="view_mode">form</field>
+    <field name="target">current</field>
+  </record>
+  <menuitem id="xas_menu_package" name="Ofuscar módulos" parent="xas_menu_shield_root" action="xas_action_package" groups="base.group_system" sequence="20"/>
+</odoo>

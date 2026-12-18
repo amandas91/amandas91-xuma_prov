@@ -1,0 +1,18 @@
+[Unit]
+Description=AS Shield SFTP de entregas
+After=network.target postgresql.service
+
+[Service]
+User=as_shield_sftp
+SupplementaryGroups=odoo19
+Environment=PGDATABASE=ADMIN_TU_ERP
+Environment=PGUSER=as_shield_sftp
+ExecStart=/opt/odoo/odoo19/odoo19-venv/bin/python3 /opt/odoo/odoo19/tuerp/tools/as_shield/deploy/xas_sftp_server.py --listen 0.0.0.0 --port 2222 --root /var/lib/xas-shield-releases --host-key /etc/as-shield-sftp/ssh_host_ed25519_key
+Restart=on-failure
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+
+[Install]
+WantedBy=multi-user.target

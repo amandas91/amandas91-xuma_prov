@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_cfdi_spanish" model="ir.ui.view">
+        <field name="name">res.partner.form.cfdi.spanish.tu.erp</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="l10n_mx_cfdi_account.view_partner_form_addenda"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='CFDI']" position="attributes">
+                <attribute name="string">Datos fiscales CFDI</attribute>
+            </xpath>
+            <xpath expr="//page[@name='CFDI']//field[@name='tax_regime']" position="attributes">
+                <attribute name="string">Régimen fiscal</attribute>
+            </xpath>
+            <xpath expr="//page[@name='CFDI']//field[@name='cfdi_use_id']" position="attributes">
+                <attribute name="string">Uso de CFDI</attribute>
+            </xpath>
+            <xpath expr="//page[@name='CFDI']//field[@name='payment_method_id']" position="attributes">
+                <attribute name="string">Método de pago</attribute>
+            </xpath>
+            <xpath expr="//page[@name='CFDI']//field[@name='payment_form_id']" position="attributes">
+                <attribute name="string">Forma de pago</attribute>
+            </xpath>
+            <xpath expr="//page[@name='CFDI']//field[@name='l10n_mx_edi_addenda']" position="attributes">
+                <attribute name="string">Adenda</attribute>
+            </xpath>
+            <xpath expr="//page[@name='CFDI']//field[@name='l10n_mx_edi_addenda_doc']" position="attributes">
+                <attribute name="string">Documento de adenda</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

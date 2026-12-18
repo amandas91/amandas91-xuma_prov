@@ -1,0 +1,38 @@
+<odoo>
+ <record id="view_premium_access" model="ir.ui.view">
+  <field name="name">xas.tuerp.premium.access.form</field><field name="model">xas.tuerp.premium.access</field>
+  <field name="arch" type="xml"><form string="Mi acceso premium" class="xas_premium_redemption_form">
+   <div class="xas_premium_coupon">
+    <div class="xas_premium_coupon_icon"><i class="fa fa-ticket" aria-hidden="true"/></div>
+    <span class="xas_premium_eyebrow" invisible="terms">PASO 1 DE 2 · CONSULTA TU CÓDIGO</span>
+    <span class="xas_premium_eyebrow" invisible="not terms">PASO 2 DE 2 · ACTIVA TU ACCESO</span>
+    <button name="action_back_to_code" type="object" string="Consultar otro código" icon="fa-arrow-left" class="btn-link" invisible="not terms"/>
+    <h1 invisible="terms">¡Tu siguiente nivel empieza aquí!</h1>
+    <h1 invisible="not terms">Confirma tu acceso premium</h1>
+    <p class="xas_premium_coupon_intro" invisible="terms">¿Tienes un código? Escríbelo o pégalo aquí para descubrir los beneficios de tu plan.</p>
+    <field name="terms" invisible="1"/><field name="reviewed_code" invisible="1"/>
+    <div class="xas_premium_coupon_entry" invisible="terms">
+     <label for="code" string="Tu código de acceso"/>
+     <field name="code" nolabel="1" placeholder="Ejemplo: PROMO2DIC" class="xas_premium_coupon_code"/>
+     <button name="action_review" type="object" string="Consultar mi código" icon="fa-arrow-right" class="btn-primary xas_premium_coupon_cta"/>
+    </div>
+    <div class="xas_premium_coupon_conditions" invisible="not summary"><field name="summary" nolabel="1"/></div>
+    <div class="xas_premium_replacement_warning" role="alert" invisible="not replacement_warning"><i class="fa fa-exclamation-triangle" aria-hidden="true"/><field name="replacement_warning" nolabel="1"/></div>
+    <div class="xas_premium_coupon_accept" invisible="not replacement_warning"><field name="accept_replacement" nolabel="1"/><label for="accept_replacement" string="Entiendo que reemplazaré mi plan y perderé los días actuales; no se acumulan al código"/></div>
+    <div class="xas_premium_coupon_accept" invisible="not terms">
+     <field name="accept_conditions" nolabel="1"/><label for="accept_conditions" string="Acepto las condiciones de uso diario de esta promoción"/>
+    </div>
+    <button name="action_redeem" type="object" string="Activar mi acceso premium" icon="fa-check" class="btn-primary xas_premium_coupon_cta" invisible="not terms"/>
+    <p class="xas_premium_coupon_hint" invisible="terms"><i class="fa fa-shield" aria-hidden="true"/> Primero verás el plan, su duración y las condiciones. Tú decides cuándo activarlo.</p>
+    <div class="xas_premium_note" invisible="terms"><i class="fa fa-calendar-check-o" aria-hidden="true"/> Cualquier usuario que inicie sesión evita la penalización de ese día. El día de activación está exento. Recibirás los detalles en tu correo de registro.</div>
+   </div>
+   <footer><button string="Ahora no" special="cancel" class="btn-secondary"/></footer>
+  </form></field>
+ </record>
+ <record id="view_preferences_premium" model="ir.ui.view">
+  <field name="name">res.users.preferences.premium</field><field name="model">res.users</field><field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+  <field name="arch" type="xml"><xpath expr="//group[@name='other_preferences']" position="inside"><div colspan="2" class="xas_premium_card" groups="base.group_system"><span class="xas_premium_eyebrow">TU ERP PREMIUM</span><h3>Tu código de acceso</h3><p>Activa tu promoción o consulta su vigencia.</p><button name="action_open_premium_access" type="object" string="Mi acceso premium" icon="fa-ticket" class="btn-primary"/></div></xpath></field>
+ </record>
+ <record id="action_premium_access" model="ir.actions.act_window"><field name="name">Mi acceso premium</field><field name="res_model">xas.tuerp.premium.access</field><field name="view_mode">form</field><field name="target">new</field></record>
+ <menuitem id="menu_premium_access" name="Mi acceso premium" parent="menu_config" action="action_premium_access" groups="base.group_system" sequence="15"/>
+</odoo>

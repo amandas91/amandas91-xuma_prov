@@ -1,0 +1,35 @@
+<templates xml:space="preserve">
+    <t t-name="xas_as_ai_agent.HelpTourControls">
+        <aside t-if="state.active" class="xas_help_controls" aria-label="Recorrido guiado TU ERP">
+            <div class="xas_help_controls_heading">
+                <span><i class="fa fa-map-signs me-2"/>Recorrido guiado</span>
+                <button type="button" t-on-click="() => this.guide.stop()" aria-label="Salir del recorrido"><i class="fa fa-times"/></button>
+            </div>
+            <div class="xas_help_controls_body" aria-live="polite">
+                <strong t-if="state.finished">Recorrido terminado</strong>
+                <strong t-elif="state.total">Paso <t t-esc="state.index + 1"/> de <t t-esc="state.total"/></strong>
+                <strong t-else="">Preparando recorrido</strong>
+                <p t-esc="state.content"/>
+                <div t-if="state.error" class="xas_help_controls_warning" t-esc="state.error"/>
+                <div t-elif="state.waiting and !state.loading" class="xas_help_controls_warning">
+                    Esperando a que se muestre el control. La guía continuará cuando termine de cargar la pantalla.
+                </div>
+                <div t-elif="state.missing" class="xas_help_controls_warning">
+                    <span t-if="state.ambiguous">Este selector coincide con varios controles. Corrige el paso en administración.</span>
+                    <span t-else="">El control aún no está visible. Si no abriste el menú del paso anterior, vuelve con Anterior y ábrelo. No necesitas activar herramientas de desarrollador.</span>
+                    <details t-if="state.reviewer"><summary>Detalles para revisión</summary><code t-esc="state.selector"/></details>
+                </div>
+                <small t-if="state.requiresAction and !state.waiting and !state.missing">Haz clic en el control resaltado de la aplicación. La guía avanzará automáticamente.</small>
+                <small t-else="">Las operaciones del sistema las realizas tú; la guía no guarda ni modifica datos automáticamente.</small>
+                <small t-if="state.draftReview">Revisión de borrador: omitir un paso sólo cambia la guía; no lo valida ni lo aprueba. Corrige los pasos en la tabla de administración y vuelve a abrir la prueba.</small>
+            </div>
+            <div class="xas_help_controls_actions">
+                <button type="button" t-on-click="() => this.guide.move(-1)" t-att-disabled="state.loading or state.finished or state.index === 0"><i class="fa fa-angle-left me-1"/>Anterior</button>
+                <button t-if="!state.requiresAction and !state.loading and !state.finished" type="button" class="xas_help_controls_next" t-on-click="() => this.guide.move(1)" t-att-disabled="!state.total or !state.canAdvance">Siguiente<i class="fa fa-angle-right ms-1"/></button>
+                <button t-if="state.draftReview and !state.loading and !state.finished" type="button" t-on-click="() => this.guide.move(1, true)">Omitir paso para revisión</button>
+                <button type="button" t-on-click="() => this.guide.restart()" t-att-disabled="state.loading"><i class="fa fa-repeat me-1"/>Reiniciar</button>
+                <button type="button" t-on-click="() => this.guide.stop()">Salir</button>
+            </div>
+        </aside>
+    </t>
+</templates>

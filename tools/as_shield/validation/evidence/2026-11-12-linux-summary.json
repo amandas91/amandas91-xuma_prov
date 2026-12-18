@@ -1,0 +1,346 @@
+{
+  "date": "2026-11-12",
+  "repository": "analytica-space/MLA",
+  "branch": "fix/as-shield-linux-validation",
+  "validated_code_commit": "f1a1000b265ed9fffd445fcc9fe04267bc7fdd44",
+  "overall_status": "success",
+  "unit_tests_passed": 39,
+  "linux_steps_passed": 17,
+  "generation_modules": 31,
+  "functional_modules": [
+    "xas_user_mass_group",
+    "mx_grupo_mla_company_logo"
+  ],
+  "synchronization": {
+    "status": "generated",
+    "commits": 3,
+    "published": false
+  },
+  "artifacts": [
+    {
+      "id": 13981289279,
+      "name": "as-shield-linux-validation",
+      "size_in_bytes": 272280,
+      "digest": "sha256:35279ce0067a2b59f8e1c7eeffd5e24fbfaffa4d647c13af9abae009527589cb",
+      "expires_at": "2026-12-12T20:37:15Z"
+    }
+  ],
+  "runs": [
+    {
+      "status": "failed",
+      "platform": "Linux-7.0.0-1017-azure-x86_64-with-glibc2.36",
+      "python": "3.11.11 (main, Apr  8 2025, 04:27:35) [GCC 12.2.0]",
+      "odoo_ref": "96359b03bae9dda0bb3732ed0e2a2d567142649f",
+      "source_sha": "cd6cd3deff01dcac3005353bc11068a3b8370c22",
+      "dependencies": {
+        "cryptography": "3.4.8",
+        "requests": "2.31.0",
+        "psycopg2": "2.9.5"
+      },
+      "modules": [
+        "xas_user_mass_group",
+        "mx_grupo_mla_company_logo"
+      ],
+      "steps": [
+        {
+          "name": "unit-tests",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "generate-all-real-modules",
+          "passed": true,
+          "count": 31
+        },
+        {
+          "name": "clean-validator-install",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "configure-synthetic-license",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "install-requires-online",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "clean-real-modules-install",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "real-behavior-and-persistence",
+          "passed": false,
+          "exit_code": 1
+        }
+      ],
+      "scope": "Odoo Community 17; servidor de licencias sintético",
+      "license_requests": 3,
+      "run_id": 43300217558,
+      "url": "https://github.com/analytica-space/MLA/actions/runs/43300217558",
+      "artifact_hash_count": 1377,
+      "evidence_sha256": {
+        "build-report.json": "ca5e370c52d2de56da1a8c8cbf9552f7cc7a64724155a12207312820f9f9e5d5",
+        "clean-real-modules-install.txt": "202e4963b2f587a4479bc730096e537bfb384f94e2c598c3c6d14fc0b9409eda",
+        "clean-validator-install.txt": "e90edb9a72b4826d96b4a0da6acdbf2849de5029aa4b26c112c5a06eebef8e5f",
+        "compose.txt": "53f0788c2f958881436fd35724678ed8250e8e657536dc13b62d7aafb57f4a93",
+        "configure-synthetic-license.txt": "159190ea92a0554ef369383b0a9c6d0aeeebab6e96817789725935e2336264fe",
+        "failure.txt": "c6b0dd791f398ddf3e5fc53699bfbe5666170efe2ce5b867d4f8436962e3c015",
+        "github-failed.txt": "90862266a38b8558568fd8f3e9aebcb6e6d870a0806c3665f73521a4678c4784",
+        "install-requires-online.txt": "5f838107b383c5744096be104fb103113a5875881daf00ef5ddbf73b73a5cda0",
+        "real-behavior-and-persistence.txt": "bdbf811c9b826aa324a9191d3fcd89bfbcd43ea5ed4d77e4638db3088984905d",
+        "result.json": "bb20af81479dc4b4ef2297451e2bb16e5bf074a5a55c63ec0995374fc39ad94d",
+        "unit-tests.txt": "1cc28dfe669b7370e21046a39580f8b9642b24a726f69c74a4facf021d1a59c2"
+      }
+    },
+    {
+      "status": "failed",
+      "platform": "Linux-7.0.0-1017-azure-x86_64-with-glibc2.36",
+      "python": "3.11.11 (main, Apr  8 2025, 04:27:35) [GCC 12.2.0]",
+      "odoo_ref": "96359b03bae9dda0bb3732ed0e2a2d567142649f",
+      "source_sha": "e7b7cf3c69de743e34a42e678aff9d7f66580d22",
+      "dependencies": {
+        "cryptography": "3.4.8",
+        "requests": "2.31.0",
+        "psycopg2": "2.9.5"
+      },
+      "modules": [
+        "xas_user_mass_group",
+        "mx_grupo_mla_company_logo"
+      ],
+      "steps": [
+        {
+          "name": "unit-tests",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "generate-all-real-modules",
+          "passed": true,
+          "count": 31
+        },
+        {
+          "name": "clean-validator-install",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "configure-synthetic-license",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "install-requires-online",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "clean-real-modules-install",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "real-behavior-and-persistence",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "update-real-modules",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "verify-update",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "offline-valid-lease",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "offline-install-with-valid-lease",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "expired-lease-real-method-and-field",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "online-renewal",
+          "passed": false,
+          "exit_code": 1
+        }
+      ],
+      "scope": "Odoo Community 17; servidor de licencias sintético",
+      "license_requests": 6,
+      "run_id": 43300853044,
+      "url": "https://github.com/analytica-space/MLA/actions/runs/43300853044",
+      "artifact_hash_count": 1377,
+      "evidence_sha256": {
+        "build-report.json": "4b78e85e50b7901347f20e4caac4bd250b4ae59dea7d1b9e8bad289bc739c6eb",
+        "clean-real-modules-install.txt": "20dc3599900b3ce7f75f5f3d5174e89332c61e9ab860c94919abd6bd552297bf",
+        "clean-validator-install.txt": "ff2ce64db938734614e74c2ca9489c7a795c35858035560704f3fef16b4cca5a",
+        "compose.txt": "e7d049ad2ce5df967282c6ffd471f9be9de4e802834f2559f39e81ca0d3d6106",
+        "configure-synthetic-license.txt": "44ade1c9eb5331d61364c3ead3dff5fb92098332bcf8a616f507d2818f56e8ec",
+        "expired-lease-real-method-and-field.txt": "6eaeab9881e24a32092d4e2aa05a06517c1ea85b1fe24cf2532e5efcbb308d28",
+        "failure.txt": "acada68de964fb6be79f0c4cd7677e8aec331fada19a324812f02d2849ed4695",
+        "install-requires-online.txt": "78d7f5e7754f37a70a9bc075e598bd4d0b06a35fa0122e667543485a6cf9d2ab",
+        "offline-install-with-valid-lease.txt": "f3856084bc624b1deab942da2be166d17186f5e83d68a030303429ec0baa4e2d",
+        "offline-valid-lease.txt": "be170a37f8a8a1ddcee0b86229198f31db61655eeeed8ff2e084fea4fc612183",
+        "online-renewal.txt": "5a44aee6e0c6c7d0af9e844d2a9ff1c7235b03190411054bc30bcfb8f4ae3bf5",
+        "real-behavior-and-persistence.txt": "508d30b110c74f835fdfbfb031d61ef3fbfaf070986933c09a4240054482dc13",
+        "result.json": "454a075aeab88ce9b293fcd8c5220cb5aaad260759de74d84d9b3c2b63326cb5",
+        "unit-tests.txt": "1ce6e6fd31ddc0cf122893eb634e7c82f646489919a9e11d9961e37f22f5e2e5",
+        "update-build-report.json": "e1f457e959c274d9e7da7cc178923ddc47193cfb3043dfaf1ab628fb423c617c",
+        "update-real-modules.txt": "17962f14cd0350802b0238559a1cfb2e4a04f1c769f89b0a727d4f02027d2473",
+        "verify-update.txt": "10df496ba6886ab6b29ead48f4c53d5ba809f30afcd66a963a01b9df14ff0d54"
+      }
+    },
+    {
+      "status": "passed",
+      "platform": "Linux-7.0.0-1017-azure-x86_64-with-glibc2.36",
+      "python": "3.11.11 (main, Apr  8 2025, 04:27:35) [GCC 12.2.0]",
+      "odoo_ref": "96359b03bae9dda0bb3732ed0e2a2d567142649f",
+      "source_sha": "f1a1000b265ed9fffd445fcc9fe04267bc7fdd44",
+      "dependencies": {
+        "cryptography": "3.4.8",
+        "requests": "2.31.0",
+        "psycopg2": "2.9.5"
+      },
+      "modules": [
+        "xas_user_mass_group",
+        "mx_grupo_mla_company_logo"
+      ],
+      "steps": [
+        {
+          "name": "unit-tests",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "generate-all-real-modules",
+          "passed": true,
+          "count": 31
+        },
+        {
+          "name": "clean-validator-install",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "configure-synthetic-license",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "install-requires-online",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "clean-real-modules-install",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "real-behavior-and-persistence",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "update-real-modules",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "verify-update",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "offline-valid-lease",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "offline-install-with-valid-lease",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "database-binding-real-method",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "expired-lease-real-method-and-field",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "online-renewal",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "module-entitlement-real-method",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "denied",
+          "passed": true,
+          "exit_code": 0
+        },
+        {
+          "name": "bad-signature",
+          "passed": true,
+          "exit_code": 0
+        }
+      ],
+      "scope": "Odoo Community 17; servidor de licencias sintético",
+      "license_requests": 9,
+      "run_id": 43301680301,
+      "url": "https://github.com/analytica-space/MLA/actions/runs/43301680301",
+      "artifact_hash_count": 1377,
+      "evidence_sha256": {
+        "bad-signature.txt": "09f913977921d304dc34d0f6d7384c7f17bf3fcc7b78c7c82fa1612ffa6a218a",
+        "build-report.json": "dca60719318ae6aad1e3ce2a424e3ef8592bd28938e2df53fcbd82102ad091ab",
+        "clean-real-modules-install.txt": "51bca6924693425413baa53eb98c6919002edaec2912c6ba4b49af8d1e9d1c3f",
+        "clean-validator-install.txt": "fb536e7f04f74f312e24ee42bb3cd88e35dd615ab021ab9b055cf037b8d1664f",
+        "compose.txt": "0ea0da4702cf830db26deab3d12c09d2850fd8dbe34b019c21003b7d0bfd082d",
+        "configure-synthetic-license.txt": "44bd547420d28dcd48cc004cce885a15910ed4c57d3b795f0c9b59307d05a3a4",
+        "database-binding-real-method.txt": "382e55bbe9942058a37591b8a83f4a967c946156ed7890f4a05c3a0b1e41bfe2",
+        "denied.txt": "a83695350b99525bba76a67f8c791fcb74081f77e43317bcf1fdb6bff30a3073",
+        "expired-lease-real-method-and-field.txt": "fb8df3bfae75f6bb97f820498dd6084262c8fcd69545ebd73216c92834c6c3fd",
+        "github-artifacts.json": "41910be74cfc7baf78ccf9173d3a5508554147db97ba2bdf74ce9478afed3571",
+        "github-run.json": "ce239027eee1d256b8b6d775c5dd10bc7636101520ab6698c185f9724d033f43",
+        "github-workflow.txt": "90c15d7a109f1f782e83280d1d9749f0c70a142f992fe99184013329bbfb31e0",
+        "install-requires-online.txt": "8465f57848188a78c4c28c4cd996ce9f30390963dbd8b74520ef4884258c2c94",
+        "module-entitlement-real-method.txt": "a9b1c17d7788b2b90f5bcc2f1a79db8e2a3e6e07330e0f50a4f4abe15d79f50b",
+        "offline-install-with-valid-lease.txt": "f97de96e2f7bcf54718013522a6654131a58bbcd62a12c9f7e1084f94881847c",
+        "offline-valid-lease.txt": "078520cb8d127237c13162691aa10baebcbab0d19d99a0f32e31c54732cff6e2",
+        "online-renewal.txt": "6cc17d7a8f227235ddd97c14c586ff840c6ddf8e525484ebb9c54087005cc14c",
+        "real-behavior-and-persistence.txt": "dc7cf6fecf783b385a5780cf6f8cba5b8e58ff52a2f0a24705ed77cab01b377a",
+        "result.json": "d3759c926cf2d871d04ee5336d86a5a32fd124c4260cb72107c35d70e8cb8d64",
+        "unit-tests.txt": "eb75ec81c2f0dbf1cf97a99aeaa12bf33c52f38ce7ee7267313ba81aed873781",
+        "update-build-report.json": "9288452c2dffcabd8908e96f42b563e2fb9b12e08b1cb94ae98280fb1f738f0a",
+        "update-real-modules.txt": "f4f9d7c4475e25f91502274e05b43687cbae57aa93941039662daf89abcb9775",
+        "verify-update.txt": "59cdea593c0f1db5000dc50611175147184bf2b63d36168ad2cf801559b43c8f"
+      }
+    }
+  ],
+  "limitations": [
+    "Odoo Community 17; two installed modules, 31 generated modules.",
+    "Synthetic signed licensing service; no production ADMIN or browser upload test.",
+    "Development and customer delivery branches unchanged."
+  ]
+}

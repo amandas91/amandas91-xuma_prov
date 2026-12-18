@@ -1,0 +1,278 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+<data>
+    <!-- El kanban presenta cada base como un ambiente operativo y concentra sus indicadores principales. -->
+    <record id="view_xas_tuerp_customer_instance_kanban" model="ir.ui.view">
+        <field name="name">xas.tuerp.customer.instance.kanban</field>
+        <field name="model">xas.tuerp.customer.instance</field>
+        <field name="arch" type="xml">
+            <kanban class="o_xas_environment_kanban" sample="1">
+                <field name="xas_business_name"/>
+                <field name="xas_database_name"/>
+                <field name="state"/>
+                <field name="xas_subscription_state"/>
+                <field name="xas_active_support_request_count"/>
+                <field name="xas_plan_id"/>
+                <field name="xas_plan_color"/>
+                <field name="xas_platform_version"/>
+                <field name="xas_access_url"/>
+                <field name="xas_deletion_status"/>
+                <field name="xas_deletion_status_label"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_xas_environment_card">
+                            <div class="o_xas_environment_header">
+                                <div>
+                                    <field name="xas_business_name" class="o_xas_environment_title"/>
+                                    <div class="o_xas_environment_database"><field name="xas_database_name"/></div>
+                                </div>
+                            </div>
+                            <div class="o_xas_environment_details">
+                                <div class="o_xas_environment_row">
+                                    <span>Tickets activos</span>
+                                    <strong t-att-class="record.xas_active_support_request_count.raw_value ? 'text-warning' : 'text-muted'">
+                                        <field name="xas_active_support_request_count"/>
+                                    </strong>
+                                </div>
+                                <div class="o_xas_environment_row">
+                                    <span>Estado</span>
+                                    <field name="state" widget="badge"/>
+                                </div>
+                                <div class="o_xas_environment_row">
+                                    <span>Plan</span>
+                                    <span class="o_xas_plan_badge"
+                                          t-att-style="'background-color: ' + (record.xas_plan_color.raw_value || '#6C757D')">
+                                        <field name="xas_plan_id"/>
+                                    </span>
+                                </div>
+                                <div class="o_xas_environment_row">
+                                    <span>Versión</span>
+                                    <field name="xas_platform_version"/>
+                                </div>
+                                <div class="o_xas_environment_row o_xas_environment_deletion_row">
+                                    <span>Eliminación</span>
+                                    <span t-att-class="'o_xas_deletion_badge o_xas_deletion_badge--' + (record.xas_deletion_status.raw_value || 'not_applicable')">
+                                        <i t-if="record.xas_deletion_status.raw_value == 'protected'" class="fa fa-shield me-1"/>
+                                        <i t-elif="record.xas_deletion_status.raw_value in ['warning', 'critical', 'overdue']" class="fa fa-exclamation-triangle me-1"/>
+                                        <i t-else="" class="fa fa-clock-o me-1"/>
+                                        <field name="xas_deletion_status_label"/>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="o_xas_environment_footer">
+                                <button t-if="record.xas_access_url.raw_value" type="object" name="action_open_instance" class="btn btn-primary btn-sm"
+                                        groups="xas_tu_erp_administrator.group_xas_tuerp_support">
+                                    Abrir <i class="fa fa-external-link ms-1"/>
+                                </button>
+                                <button t-if="record.state.raw_value == 'active'" type="object"
+                                        name="action_suspend_instance" class="btn btn-warning btn-sm ms-2"
+                                        groups="base.group_system"
+                                        confirm="¿Confirmas que deseas suspender esta base? El acceso será bloqueado inmediatamente.">
+                                    Suspender <i class="fa fa-pause-circle ms-1"/>
+                                </button>
+                                <button t-if="record.state.raw_value == 'suspended'" type="object"
+                                        name="action_reactivate_instance" class="btn btn-success btn-sm ms-2"
+                                        groups="base.group_system">
+                                    Reactivar <i class="fa fa-play-circle ms-1"/>
+                                </button>
+                                <button type="object" name="action_open_database_delete_wizard"
+                                        class="btn btn-danger btn-sm ms-2" groups="base.group_system">
+                                    Eliminar <i class="fa fa-trash ms-1"/>
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- Los colores permiten identificar rápidamente cuentas suspendidas, canceladas o con errores. -->
+    <record id="view_xas_tuerp_customer_instance_list" model="ir.ui.view">
+        <field name="name">xas.tuerp.customer.instance.list</field>
+        <field name="model">xas.tuerp.customer.instance</field>
+        <field name="arch" type="xml">
+            <list delete="0" decoration-success="state == 'active'" decoration-warning="state == 'provisioning'" decoration-danger="state in ('suspended', 'cancelled', 'error')">
+                <field name="xas_business_name"/>
+                <field name="xas_login"/>
+                <field name="xas_email"/>
+                <field name="xas_database_name"/>
+                <field name="state" widget="badge"/>
+                <field name="xas_plan_id" optional="show"/>
+                <field name="xas_subscription_state" widget="badge"/>
+                <field name="xas_trial_end" optional="show"/>
+                <field name="xas_subscription_end" optional="show"/>
+                <field name="xas_last_login_at" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_xas_tuerp_customer_instance_search" model="ir.ui.view">
+        <field name="name">xas.tuerp.customer.instance.search</field>
+        <field name="model">xas.tuerp.customer.instance</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="xas_business_name"/>
+                <field name="xas_login"/>
+                <field name="xas_email"/>
+                <field name="xas_database_name"/>
+                <filter name="active_instances" string="Activas" domain="[('state', '=', 'active')]"/>
+                <filter name="trial_subscriptions" string="En prueba" domain="[('xas_subscription_state', '=', 'trial')]"/>
+                <filter name="suspended_instances" string="Suspendidas" domain="[('state', '=', 'suspended')]"/>
+                <group name="group_by">
+                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
+                    <filter name="group_subscription" string="Suscripción" context="{'group_by': 'xas_subscription_state'}"/>
+                    <filter name="group_plan" string="Plan" context="{'group_by': 'xas_plan_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_xas_tuerp_customer_instance_form" model="ir.ui.view">
+        <field name="name">xas.tuerp.customer.instance.form</field>
+        <field name="model">xas.tuerp.customer.instance</field>
+        <field name="arch" type="xml">
+            <form string="Cuenta TU ERP" delete="0">
+                <header>
+                    <button name="action_open_instance" type="object" string="Abrir"
+                            class="btn-primary" icon="fa-external-link"
+                            groups="xas_tu_erp_administrator.group_xas_tuerp_support"
+                            invisible="not xas_access_url"/>
+                    <button name="action_suspend_instance" type="object" string="Suspender"
+                            class="btn-warning" icon="fa-pause-circle" groups="base.group_system"
+                            invisible="state != 'active'"
+                            confirm="¿Confirmas que deseas suspender esta base? El acceso será bloqueado inmediatamente."/>
+                    <button name="action_reactivate_instance" type="object" string="Reactivar"
+                            class="btn-success" icon="fa-play-circle" groups="base.group_system"
+                            invisible="state != 'suspended'"/>
+                    <button name="action_resume_provisioning" type="object" string="Reintentar aprovisionamiento"
+                            class="btn-primary" icon="fa-repeat" groups="base.group_system"
+                            confirm="Se reanudará la preparación de esta instancia sin crear una base nueva. ¿Deseas continuar?"
+                            invisible="state != 'error'"/>
+                    <button name="action_download_database_backup" type="object" string="Descargar respaldo"
+                            icon="fa-download" groups="base.group_system"/>
+                    <button name="action_open_database_delete_wizard" type="object" string="Eliminar base"
+                            class="btn-danger" icon="fa-trash" groups="base.group_system"/>
+                    <field name="state" widget="statusbar" statusbar_visible="provisioning,active,suspended,cancelled,error"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archivada" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_support_requests" type="object"
+                                class="oe_stat_button" icon="fa-life-ring">
+                            <field name="xas_support_request_count" widget="statinfo" string="Soportes"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <label for="xas_business_name"/>
+                        <h1><field name="xas_business_name"/></h1>
+                        <field name="xas_database_creation_status" widget="badge" readonly="1"
+                               decoration-success="xas_database_creation_status == 'created'"
+                               decoration-warning="xas_database_creation_status == 'not_created'"/>
+                    </div>
+                    <notebook>
+                        <page string="Cuenta" name="account">
+                            <group>
+                                <group>
+                                    <field name="xas_login" groups="base.group_system"/>
+                                    <field name="xas_login" readonly="1" groups="!base.group_system"/>
+                                    <field name="xas_email" groups="base.group_system"/>
+                                    <field name="xas_email" readonly="1" groups="!base.group_system"/>
+                                    <field name="xas_database_name"/>
+                                </group>
+                                <group>
+                                    <field name="xas_access_url" widget="url"/>
+                                    <field name="xas_platform_version"/>
+                                    <field name="active"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Suscripción" name="subscription">
+                            <group>
+                                <group>
+                                    <field name="xas_plan_id"/>
+                                    <field name="xas_subscription_state"/>
+                                    <field name="xas_auto_renew"/>
+                                </group>
+                                <group>
+                                    <field name="xas_subscription_start"/>
+                                    <field name="xas_contracted_billing_period"/>
+                                    <field name="xas_trial_end"/>
+                                    <field name="xas_subscription_end"/>
+                                    <field name="xas_mp_preapproval_id"/>
+                                    <field name="xas_previous_plan_id" invisible="not xas_previous_plan_id"/>
+                                    <field name="xas_renewal_required"/>
+                                    <field name="xas_ads_removed"/>
+                                    <field name="xas_ads_removed_at" invisible="not xas_ads_removed"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Cargos recurrentes" name="recurring_charges" groups="base.group_system">
+                            <div class="alert alert-info" role="alert">
+                                Historial de solicitudes recurrentes de esta instancia. Abre una fila
+                                para consultar sus identificadores, datos del solicitante y detalle del estado.
+                            </div>
+                            <field name="xas_recurring_charge_ids" nolabel="1" readonly="1">
+                                <list string="Cargos recurrentes" create="0" delete="0"
+                                      decoration-success="xas_status == 'approved'"
+                                      decoration-warning="xas_status in ('pending', 'authorized', 'in_process')"
+                                      decoration-danger="xas_status in ('rejected', 'cancelled', 'error', 'charged_back')">
+                                    <field name="create_date" string="Solicitud"/>
+                                    <field name="xas_plan_id"/>
+                                    <field name="xas_amount" sum="Total"/>
+                                    <field name="xas_currency_id" column_invisible="True"/>
+                                    <field name="xas_billing_period"/>
+                                    <field name="xas_status" widget="badge" string="Estado interno"/>
+                                    <field name="xas_preapproval_status" string="Estado recurrente"/>
+                                    <field name="xas_authorized_payment_status" string="Estado del cargo"/>
+                                    <field name="xas_preapproval_start_at" string="Inicio" optional="show"/>
+                                    <field name="xas_next_payment_at" string="Próximo cargo" optional="show"/>
+                                    <field name="xas_approved_at" string="Aprobado el" optional="show"/>
+                                    <field name="xas_last_notification_at" string="Última actualización" optional="show"/>
+                                    <field name="xas_preapproval_id" string="Id. suscripción" optional="hide"/>
+                                    <field name="xas_authorized_payment_id" string="Id. cuota" optional="hide"/>
+                                    <field name="xas_payment_id" string="Id. pago" optional="hide"/>
+                                    <field name="xas_status_detail" string="Detalle" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Actividad" name="activity">
+                            <group>
+                                <group>
+                                    <field name="xas_last_login_at"/>
+                                    <field name="xas_login_count"/>
+                                    <field name="xas_scheduled_deletion_at"/>
+                                </group>
+                                <group string="Notificaciones de caducidad">
+                                    <field name="xas_warning_3_days_sent_at"/>
+                                    <field name="xas_warning_1_day_sent_at"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Notas" name="xas_notes">
+                            <field name="xas_notes" placeholder="Notas internas sobre el cliente o su suscripción..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_xas_tuerp_delete_database_from_list" model="ir.actions.server">
+        <field name="name">Eliminar base</field>
+        <field name="model_id" ref="model_xas_tuerp_customer_instance"/>
+        <field name="binding_model_id" ref="model_xas_tuerp_customer_instance"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_open_database_delete_wizard()</field>
+    </record>
+
+    <record id="action_xas_tuerp_customer_instance" model="ir.actions.act_window">
+        <field name="name">Cuentas e instancias</field>
+        <field name="res_model">xas.tuerp.customer.instance</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id" ref="view_xas_tuerp_customer_instance_search"/>
+    </record>
+</data>
+</odoo>

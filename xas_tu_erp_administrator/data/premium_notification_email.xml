@@ -1,0 +1,32 @@
+<odoo>
+ <template id="premium_notification_email" name="TU ERP · Confirmación premium">
+  <div style="background-color:#eef3f0;padding:24px 12px;font-family:Arial,Helvetica,sans-serif;color:#203c32;line-height:1.6;">
+   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:620px;margin:0 auto;border:1px solid #d1e3d9;border-radius:20px;background-color:#ffffff;" bgcolor="#ffffff"><tbody>
+    <tr><td bgcolor="#e5f5ed" style="padding:32px 28px;background-color:#e5f5ed;border-radius:20px 20px 0 0;text-align:center;">
+     <p style="margin:0 0 20px;font-size:12px;font-weight:bold;letter-spacing:2px;color:#14694e;">TU ERP · ACCESO PREMIUM</p>
+     <p style="margin:0 auto 16px;font-size:38px;line-height:1.2;color:#08744f;" t-if="activation">&#10003;</p>
+     <h1 style="margin:0 0 12px;font-size:29px;font-weight:bold;line-height:1.2;color:#123f30;"><t t-if="activation">Su acceso premium está activo</t><t t-else="">Actualización de su acceso premium</t></h1>
+     <p style="margin:0;font-size:16px;color:#315b48;"><t t-if="activation">Todo está listo para comenzar a disfrutar los beneficios de su plan.</t><t t-else="">Consulte los detalles actualizados de su promoción.</t></p>
+    </td></tr>
+    <tr><td style="padding:28px;">
+     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#f1f8e4" style="background-color:#f1f8e4;border:1px solid #d0e2ad;border-radius:14px;text-align:center;"><tbody><tr><td style="padding:24px 16px;">
+      <p style="margin:0 0 8px;font-size:11px;font-weight:bold;letter-spacing:2px;color:#49632b;">SU PLAN</p>
+      <h2 style="margin:0 0 16px;font-size:26px;line-height:1.25;color:#174832;"><t t-out="use.plan_id.name"/></h2>
+      <p style="margin:0;font-size:64px;line-height:1.1;font-weight:bold;color:#176446;"><t t-out="use.remaining_days"/></p>
+      <p style="margin:6px 0 0;font-size:17px;font-weight:bold;color:#294f36;">días restantes de acceso</p>
+     </td></tr></tbody></table>
+     <h2 style="margin:26px 0 14px;font-size:19px;color:#174832;">Detalles de su acceso</h2>
+     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:14px;color:#294b3b;"><tbody>
+      <tr><td style="padding:10px 0;border-bottom:1px solid #e0e9e3;">Base</td><td style="padding:10px 0;border-bottom:1px solid #e0e9e3;text-align:right;font-weight:bold;word-break:break-word;"><t t-out="use.instance_id.xas_database_name"/></td></tr>
+      <tr><td style="padding:10px 0;border-bottom:1px solid #e0e9e3;">Activación</td><td style="padding:10px 0;border-bottom:1px solid #e0e9e3;text-align:right;font-weight:bold;"><t t-out="date_label(use.activated_on)"/></td></tr>
+      <tr><td style="padding:10px 0;border-bottom:1px solid #e0e9e3;">Vigente hasta</td><td style="padding:10px 0;border-bottom:1px solid #e0e9e3;text-align:right;font-weight:bold;"><t t-out="date_label(use.expires_on)"/></td></tr>
+     </tbody></table>
+     <div t-if="not activation" style="margin:20px 0;padding:16px;background-color:#fff3df;border-left:4px solid #ad6914;color:#633f19;"><strong><t t-out="subject"/></strong><p style="margin:8px 0 0;"><t t-out="message"/></p></div>
+     <table t-if="access_url" role="presentation" cellpadding="0" cellspacing="0" style="margin:26px auto;"><tbody><tr><td bgcolor="#087451" style="background-color:#087451;border-radius:10px;text-align:center;"><a t-att-href="access_url" style="display:inline-block;padding:16px 28px;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none;">INGRESAR</a></td></tr></tbody></table>
+     <p style="margin:22px 0 0;text-align:center;font-size:14px;color:#486557;">Gracias por formar parte de TU ERP.</p>
+    </td></tr>
+    <tr><td bgcolor="#f4f8f5" style="padding:18px 28px;background-color:#f4f8f5;border-radius:0 0 20px 20px;text-align:center;color:#62796b;font-size:12px;">TU ERP · Más posibilidades para su negocio<br/>Notificación de su acceso promocional.</td></tr>
+   </tbody></table>
+  </div>
+ </template>
+</odoo>
