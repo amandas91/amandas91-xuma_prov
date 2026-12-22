@@ -36,7 +36,7 @@
         <field name="action" ref="action_inventory_dashboard"/>
     </record>
 
-    <!-- Menú principal -->
+    <!-- Menú principal prueba -->
     <menuitem 
         id="menu_home_dashboard_root"
         name="Home"

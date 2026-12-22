@@ -17,7 +17,7 @@
                         <h1 class="xas_login_title">Bienvenido a <t t-esc="request.env['ir.config_parameter'].sudo().get_param('xas_tu_erp_base.brand_name') or request.env['ir.config_parameter'].sudo().get_param('web.web_app_name') or 'TU ERP'"/></h1>
                         <p class="xas_login_subtitle">Gestiona tu negocio de manera eficiente</p>
                     </div>
-                    
+
                 </div>
                 
                 <!-- Panel derecho con formulario -->

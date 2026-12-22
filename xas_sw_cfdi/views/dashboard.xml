@@ -15,6 +15,7 @@
     <function model="spreadsheet.dashboard" name="_sw_publish_dashboards"/>
     <record id="action_native_dashboard" model="ir.actions.client"><field name="name">Tableros de timbres SW</field><field name="tag">action_spreadsheet_dashboard</field><field name="params" eval="{'dashboard_id': ref('dashboard_production')}"/></record>
     <menuitem id="menu_dashboard" parent="menu_sw_root" name="Dashboard" action="action_native_dashboard" sequence="1" groups="base.group_system"/>
-    <delete id="dashboard_form" model="ir.ui.view"/>
-    <delete id="action_dashboard" model="ir.actions.act_window"/>
+
+    <!--<delete id="dashboard_form" model="ir.ui.view"/>
+    <delete id="action_dashboard" model="ir.actions.act_window"/> -->
 </odoo>
