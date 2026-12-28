@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="xas_tu_erp_base.GiroBento">
+        <div class="xas_giro_bento" role="group" aria-label="Giro del negocio">
+            <t t-foreach="cards" t-as="card" t-key="card.value">
+                <button type="button"
+                        class="xas_giro_card"
+                        t-att-class="{ active: card.active }"
+                        t-att-aria-pressed="card.active ? 'true' : 'false'"
+                        t-att-disabled="props.readonly"
+                        t-on-click="() => this.select(card.value)">
+                    <i t-attf-class="fa {{card.icon}} xas_giro_icon" aria-hidden="true"/>
+                    <span class="xas_giro_title" t-esc="card.label"/>
+                    <span class="xas_giro_text" t-if="card.description" t-esc="card.description"/>
+                </button>
+            </t>
+        </div>
+    </t>
+</templates>

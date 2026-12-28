@@ -18,7 +18,14 @@ import unicodedata
 from ..hooks import _configure_mexican_company_defaults, _configure_mxn_currency
 
 # Para agregar un giro: crear data/catalogos/<clave>.csv y registrarlo aquí.
-CATALOGS = [('abarrotes', 'Tienda de abarrotes'), ('miscelanea', 'Tienda miscelánea')]
+CATALOGS = [
+    ('abarrotes', 'Tienda de abarrotes'),
+    ('miscelanea', 'Tienda miscelánea'),
+    ('ferreteria', 'Ferretería'),
+    ('papeleria_merceria', 'Papelería y mercería'),
+    ('refaccionaria', 'Refaccionaria automotriz'),
+    ('ropa', 'Ropa'),
+]
 
 
 class InitialConfigWizard(models.TransientModel):

@@ -31,7 +31,7 @@
                         <div class="xas_initial_step_heading"><span class="xas_initial_step_badge">Paso 3 de 4</span><h2>Carga de productos</h2><p>Agrega tu catálogo inicial listo para compras, ventas e inventario.</p></div>
                         <field name="productos_origen" widget="radio" options="{'horizontal': true}" nolabel="1" invisible="xas_catalog_only"/>
                         <div invisible="productos_origen != 'catalogo'">
-                            <label for="giro"/> <field name="giro"/>
+                            <field name="giro" widget="giro_bento" nolabel="1"/>
                             <p>Desmarca lo que no vendas. Revisa precios y costos (sin impuestos) antes de cargar y confirma el IVA con tu contador.</p>
                             <field name="catalog_line_ids" nolabel="1">
                                 <list editable="bottom" create="0" delete="0" limit="200">

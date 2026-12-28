@@ -7,7 +7,7 @@
 ################################################################
 {
     'name': 'TU ERP',
-    'version': '19.0.1.164',
+    'version': '19.0.1.166',
     'category': 'Tools',
     'summary': 'Kit TU ERP',
     'description': 'Kit TU ERP',
@@ -93,6 +93,8 @@
             'xas_tu_erp_base/static/src/scss/sora.scss',
             'xas_tu_erp_base/static/src/css/premium_access.css',
             'xas_tu_erp_base/static/src/css/config_wizard.css',
+            'xas_tu_erp_base/static/src/js/giro_bento.js',
+            'xas_tu_erp_base/static/src/xml/giro_bento.xml',
             'xas_tu_erp_base/static/src/css/certificate_setup_wizard.css',
             'xas_tu_erp_base/static/src/css/plan_update_wizard.css',
             'xas_tu_erp_base/static/src/css/user_menu_plan.css',
