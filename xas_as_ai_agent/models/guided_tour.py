@@ -402,6 +402,8 @@ class NativeHelpTour(models.Model):
             sources._reset_tour_review()
         return result
 
+
+
     @api.model
     def get_tour_json_by_name(self, tour_name):
         if isinstance(tour_name, str) and tour_name.startswith('xas_help_'):

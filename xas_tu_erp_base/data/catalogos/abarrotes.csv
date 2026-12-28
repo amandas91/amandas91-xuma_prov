@@ -1,0 +1,54 @@
+Nombre,Referencia,Categoría,IVA
+Leche entera 1 L,ABA-001,Lácteos y huevo,0
+Leche deslactosada 1 L,ABA-002,Lácteos y huevo,0
+Leche en polvo 400 g,ABA-003,Lácteos y huevo,0
+Crema ácida 200 ml,ABA-004,Lácteos y huevo,0
+Queso fresco 400 g,ABA-005,Lácteos y huevo,0
+Yogur natural 1 kg,ABA-006,Lácteos y huevo,0
+Mantequilla 90 g,ABA-007,Lácteos y huevo,0
+Huevo blanco 12 piezas,ABA-008,Lácteos y huevo,0
+Refresco de cola 600 ml,ABA-009,Bebidas,16
+Refresco de cola 2 L,ABA-010,Bebidas,16
+Refresco de sabor 600 ml,ABA-011,Bebidas,16
+Agua natural 600 ml,ABA-012,Bebidas,16
+Agua natural 1.5 L,ABA-013,Bebidas,16
+Jugo de naranja 1 L,ABA-014,Bebidas,16
+Néctar de mango 1 L,ABA-015,Bebidas,16
+Bebida hidratante 600 ml,ABA-016,Bebidas,16
+Galletas María 170 g,ABA-017,Galletas y pan,0
+Galletas saladas 186 g,ABA-018,Galletas y pan,0
+Galletas de chocolate 150 g,ABA-019,Galletas y pan,0
+Galletas de avena 150 g,ABA-020,Galletas y pan,0
+Pan de caja blanco 680 g,ABA-021,Galletas y pan,0
+Tostadas 360 g,ABA-022,Galletas y pan,0
+Aceite vegetal 850 ml,ABA-023,Abarrotes básicos,0
+Aceite de maíz 1 L,ABA-024,Abarrotes básicos,0
+Arroz 1 kg,ABA-025,Abarrotes básicos,0
+Frijol negro 1 kg,ABA-026,Abarrotes básicos,0
+Azúcar 1 kg,ABA-027,Abarrotes básicos,0
+Sal de mesa 1 kg,ABA-028,Abarrotes básicos,0
+Harina de trigo 1 kg,ABA-029,Abarrotes básicos,0
+Harina de maíz 1 kg,ABA-030,Abarrotes básicos,0
+Pasta para sopa 200 g,ABA-031,Abarrotes básicos,0
+Atún en agua 140 g,ABA-032,Abarrotes básicos,0
+Sardina en tomate 425 g,ABA-033,Abarrotes básicos,0
+Chiles jalapeños en lata 220 g,ABA-034,Abarrotes básicos,0
+Puré de tomate 210 g,ABA-035,Abarrotes básicos,0
+Mayonesa 390 g,ABA-036,Abarrotes básicos,0
+Café soluble 100 g,ABA-037,Abarrotes básicos,0
+Cereal de maíz 300 g,ABA-038,Abarrotes básicos,0
+Jabón de lavandería 400 g,ABA-039,Limpieza,16
+Detergente en polvo 1 kg,ABA-040,Limpieza,16
+Suavizante de telas 850 ml,ABA-041,Limpieza,16
+Cloro 950 ml,ABA-042,Limpieza,16
+Limpiador multiusos 1 L,ABA-043,Limpieza,16
+Lavatrastes líquido 750 ml,ABA-044,Limpieza,16
+Fibra para trastes,ABA-045,Limpieza,16
+Bolsas para basura 10 piezas,ABA-046,Limpieza,16
+Jabón de tocador 150 g,ABA-047,Higiene personal,16
+Champú 400 ml,ABA-048,Higiene personal,16
+Pasta dental 100 ml,ABA-049,Higiene personal,16
+Cepillo dental,ABA-050,Higiene personal,16
+Papel higiénico 4 rollos,ABA-051,Higiene personal,16
+Desodorante 150 ml,ABA-052,Higiene personal,16
+Toallas femeninas 10 piezas,ABA-053,Higiene personal,16

@@ -39,6 +39,7 @@ class HomeDashboard extends Component {
             userEmail: user.login || "",
             userAvatar: this.getUserAvatar(),
             userCompany: user.companyName || "Empresa",
+            showCatalogPrompt: false,
             metricsLoading: true,
             salesTotal: 0,
             invoicesTotal: 0,
@@ -93,6 +94,7 @@ class HomeDashboard extends Component {
                 this.setupNavigation();
                 this.setupUserMenu();
                 await Promise.all([
+                    this.loadCatalogPrompt(),
                     this.loadUserData(),
                     this.loadHomeKpis(),
                     this.loadWhatsHappening(),
@@ -103,6 +105,15 @@ class HomeDashboard extends Component {
                 console.log('🔔 Wizard de configuración pendiente');
             }
         });
+    }
+
+    async loadCatalogPrompt() {
+        this.state.showCatalogPrompt = await this.orm.call("home.dashboard", "show_catalog_prompt", []);
+    }
+
+    async openCatalog() {
+        const action = await this.orm.call("initial.config.wizard", "action_open_catalog", []);
+        await this.action.doAction(action, { onClose: () => this.loadCatalogPrompt() });
     }
 
     /**

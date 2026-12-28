@@ -41,3 +41,15 @@ class TestInitialImport(TransactionCase):
         })
         with self.assertRaisesRegex(UserError, 'Descarga y llena la plantilla correcta'):
             wizard.action_next()
+
+    def test_catalog_loads_once_and_keeps_prices(self):
+        wizard = self.env['initial.config.wizard'].create({
+            'current_step': 3, 'productos_origen': 'catalogo', 'giro': 'abarrotes'})
+        wizard._onchange_giro()
+        total = len(wizard.catalog_line_ids)
+        self.assertEqual(wizard._import_catalog(), (total, 0))
+        product = self.env['product.template'].search([('default_code', '=', 'ABA-001')])
+        self.assertTrue(product.available_in_pos)
+        product.list_price = 30
+        self.assertEqual(wizard._import_catalog(), (0, total))
+        self.assertEqual(product.list_price, 30)

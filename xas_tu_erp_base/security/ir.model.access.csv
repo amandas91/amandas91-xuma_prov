@@ -13,3 +13,4 @@ access_subscription_cancel_wizard_user,Desactivar renovación usuario,model_xas_
 access_subscription_confirm_wizard_user,Confirmar suscripcion pendiente usuario,model_xas_tuerp_subscription_confirm_wizard,base.group_user,1,1,1,1
 
 access_premium_access,Premium redemption,model_xas_tuerp_premium_access,base.group_system,1,1,1,1
+access_initial_config_catalog_line,initial.config.catalog.line,xas_tu_erp_base.model_initial_config_catalog_line,base.group_user,1,1,1,1

@@ -51,6 +51,11 @@
                     </button>
                 </nav>
 
+                <div t-if="state.showCatalogPrompt" class="alert alert-info d-flex align-items-center justify-content-between">
+                    <span>Aún no tienes productos. Empieza con el catálogo de tu giro.</span>
+                    <button type="button" class="btn btn-primary" t-on-click="openCatalog">Cargar catálogo por giro</button>
+                </div>
+
                 <section class="xas_metric_grid">
                     <article class="xas_metric_card">
                         <span>Total ventas</span>

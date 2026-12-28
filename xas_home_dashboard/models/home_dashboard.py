@@ -71,6 +71,13 @@ class HomeDashboard(models.Model):
             record.xas_name = f'Dashboard de {record.xas_user_id.name}'
 
     @api.model
+    def show_catalog_prompt(self):
+        """Ofrecer el catálogo por giro solo a administradores sin productos."""
+        return self.env.user.has_group('base.group_system') and not self.env[
+            'product.template'].with_context(active_test=False).search_count(
+            [('type', '=', 'consu'), ('sale_ok', '=', True)], limit=1)
+
+    @api.model
     def get_home_kpis(self):
         """KPIs del mes en curso para las tarjetas del Home."""
         company = self.env.company

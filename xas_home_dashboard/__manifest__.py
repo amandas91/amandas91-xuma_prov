@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Home Dashboard',
-    'version': '19.0.1.0.64',
+    'version': '19.0.1.0.65',
     'category': 'Productivity',
     'summary': 'Panel de inicio personalizado con información del usuario',
     'description': """

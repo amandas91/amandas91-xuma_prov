@@ -7,7 +7,7 @@
 ################################################################
 {
     'name': 'TU ERP',
-    'version': '19.0.1.161',
+    'version': '19.0.1.164',
     'category': 'Tools',
     'summary': 'Kit TU ERP',
     'description': 'Kit TU ERP',

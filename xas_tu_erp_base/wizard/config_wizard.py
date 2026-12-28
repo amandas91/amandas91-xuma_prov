@@ -6,7 +6,8 @@
 #
 ################################################################
 from odoo import models, fields, api, _
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
+from odoo.tools.misc import file_open
 import base64
 import csv
 import io
@@ -15,6 +16,10 @@ import re
 import unicodedata
 
 from ..hooks import _configure_mexican_company_defaults, _configure_mxn_currency
+
+# Para agregar un giro: crear data/catalogos/<clave>.csv y registrarlo aquí.
+CATALOGS = [('abarrotes', 'Tienda de abarrotes'), ('miscelanea', 'Tienda miscelánea')]
+
 
 class InitialConfigWizard(models.TransientModel):
     _name = 'initial.config.wizard'
@@ -46,6 +51,14 @@ class InitialConfigWizard(models.TransientModel):
     xas_import_preview = fields.Char('Confirmación de importación', readonly=True)
     xas_preview_step = fields.Integer('Paso preparado', readonly=True)
     xas_preview_digest = fields.Char('Identificador del archivo preparado', readonly=True)
+
+    # Paso 3: catálogo precargado por giro
+    productos_origen = fields.Selection(
+        [('catalogo', 'Usar catálogo de mi giro'), ('archivo', 'Subir mi archivo')],
+        'Origen de los productos', default='archivo', required=True)
+    giro = fields.Selection(CATALOGS, 'Giro del negocio')
+    catalog_line_ids = fields.One2many('initial.config.catalog.line', 'wizard_id', 'Productos')
+    xas_catalog_only = fields.Boolean('Solo catálogo')
 
     # Control de estado
     config_done = fields.Boolean('Configuración Completada', default=False)
@@ -99,7 +112,141 @@ class InitialConfigWizard(models.TransientModel):
         value = ''.join(character for character in value if not unicodedata.combining(character))
         return re.sub(r'[^a-z0-9]+', '_', value.casefold()).strip('_')
 
-    @api.onchange('clientes_file', 'productos_file', 'proveedores_file')
+    @api.onchange('giro')
+    def _onchange_giro(self):
+        commands = [fields.Command.clear()]
+        if self.giro:
+            path = 'xas_tu_erp_base/data/catalogos/%s.csv' % self.giro
+            with file_open(path, 'r') as handle:
+                for row in csv.DictReader(io.StringIO(handle.read().lstrip('\ufeff'))):
+                    commands.append(fields.Command.create({
+                        'name': row['Nombre'],
+                        'reference': row['Referencia'],
+                        'category': row['Categoría'],
+                        'tax_rate': float(row['IVA']),
+                        'price': float(row.get('Precio') or 0),
+                        'cost': float(row.get('Costo') or 0),
+                        'supplier': row.get('Proveedor'),
+                        'unit': row.get('Unidad'),
+                        'barcode': row.get('CodigoBarras'),
+                    }))
+        self.catalog_line_ids = commands
+
+    def _uses_catalog(self):
+        return self.current_step == 3 and self.productos_origen == 'catalogo'
+
+    def _catalog_digest(self):
+        refs = ','.join(sorted(self.catalog_line_ids.filtered('selected').mapped('reference')))
+        return hashlib.sha256(('%s|%s' % (self.giro, refs)).encode()).hexdigest()
+
+    def _catalog_tax(self, rate, use):
+        tax = self.env['account.tax'].search([
+            ('company_id', '=', self.env.company.id),
+            ('type_tax_use', '=', use),
+            ('amount_type', '=', 'percent'),
+            ('amount', '=', rate),
+        ], limit=1)
+        if not tax:
+            raise UserError(_('No existe un impuesto del %(rate)s%% (%(use)s). Revisa la configuración contable.',
+                              rate=rate, use=_('ventas') if use == 'sale' else _('compras')))
+        return tax
+
+    def _catalog_image(self, reference):
+        """Imagen data/catalogos/img/<giro>/<referencia>.(jpg|png|webp), o False."""
+        for ext in ('jpg', 'png', 'webp'):
+            path = 'xas_tu_erp_base/data/catalogos/img/%s/%s.%s' % (self.giro, reference, ext)
+            try:
+                with file_open(path, 'rb') as handle:
+                    return base64.b64encode(handle.read())
+            except FileNotFoundError:
+                continue
+        return False
+
+    def _catalog_supplier(self, name):
+        Partner = self.env['res.partner']
+        partner = Partner.search([('name', '=', name)], limit=1)
+        return partner or Partner.create({
+            'name': name, 'is_company': True, 'supplier_rank': 1,
+            'country_id': self.env.ref('base.mx').id,
+        })
+
+    def _import_catalog(self):
+        lines = self.catalog_line_ids.filtered('selected')
+        Product = self.env['product.template'].with_context(active_test=False)
+        # Los productos existentes se omiten para no pisar precios ya capturados.
+        products = Product.search([('default_code', 'in', lines.mapped('reference'))])
+        existing = set(products.mapped('default_code'))
+        # A los ya cargados solo se les completa la imagen que les falte.
+        for product in products.filtered(lambda p: not p.image_1920):
+            image = self._catalog_image(product.default_code)
+            if image:
+                product.image_1920 = image
+        categories, pos_categories, taxes, values = {}, {}, {}, []
+        suppliers = {}
+        used_barcodes = set(self.env['product.product'].with_context(active_test=False).search(
+            [('barcode', 'in', [b for b in lines.mapped('barcode') if b])]).mapped('barcode'))
+        for line in lines:
+            if line.reference in existing:
+                continue
+            name = line.category
+            if name not in categories:
+                Category, PosCategory = self.env['product.category'], self.env['pos.category']
+                categories[name] = (Category.search([('name', '=', name)], limit=1)
+                                    or Category.create({'name': name}))
+                pos_categories[name] = (PosCategory.search([('name', '=', name)], limit=1)
+                                        or PosCategory.create({'name': name}))
+            if line.tax_rate not in taxes:
+                taxes[line.tax_rate] = (self._catalog_tax(line.tax_rate, 'sale'),
+                                        self._catalog_tax(line.tax_rate, 'purchase'))
+            sale_tax, purchase_tax = taxes[line.tax_rate]
+            sellers, barcode = [], False
+            if line.supplier:
+                if line.supplier not in suppliers:
+                    suppliers[line.supplier] = self._catalog_supplier(line.supplier)
+                sellers = [fields.Command.create({
+                    'partner_id': suppliers[line.supplier].id,
+                    'price': line.cost,
+                    'currency_id': self.env.ref('base.MXN').id,
+                })]
+            if line.barcode and line.barcode not in used_barcodes:
+                barcode = line.barcode
+                used_barcodes.add(barcode)
+            uom = self.env.ref('uom.product_uom_kgm' if line.unit == 'kg' else 'uom.product_uom_unit')
+            values.append({
+                'seller_ids': sellers,
+                'barcode': barcode,
+                'uom_id': uom.id,
+                'name': line.name,
+                'default_code': line.reference,
+                'image_1920': self._catalog_image(line.reference),
+                'type': 'consu',
+                'is_storable': True,
+                'sale_ok': True,
+                'purchase_ok': True,
+                'available_in_pos': True,
+                'list_price': line.price,
+                'standard_price': line.cost,
+                'categ_id': categories[name].id,
+                'pos_categ_ids': [fields.Command.set(pos_categories[name].ids)],
+                'taxes_id': [fields.Command.set(sale_tax.ids)],
+                'supplier_taxes_id': [fields.Command.set(purchase_tax.ids)],
+            })
+        Product.create(values)
+        return len(values), len(lines) - len(values)
+
+    @api.model
+    def action_open_catalog(self):
+        """Abre solo la carga por giro (acceso desde el dashboard)."""
+        if not self.env.user.has_group('base.group_system'):
+            raise AccessError(_('Solo un administrador puede cargar el catálogo.'))
+        wizard = self.create({
+            'current_step': 3, 'productos_origen': 'catalogo', 'xas_catalog_only': True})
+        action = wizard._reopen_wizard()
+        action.update({'name': _('Cargar catálogo por giro'), 'views': [(False, 'form')]})
+        return action
+
+    @api.onchange('clientes_file', 'productos_file', 'proveedores_file',
+                  'productos_origen', 'giro', 'catalog_line_ids')
     def _onchange_import_file(self):
         self.xas_import_preview = False
         self.xas_preview_step = 0
@@ -170,6 +317,16 @@ class InitialConfigWizard(models.TransientModel):
 
     def _prepare_import_preview(self):
         self.ensure_one()
+        if self._uses_catalog():
+            count = len(self.catalog_line_ids.filtered('selected'))
+            if not count:
+                raise UserError(_('Elige un giro y al menos un producto.'))
+            self.write({
+                'xas_preview_step': self.current_step,
+                'xas_preview_digest': self._catalog_digest(),
+                'xas_import_preview': _('Se cargarán %s productos del catálogo. ¿Confirmas?', count),
+            })
+            return True
         file_value, filename, kind = self._selected_import_file()
         if not file_value:
             return False
@@ -326,12 +483,22 @@ class InitialConfigWizard(models.TransientModel):
 
     def action_confirm_import(self):
         self.ensure_one()
-        file_value, _filename, _kind = self._selected_import_file()
-        digest = hashlib.sha256(base64.b64decode(file_value or b'')).hexdigest()
+        if self._uses_catalog():
+            digest = self._catalog_digest()
+        else:
+            file_value, _filename, _kind = self._selected_import_file()
+            digest = hashlib.sha256(base64.b64decode(file_value or b'')).hexdigest()
         if self.xas_preview_step != self.current_step or digest != self.xas_preview_digest:
             raise UserError(_('El archivo cambió después del resumen. Revísalo y vuelve a confirmar.'))
-        self._process_step_file()
+        if self._uses_catalog():
+            created, skipped = self._import_catalog()
+            self.productos_result = _('Productos: %(created)s creados y %(skipped)s omitidos.',
+                                      created=created, skipped=skipped)
+        else:
+            self._process_step_file()
         self.write({'xas_import_preview': False, 'xas_preview_step': 0, 'xas_preview_digest': False})
+        if self.xas_catalog_only:
+            return {'type': 'ir.actions.act_window_close'}
         if self.current_step == 4:
             return self._finish_configuration()
         self.current_step += 1
